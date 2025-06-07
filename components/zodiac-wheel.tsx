@@ -35,31 +35,31 @@ export function ZodiacWheel() {
   }, [])
 
   return (
-    <div className="fixed bottom-8 right-8 z-30 opacity-15 hover:opacity-50 transition-opacity duration-300 pointer-events-none dark:opacity-20 dark:hover:opacity-60 zodiac-wheel">
+    <div className="fixed bottom-20 right-20 z-20 opacity-10 hover:opacity-30 transition-opacity duration-300 pointer-events-none dark:opacity-15 dark:hover:opacity-40 zodiac-wheel">
       <div 
-        className="relative w-32 h-32"
+        className="relative w-20 h-20"
         style={{ transform: `rotate(${rotation}deg)` }}
       >
         {/* Outer circle */}
-        <div className="absolute inset-0 rounded-full border-2 border-accent/30 animate-zodiac-glow"></div>
+        <div className="absolute inset-0 rounded-full border border-accent/20 animate-zodiac-glow"></div>
         
         {/* Inner circle */}
-        <div className="absolute inset-4 rounded-full border border-accent/20"></div>
+        <div className="absolute inset-2 rounded-full border border-accent/15"></div>
         
         {/* Center dot */}
-        <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-accent rounded-full transform -translate-x-1/2 -translate-y-1/2 animate-cosmic-pulse"></div>
+        <div className="absolute top-1/2 left-1/2 w-1 h-1 bg-accent rounded-full transform -translate-x-1/2 -translate-y-1/2 animate-cosmic-pulse"></div>
         
         {/* Zodiac symbols */}
         {zodiacSigns.map((sign, index) => {
           const angle = (sign.angle * Math.PI) / 180
-          const radius = 55
+          const radius = 35
           const x = Math.cos(angle) * radius
           const y = Math.sin(angle) * radius
           
           return (
             <div
               key={sign.name}
-              className="absolute text-accent text-lg font-bold transform -translate-x-1/2 -translate-y-1/2 animate-twinkle"
+              className="absolute text-accent text-sm font-bold transform -translate-x-1/2 -translate-y-1/2 animate-twinkle"
               style={{
                 left: `calc(50% + ${x}px)`,
                 top: `calc(50% + ${y}px)`,

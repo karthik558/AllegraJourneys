@@ -8,11 +8,12 @@ import { Footer } from "@/components/footer"
 import { ElegantBackground } from "@/components/elegant-background"
 import { StarField } from "@/components/star-field"
 import { MoonPhases } from "@/components/moon-phases"
-import { ZodiacWheel } from "@/components/zodiac-wheel"
 import { EarthElements } from "@/components/earth-elements"
 import { AstrologicalSymbols } from "@/components/astrological-symbols"
 import { EarthMandala } from "@/components/earth-mandala"
 import { CosmicHerbsCrystals } from "@/components/cosmic-herbs-crystals"
+import { AstrologyScrollToTop } from "@/components/astrology-scroll-to-top"
+import { AstrologyScrollProgress } from "@/components/astrology-scroll-progress"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" })
@@ -43,6 +44,7 @@ export default function RootLayout({
           storageKey="allegra-theme"
           themes={['light', 'dark', 'system']}
         >
+          <AstrologyScrollProgress />
           <div className="relative min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
             <ElegantBackground />
             <StarField />
@@ -50,11 +52,11 @@ export default function RootLayout({
             <AstrologicalSymbols />
             <CosmicHerbsCrystals />
             <MoonPhases />
-            <ZodiacWheel />
             <EarthMandala />
             <Header />
             {children}
             <Footer />
+            <AstrologyScrollToTop />
           </div>
         </ThemeProvider>
       </body>

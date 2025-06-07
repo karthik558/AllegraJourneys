@@ -132,17 +132,6 @@ body {
   }
 }
 
-@keyframes zodiac-glow {
-  0%, 100% {
-    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
-    opacity: 0.4;
-  }
-  50% {
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
-    opacity: 0.8;
-  }
-}
-
 @keyframes cosmic-pulse {
   0%, 100% {
     box-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
@@ -230,10 +219,6 @@ body {
   animation: constellation 4s ease-in-out infinite;
 }
 
-.animate-zodiac-glow {
-  animation: zodiac-glow 6s ease-in-out infinite;
-}
-
 .animate-cosmic-pulse {
   animation: cosmic-pulse 3s ease-in-out infinite;
 }
@@ -260,4 +245,225 @@ body {
 
 .animate-cosmic-float {
   animation: cosmic-float 18s ease-in-out infinite;
+}
+
+/* Enhanced Astrology Scroll-to-Top Animations */
+@keyframes celestial-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3), 0 0 40px rgba(var(--primary-rgb), 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.5), 0 0 60px rgba(var(--primary-rgb), 0.3);
+  }
+}
+
+@keyframes celestial-sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2) rotate(180deg);
+  }
+  75% {
+    opacity: 0.6;
+    transform: scale(0.8) rotate(270deg);
+  }
+}
+
+@keyframes mystical-drift {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translateY(-8px) translateX(4px) rotate(120deg);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translateY(-4px) translateX(-6px) rotate(240deg);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(360deg);
+    opacity: 0.3;
+  }
+}
+
+@keyframes ethereal-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translateY(-12px) scale(1.1) rotate(90deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-8px) scale(0.9) rotate(180deg);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translateY(-15px) scale(1.05) rotate(270deg);
+    opacity: 0.7;
+  }
+}
+
+@keyframes celestial-aura {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.1;
+  }
+  50% {
+    transform: scale(1.1) rotate(180deg);
+    opacity: 0.3;
+  }
+}
+
+/* Enhanced Astrology Scroll-to-Top Animation Classes */
+.animate-celestial-glow {
+  animation: celestial-glow 4s ease-in-out infinite;
+}
+
+.animate-celestial-sparkle {
+  animation: celestial-sparkle 3s ease-in-out infinite;
+}
+
+.animate-mystical-drift {
+  animation: mystical-drift 5s ease-in-out infinite;
+}
+
+.animate-ethereal-float {
+  animation: ethereal-float 6s ease-in-out infinite;
+}
+
+.animate-celestial-aura {
+  animation: celestial-aura 8s ease-in-out infinite;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+  border-radius: 6px;
+  border: 1px solid hsl(var(--border));
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, 
+    hsl(var(--primary)) 0%, 
+    hsl(var(--accent)) 50%, 
+    hsl(var(--primary)) 100%
+  );
+  border-radius: 6px;
+  border: 2px solid hsl(var(--background));
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, 
+    hsl(var(--accent)) 0%, 
+    hsl(var(--primary)) 50%, 
+    hsl(var(--accent)) 100%
+  );
+  box-shadow: 
+    inset 0 0 5px rgba(0, 0, 0, 0.2),
+    0 0 8px hsl(var(--accent) / 0.3);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: hsl(var(--primary));
+}
+
+::-webkit-scrollbar-corner {
+  background: hsl(var(--background));
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary)) hsl(var(--background));
+}
+
+/* Mystical scrollbar glow effect */
+::-webkit-scrollbar-thumb {
+  position: relative;
+}
+
+::-webkit-scrollbar-thumb::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 50%;
+  background: linear-gradient(180deg, 
+    transparent 0%,
+    hsl(var(--accent) / 0.8) 20%,
+    hsl(var(--accent)) 50%,
+    hsl(var(--accent) / 0.8) 80%,
+    transparent 100%
+  );
+  border-radius: 2px;
+}
+
+/* Scrollbar celestial decorations */
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg,
+    hsl(var(--background)) 0%,
+    hsl(var(--card)) 20%,
+    hsl(var(--background)) 40%,
+    hsl(var(--card)) 60%,
+    hsl(var(--background)) 80%,
+    hsl(var(--card)) 100%
+  );
+  background-size: 100% 20px;
+  animation: scrollbar-stars 10s linear infinite;
+}
+
+@keyframes scrollbar-stars {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+/* Enhanced scrollbar with mystical patterns */
+::-webkit-scrollbar-track:hover {
+  background: linear-gradient(180deg,
+    hsl(var(--background)) 0%,
+    hsl(var(--primary) / 0.1) 25%,
+    hsl(var(--accent) / 0.1) 50%,
+    hsl(var(--primary) / 0.1) 75%,
+    hsl(var(--background)) 100%
+  );
+}
+
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar on mobile for cleaner look */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    border: 1px solid hsl(var(--background));
+  }
 }
