@@ -112,11 +112,11 @@ export default function BlogPage() {
   const regularPosts = filteredPosts.filter(post => !post.featured)
 
   return (
-    <div className="min-h-screen pt-24">
+    <div className="min-h-screen pt-24 blog-page">
       <div className="container mx-auto px-4 py-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4 text-foreground gradient-text">
+          <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4 gradient-text">
             Spiritual Insights & Wisdom
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -132,7 +132,7 @@ export default function BlogPage() {
               placeholder="Search articles..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 glass-effect bg-background/50 border-border/50"
+              className="pl-10 glass-effect bg-background/80 border-border/80 dark:bg-background/50 dark:border-border/50"
             />
           </div>
           <div className="flex gap-2 flex-wrap">
@@ -142,7 +142,7 @@ export default function BlogPage() {
                 variant={selectedCategory === category ? "default" : "outline"}
                 size="sm"
                 onClick={() => setSelectedCategory(category)}
-                className="glass-effect bg-background/30 border-border/50"
+                className="glass-effect bg-background/80 border-border/80 dark:bg-background/30 dark:border-border/50"
               >
                 <Filter className="w-4 h-4 mr-1" />
                 {category}
@@ -158,7 +158,7 @@ export default function BlogPage() {
             <div className="grid md:grid-cols-2 gap-6">
               {featuredPosts.map((post) => (
                 <Link key={post.id} href={`/blog/${post.id}`}>
-                  <Card className="glass-effect hover:shadow-lg transition-all duration-300 group cursor-pointer h-full">
+                  <Card className="glass-effect hover:shadow-lg transition-all duration-300 group cursor-pointer h-full bg-card/90 border-border/80 dark:bg-card/50 dark:border-border/30">
                     <CardHeader>
                       <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
                         <Badge variant="secondary" className="bg-accent/20 text-accent">
@@ -214,7 +214,7 @@ export default function BlogPage() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {regularPosts.map((post) => (
                 <Link key={post.id} href={`/blog/${post.id}`}>
-                  <Card className="glass-effect hover:shadow-lg transition-all duration-300 group cursor-pointer h-full">
+                  <Card className="glass-effect hover:shadow-lg transition-all duration-300 group cursor-pointer h-full bg-card/90 border-border/80 dark:bg-card/50 dark:border-border/30">
                     <CardHeader>
                       <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
                         <Badge variant="outline" className="border-accent/50 text-accent">

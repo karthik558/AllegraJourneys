@@ -82,7 +82,7 @@ export function Newsletter() {
   return (
     <section className="py-20">
       <div className="container mx-auto px-4">
-        <Card className="max-w-2xl mx-auto glass-effect border-accent/20 relative overflow-hidden">
+        <Card className="max-w-2xl mx-auto glass-effect border-accent/20 bg-card/90 dark:bg-card/50 border-border/80 dark:border-accent/20 relative overflow-hidden">
           {/* Cosmic background elements */}
           <div className="absolute top-4 left-4 text-accent/20 text-xl animate-twinkle">✦</div>
           <div className="absolute bottom-4 right-4 text-accent/20 text-xl animate-constellation">☾</div>
@@ -116,7 +116,7 @@ export function Newsletter() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="flex-1 border-accent/20 focus:border-accent glass-effect"
+                    className="flex-1 border-accent/20 focus:border-accent glass-effect bg-background/80 dark:bg-background/50"
                     disabled={isLoading}
                   />
                   <Button 

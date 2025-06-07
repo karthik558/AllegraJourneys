@@ -14,13 +14,13 @@
   --secondary: 240 4.8% 95.9%;
   --secondary-foreground: 240 5.9% 10%;
   --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
+  --muted-foreground: 240 3.8% 36.1%;
   --accent: 280 100% 70%;
   --accent-foreground: 300 100% 98%;
   --accent-rgb: 189, 85, 255;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
-  --border: 240 5.9% 90%;
+  --border: 240 5.9% 85%;
   --input: 240 5.9% 90%;
   --ring: 300 76% 20%;
   --radius: 0.5rem;
@@ -383,133 +383,118 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Glowing border effect */
-.glow-border {
-  position: relative;
-  overflow: hidden;
-}
-
-.glow-border::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  background: linear-gradient(45deg, transparent, hsl(var(--accent)), transparent);
-  border-radius: inherit;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: subtract;
-  animation: gradient-x 3s ease-in-out infinite;
-}
-
-/* Enhanced hover effects */
-.hover-lift {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.hover-lift:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(var(--accent-rgb), 0.15);
-}
-
-/* Improved section spacing */
-section {
-  scroll-margin-top: 80px;
-}
-
-/* Header specific styles for better visibility */
-header.glass-effect {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.15);
-  min-height: 64px;
-  display: flex !important;
-  align-items: center !important;
-}
-
-.dark header.glass-effect {
-  background: rgba(0, 0, 0, 0.6);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Ensure header text is always visible */
-header .text-foreground {
-  color: hsl(var(--foreground)) !important;
-}
-
-/* Additional header content visibility */
-header * {
-  visibility: visible !important;
-  opacity: 1 !important;
-  color: inherit !important;
-}
-
-header button {
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-
-header nav * {
-  color: hsl(var(--foreground)) !important;
-}
-
-.dark header nav * {
-  color: hsl(var(--foreground)) !important;
-}
-
-.dark header .text-foreground {
-  color: hsl(var(--foreground)) !important;
-}
-
-/* Button enhancements for header */
-header .btn-nav {
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
-  font-weight: 500;
-  transition: all 0.2s ease-in-out;
-}
-
-header .btn-nav:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.dark header .btn-nav:hover {
-  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
-}
-
-/* Brand name styling for header */
-header .brand-name {
-  color: hsl(var(--primary)) !important;
-  font-weight: bold !important;
-  /* Gradient as enhancement, but fallback to solid color */
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-  background-clip: text;
-  -webkit-background-clip: text;
-  background-size: 200% 200%;
-  animation: gradient-shift 4s ease-in-out infinite;
-}
-
-.dark header .brand-name {
-  color: hsl(var(--accent)) !important;
-  background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
-  background-clip: text;
-  -webkit-background-clip: text;
-}
-
-/* Ensure header is always visible and above other elements */
-header {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  z-index: 9999 !important;
-  width: 100% !important;
+/* Blog page light mode improvements */
+.light .glass-effect {
   background: rgba(255, 255, 255, 0.95) !important;
-  border-bottom: 2px solid rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.dark header {
-  background: rgba(0, 0, 0, 0.95) !important;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1) !important;
+.light .glass-effect:hover {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Improved card contrast in light mode */
+.light .bg-card\/90 {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Input field improvements for light mode */
+.light .bg-background\/80 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Filter button improvements */
+.light button.glass-effect {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.light button.glass-effect:hover {
+  background: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+  border: 1px solid hsl(var(--accent)) !important;
+}
+
+/* Enhanced button visibility in light mode */
+.light button[variant="outline"] {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.light button[variant="outline"]:hover {
+  background-color: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+  border-color: hsl(var(--accent)) !important;
+}
+
+.light button[variant="ghost"] {
+  color: hsl(var(--foreground)) !important;
+}
+
+.light button[variant="ghost"]:hover {
+  background-color: hsl(var(--accent) / 0.1) !important;
+  color: hsl(var(--accent)) !important;
+}
+
+/* Enhanced search input in light mode */
+.light input[type="text"] {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.light input[type="text"]:focus {
+  border-color: hsl(var(--accent)) !important;
+  box-shadow: 0 0 0 2px hsl(var(--accent) / 0.2) !important;
+}
+
+/* Badge text improvements */
+.light .badge {
+  color: hsl(var(--foreground)) !important;
+}
+
+.light .badge[variant="secondary"] {
+  background-color: hsl(var(--accent) / 0.15) !important;
+  color: hsl(var(--accent)) !important;
+  border: 1px solid hsl(var(--accent) / 0.3) !important;
+}
+
+.light .badge[variant="outline"] {
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Calendar and clock icon visibility */
+.light .lucide-calendar,
+.light .lucide-clock,
+.light .lucide-user,
+.light .lucide-search,
+.light .lucide-filter {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Link hover states in light mode */
+.light a:hover {
+  color: hsl(var(--accent)) !important;
+}
+
+/* Card description text */
+.light .card-description {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Enhanced glass effect for better light mode contrast */
+.light .glass-effect {
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
 }
 
 /* Enhanced dark mode visibility fixes */
@@ -529,6 +514,15 @@ header {
 /* Gradient text effect for special headings */
 .gradient-text {
   background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease-in-out infinite;
+}
+
+.light .gradient-text {
+  background: linear-gradient(135deg, hsl(300 76% 15%), hsl(280 100% 60%));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -707,4 +701,81 @@ header {
 .dark .back-to-blog-btn:hover {
   color: hsl(var(--accent-foreground)) !important;
   background-color: hsl(var(--accent)) !important;
+}
+
+/* Final light mode comprehensive fixes */
+.light {
+  color-scheme: light;
+}
+
+.light * {
+  box-shadow: none !important;
+}
+
+.light .min-h-screen {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 1) 0%, 
+    rgba(248, 250, 252, 1) 50%, 
+    rgba(241, 245, 249, 1) 100%);
+}
+
+/* Newsletter specific light mode improvements */
+.light .newsletter .bg-accent\/10 {
+  background-color: hsl(var(--accent) / 0.08) !important;
+  border: 1px solid hsl(var(--accent) / 0.2) !important;
+}
+
+.light .newsletter .text-accent {
+  color: hsl(var(--accent)) !important;
+}
+
+/* Checkbox improvements in light mode */
+.light .checkbox {
+  border: 2px solid hsl(var(--border)) !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.light .checkbox:checked {
+  background-color: hsl(var(--accent)) !important;
+  border-color: hsl(var(--accent)) !important;
+}
+
+/* Form label improvements */
+.light label {
+  color: hsl(var(--foreground)) !important;
+  font-weight: 500;
+}
+
+/* Enhanced shadow for cards in light mode */
+.light .glass-effect:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Ensure all icons are visible */
+.light .lucide {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.light .text-accent .lucide {
+  color: hsl(var(--accent)) !important;
+}
+
+/* Blog page specific title styling */
+.light .blog-page h1 {
+  color: hsl(240 10% 3.9%) !important;
+}
+
+.light .blog-page h2 {
+  color: hsl(240 10% 3.9%) !important;
+}
+
+/* Reset button styling for better light mode appearance */
+.light button {
+  color: inherit !important;
+}
+
+.light button:not([variant]) {
+  background-color: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+  border: 1px solid hsl(var(--accent)) !important;
 }
