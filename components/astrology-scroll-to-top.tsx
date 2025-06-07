@@ -51,56 +51,58 @@ export function AstrologyScrollToTop() {
           </svg>
         </div>
 
-        {/* Enhanced mystical particle field */}
+        {/* Subtle mystical particle field */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-full">
-          {/* Primary sparkle layer */}
-          {Array.from({ length: 12 }, (_, i) => (
+          {/* Primary sparkle layer - reduced from 12 to 4 */}
+          {Array.from({ length: 4 }, (_, i) => (
             <div
               key={`primary-${i}`}
               className="absolute bg-accent rounded-full animate-celestial-sparkle"
               style={{
-                width: `${2 + Math.random() * 3}px`,
-                height: `${2 + Math.random() * 3}px`,
-                left: `${15 + Math.random() * 70}%`,
-                top: `${15 + Math.random() * 70}%`,
-                animationDelay: `${i * 0.4}s`,
-                animationDuration: `${2 + Math.random() * 3}s`,
-                boxShadow: '0 0 6px hsl(var(--accent))'
+                width: `${2 + Math.random() * 2}px`,
+                height: `${2 + Math.random() * 2}px`,
+                left: `${20 + Math.random() * 60}%`,
+                top: `${20 + Math.random() * 60}%`,
+                animationDelay: `${i * 0.8}s`,
+                animationDuration: `${3 + Math.random() * 2}s`,
+                boxShadow: '0 0 4px hsl(var(--accent))',
+                opacity: 0.7
               }}
             />
           ))}
           
-          {/* Secondary sparkle layer */}
-          {Array.from({ length: 8 }, (_, i) => (
+          {/* Secondary sparkle layer - reduced from 8 to 3 */}
+          {Array.from({ length: 3 }, (_, i) => (
             <div
               key={`secondary-${i}`}
               className="absolute bg-primary rounded-full animate-mystical-drift"
               style={{
-                width: `${1 + Math.random() * 2}px`,
-                height: `${1 + Math.random() * 2}px`,
-                left: `${20 + Math.random() * 60}%`,
-                top: `${20 + Math.random() * 60}%`,
-                animationDelay: `${i * 0.6}s`,
-                animationDuration: `${3 + Math.random() * 2}s`,
-                boxShadow: '0 0 4px hsl(var(--primary))'
+                width: `${1 + Math.random() * 1.5}px`,
+                height: `${1 + Math.random() * 1.5}px`,
+                left: `${25 + Math.random() * 50}%`,
+                top: `${25 + Math.random() * 50}%`,
+                animationDelay: `${i * 1}s`,
+                animationDuration: `${4 + Math.random() * 2}s`,
+                boxShadow: '0 0 3px hsl(var(--primary))',
+                opacity: 0.6
               }}
             />
           ))}
           
-          {/* Ethereal mist particles */}
-          {Array.from({ length: 6 }, (_, i) => (
+          {/* Ethereal mist particles - reduced from 6 to 2 */}
+          {Array.from({ length: 2 }, (_, i) => (
             <div
               key={`mist-${i}`}
-              className="absolute bg-gradient-to-r from-accent/30 to-primary/20 rounded-full animate-ethereal-float"
+              className="absolute bg-gradient-to-r from-accent/20 to-primary/15 rounded-full animate-ethereal-float"
               style={{
-                width: `${4 + Math.random() * 6}px`,
-                height: `${4 + Math.random() * 6}px`,
-                left: `${10 + Math.random() * 80}%`,
-                top: `${10 + Math.random() * 80}%`,
-                animationDelay: `${i * 0.8}s`,
-                animationDuration: `${4 + Math.random() * 3}s`,
+                width: `${3 + Math.random() * 4}px`,
+                height: `${3 + Math.random() * 4}px`,
+                left: `${30 + Math.random() * 40}%`,
+                top: `${30 + Math.random() * 40}%`,
+                animationDelay: `${i * 1.5}s`,
+                animationDuration: `${5 + Math.random() * 2}s`,
                 filter: 'blur(1px)',
-                opacity: 0.4
+                opacity: 0.3
               }}
             />
           ))}
@@ -112,9 +114,8 @@ export function AstrologyScrollToTop() {
             <div className="whitespace-nowrap font-medium mb-1 text-accent-foreground">✦ Ascend to the</div>
             <div className="whitespace-nowrap font-bold text-accent-foreground">Celestial Realm ✦</div>
             
-            {/* Tooltip sparkles */}
-            <div className="absolute -top-1 -right-1 w-2 h-2 bg-accent rounded-full animate-ping opacity-60"></div>
-            <div className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-primary rounded-full animate-pulse opacity-80"></div>
+            {/* Subtle tooltip sparkle */}
+            <div className="absolute -top-1 -right-1 w-1.5 h-1.5 bg-accent rounded-full animate-pulse opacity-50"></div>
           </div>
           
           {/* Enhanced tooltip arrow */}
@@ -131,10 +132,10 @@ export function AstrologyScrollToTop() {
         style={{ transform: `rotate(${rotation * 0.3}deg)` }}
       >
         <div className="w-full h-full rounded-full border border-accent/20 animate-pulse"></div>
-        {/* Orbital stars */}
-        {[0, 72, 144, 216, 288].map((angle, index) => {
+        {/* Orbital stars - reduced from 5 to 3 */}
+        {[0, 120, 240].map((angle, index) => {
           const radian = (angle * Math.PI) / 180
-          const radius = 32
+          const radius = 30
           const x = Math.cos(radian) * radius
           const y = Math.sin(radian) * radius
           
@@ -146,8 +147,9 @@ export function AstrologyScrollToTop() {
                 left: `calc(50% + ${x}px)`,
                 top: `calc(50% + ${y}px)`,
                 transform: 'translate(-50%, -50%)',
-                animationDelay: `${index * 0.4}s`,
-                boxShadow: '0 0 4px hsl(var(--accent))'
+                animationDelay: `${index * 0.8}s`,
+                boxShadow: '0 0 3px hsl(var(--accent))',
+                opacity: 0.8
               }}
             />
           )
