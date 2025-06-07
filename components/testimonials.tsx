@@ -1,7 +1,7 @@
 "use client"
 
 import { Card, CardContent } from "@/components/ui/card"
-import { Star, Quote } from "lucide-react"
+import { Quote } from "lucide-react"
 
 const testimonials = [
   {
@@ -9,106 +9,155 @@ const testimonials = [
     location: "California, USA",
     service: "Jyotish Reading",
     rating: 5,
-    quote: "The depth of insight from my birth chart reading was extraordinary. Allegra helped me understand patterns I'd been living unconsciously for years. Truly transformative.",
-    zodiac: "♌",
-    gradient: "from-yellow-500/20 to-orange-500/20"
+    quote: "The depth of insight from my birth chart reading was extraordinary. Allegra helped me understand patterns I'd been living unconsciously for years. Truly transformative."
   },
   {
     name: "Marcus L.",
     location: "London, UK", 
     service: "Somatic Release",
     rating: 5,
-    quote: "I came carrying years of stress in my body. Through gentle somatic work, I finally found release and peace. The healing continues to unfold weeks later.",
-    zodiac: "♐",
-    gradient: "from-stone-700/20 to-amber-700/20"
+    quote: "I came carrying years of stress in my body. Through gentle somatic work, I finally found release and peace. The healing continues to unfold weeks later."
   },
   {
     name: "Priya K.",
     location: "Mumbai, India",
     service: "Yogic Path Guidance",
     rating: 5,
-    quote: "The personalized spiritual practices have become the foundation of my daily life. Ancient wisdom made accessible and relevant for modern living.",
-    zodiac: "♓",
-    gradient: "from-green-700/20 to-green-600/20"
+    quote: "The personalized spiritual practices have become the foundation of my daily life. Ancient wisdom made accessible and relevant for modern living."
   },
   {
     name: "Elena R.",
     location: "Barcelona, Spain",
     service: "Integration Session",
     rating: 5,
-    quote: "The follow-up support helped me truly integrate the profound insights from my reading. Having ongoing guidance makes all the difference.",
-    zodiac: "♎",
-    gradient: "from-orange-800/20 to-red-800/20"
+    quote: "The follow-up support helped me truly integrate the profound insights from my reading. Having ongoing guidance makes all the difference."
   }
 ]
 
 export function Testimonials() {
   return (
-    <section className="py-20 relative overflow-hidden">
-      {/* Elegant background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/3 via-transparent to-accent/5 opacity-50"></div>
+    <section id="testimonials" className="py-32 relative overflow-hidden">
+      {/* Advanced gradient backgrounds */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.03] via-primary/[0.02] to-secondary/[0.03]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(var(--accent-rgb),0.08),transparent_50%)]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(var(--primary),0.05),transparent_50%)]"></div>
+      <div className="absolute inset-0 bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0deg,rgba(var(--accent-rgb),0.03)_45deg,transparent_90deg,rgba(var(--accent-rgb),0.03)_135deg,transparent_180deg)]"></div>
+      
+      {/* Floating particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-1/6 w-2 h-2 bg-accent/20 rounded-full animate-pulse"></div>
+        <div className="absolute top-3/4 right-1/5 w-1 h-1 bg-primary/30 rounded-full animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-4/5 w-1.5 h-1.5 bg-accent/15 rounded-full animate-pulse delay-500"></div>
+        <div className="absolute top-1/6 right-1/3 w-1 h-1 bg-primary/25 rounded-full animate-pulse delay-1500"></div>
+      </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
+        <div className="text-center mb-20">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
+            <Quote className="w-4 h-4 text-accent" />
+            <span className="text-sm font-medium text-accent">Soul Stories</span>
+          </div>
+          
+          <h2 className="text-5xl md:text-6xl font-playfair font-bold mb-8">
             Sacred Stories of
-            <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-2">
               Transformation
             </span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Real journeys of healing, awakening, and profound personal transformation shared by our soul family.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          {testimonials.map((testimonial, index) => (
+        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 max-w-8xl mx-auto">
+          {testimonials.map((testimonial, index) => {
+            // Define earth-tone gradient for each testimonial (matching other components)
+            const gradients = [
+              'from-amber-800/10 to-amber-700/10',
+              'from-orange-800/10 to-red-800/10', 
+              'from-stone-600/10 to-stone-500/10',
+              'from-green-800/10 to-green-700/10'
+            ];
+            const gradient = gradients[index % gradients.length];
+            
+            return (
             <Card
               key={testimonial.name}
-              className={`h-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${testimonial.gradient} border-accent/20 hover:border-accent/40 relative overflow-hidden group`}
+              className={`h-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${gradient} border-accent/20 hover:border-accent/40 relative overflow-hidden group`}
               style={{
                 animationDelay: `${index * 200}ms`
               }}
             >
-              {/* Elegant corner decoration */}
-              <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-accent/20 group-hover:border-accent/40 transition-colors"></div>
+              <CardContent className="p-8 text-center space-y-6 relative z-10">
+                {/* Quote icon */}
+                <div className="mb-6">
+                  <div className={`mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center group-hover:scale-110 transition-transform border border-accent/20`}>
+                    <Quote className="w-6 h-6 text-accent" />
+                  </div>
+                </div>
 
-              {/* Quote icon */}
-              <div className="absolute top-4 left-4 text-accent/20 group-hover:text-accent/40 transition-colors">
-                <Quote className="h-5 w-5" />
-              </div>
-
-              <CardContent className="p-6 space-y-4 relative z-10">
-                {/* Stars rating */}
-                <div className="flex gap-1 justify-center">
+                {/* Star rating */}
+                <div className="flex justify-center gap-1 mb-6">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-accent text-accent animate-twinkle" style={{ animationDelay: `${i * 100}ms` }} />
+                    <div
+                      key={i}
+                      className="w-5 h-5 rounded-lg bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-500 flex items-center justify-center text-xs text-white font-bold shadow-sm"
+                    >
+                      ★
+                    </div>
                   ))}
                 </div>
 
                 {/* Quote */}
-                <blockquote className="text-sm italic leading-relaxed text-center">
-                  "{testimonial.quote}"
+                <blockquote className="text-base leading-relaxed mb-8 font-light relative">
+                  <span className="text-accent/40 text-2xl absolute -top-2 -left-1">"</span>
+                  <span className="relative z-10 text-foreground">{testimonial.quote}</span>
+                  <span className="text-accent/40 text-2xl absolute -bottom-4 -right-1">"</span>
                 </blockquote>
 
                 {/* Attribution */}
-                <div className="text-center border-t border-accent/20 pt-4">
-                  <p className="font-semibold text-accent">{testimonial.name}</p>
-                  <p className="text-xs text-muted-foreground">{testimonial.location}</p>
-                  <p className="text-xs text-accent/70 font-medium mt-1">{testimonial.service}</p>
+                <div className="pt-6 border-t border-accent/20">
+                  <div className="flex items-center justify-center gap-4 mb-4">
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center text-lg font-bold text-accent border border-accent/20 transition-transform duration-300 hover:scale-105`}>
+                      {testimonial.name.split(' ')[0][0]}
+                    </div>
+                    <div className="text-left">
+                      <p className="font-semibold text-foreground text-base">{testimonial.name}</p>
+                      <p className="text-sm text-muted-foreground font-light">{testimonial.location}</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-center">
+                    <span className={`inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r ${gradient} border border-accent/20 text-sm font-medium text-accent backdrop-blur-sm`}>
+                      {testimonial.service}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Decorative element */}
+                <div className="flex justify-center space-x-2 opacity-50 group-hover:opacity-100 transition-opacity">
+                  <span className="text-accent text-xs">✦</span>
+                  <span className="text-accent text-xs">✧</span>
+                  <span className="text-accent text-xs">✦</span>
                 </div>
               </CardContent>
             </Card>
-          ))}
+            );
+          })}
         </div>
 
         {/* Call to action */}
-        <div className="text-center mt-16">
-          <p className="text-lg text-muted-foreground mb-4">
-            Ready to begin your own transformation story?
-          </p>
-          <div className="flex justify-center">
-            <div className="w-24 h-px bg-gradient-to-r from-transparent via-accent to-transparent"></div>
+        <div className="text-center mt-24">
+          <div className="max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+              Ready to begin your own transformation story?
+            </p>
+            <div className="flex items-center justify-center gap-4">
+              <div className="h-px bg-gradient-to-r from-transparent via-accent/50 to-accent w-16"></div>
+              <div className="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
+              <div className="h-px bg-gradient-to-r from-accent via-accent/50 to-transparent w-16"></div>
+            </div>
           </div>
         </div>
       </div>
