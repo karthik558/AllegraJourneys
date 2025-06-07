@@ -67,9 +67,9 @@ export function BlogPreview() {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 leading-tight">
             Wisdom from the
-            <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent pb-2">
               Sacred Blog
             </span>
           </h2>

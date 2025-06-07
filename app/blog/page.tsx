@@ -59,7 +59,7 @@ export default function BlogPage() {
       <div className="container mx-auto px-4 py-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4 gradient-text">
+          <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4 gradient-text leading-tight pb-2">
             Spiritual Insights & Wisdom
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
