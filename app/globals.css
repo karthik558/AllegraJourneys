@@ -659,123 +659,67 @@ body {
   margin-bottom: 0.5rem;
 }
 
-/* Share button styling */
-.share-buttons .hover\:bg-blue-500:hover {
-  background-color: #3b82f6 !important;
-  color: white !important;
-}
-
-.share-buttons .hover\:bg-blue-600:hover {
-  background-color: #2563eb !important;
-  color: white !important;
-}
-
-.share-buttons .hover\:bg-blue-700:hover {
-  background-color: #1d4ed8 !important;
-  color: white !important;
-}
-
-.share-buttons .hover\:bg-green-600:hover {
-  background-color: #16a34a !important;
-  color: white !important;
-}
-
-/* Back to Blog button specific styling for better visibility */
-.back-to-blog-btn {
+.blog-post-content strong {
   color: hsl(var(--foreground)) !important;
-  border-color: hsl(var(--border));
-  transition: all 0.2s ease-in-out;
+  font-weight: 600;
 }
 
-.back-to-blog-btn:hover {
-  color: hsl(var(--accent-foreground)) !important;
-  background-color: hsl(var(--accent)) !important;
-  transform: translateX(-2px);
-}
-
-.dark .back-to-blog-btn {
+.blog-post-content em {
   color: hsl(var(--foreground)) !important;
-  border-color: hsl(var(--border));
 }
 
-.dark .back-to-blog-btn:hover {
-  color: hsl(var(--accent-foreground)) !important;
-  background-color: hsl(var(--accent)) !important;
-}
-
-/* Final light mode comprehensive fixes */
-.light {
-  color-scheme: light;
-}
-
-.light * {
-  box-shadow: none !important;
-}
-
-.light .min-h-screen {
-  background: linear-gradient(135deg, 
-    rgba(255, 255, 255, 1) 0%, 
-    rgba(248, 250, 252, 1) 50%, 
-    rgba(241, 245, 249, 1) 100%);
-}
-
-/* Newsletter specific light mode improvements */
-.light .newsletter .bg-accent\/10 {
-  background-color: hsl(var(--accent) / 0.08) !important;
-  border: 1px solid hsl(var(--accent) / 0.2) !important;
-}
-
-.light .newsletter .text-accent {
-  color: hsl(var(--accent)) !important;
-}
-
-/* Checkbox improvements in light mode */
-.light .checkbox {
-  border: 2px solid hsl(var(--border)) !important;
-  background-color: rgba(255, 255, 255, 0.9) !important;
-}
-
-.light .checkbox:checked {
-  background-color: hsl(var(--accent)) !important;
-  border-color: hsl(var(--accent)) !important;
-}
-
-/* Form label improvements */
-.light label {
+.blog-post-content code {
+  background-color: hsl(var(--muted)) !important;
   color: hsl(var(--foreground)) !important;
-  font-weight: 500;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
 }
 
-/* Enhanced shadow for cards in light mode */
-.light .glass-effect:hover {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08) !important;
+.blog-post-content pre {
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 1rem 0;
 }
 
-/* Ensure all icons are visible */
-.light .lucide {
+.blog-post-content blockquote {
+  border-left: 4px solid hsl(var(--accent));
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
   color: hsl(var(--muted-foreground)) !important;
 }
 
-.light .text-accent .lucide {
-  color: hsl(var(--accent)) !important;
-}
-
-/* Blog page specific title styling */
-.light .blog-page h1 {
+/* Light mode specific improvements for blog content */
+.light .blog-post-content h1,
+.light .blog-post-content h2,
+.light .blog-post-content h3,
+.light .blog-post-content h4,
+.light .blog-post-content h5,
+.light .blog-post-content h6 {
   color: hsl(240 10% 3.9%) !important;
 }
 
-.light .blog-page h2 {
+.light .blog-post-content p,
+.light .blog-post-content li,
+.light .blog-post-content strong,
+.light .blog-post-content em {
   color: hsl(240 10% 3.9%) !important;
 }
 
-/* Reset button styling for better light mode appearance */
-.light button {
-  color: inherit !important;
+.light .blog-post-content code {
+  background-color: hsl(240 4.8% 95.9%) !important;
+  color: hsl(240 10% 3.9%) !important;
 }
 
-.light button:not([variant]) {
-  background-color: hsl(var(--accent)) !important;
-  color: hsl(var(--accent-foreground)) !important;
-  border: 1px solid hsl(var(--accent)) !important;
+.light .blog-post-content pre {
+  background-color: hsl(240 4.8% 95.9%) !important;
+  color: hsl(240 10% 3.9%) !important;
+}
+
+.light .blog-post-content blockquote {
+  color: hsl(240 3.8% 46.1%) !important;
 }

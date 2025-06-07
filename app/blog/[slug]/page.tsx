@@ -8,6 +8,9 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Calendar, Clock, User, ArrowLeft, Share2, Heart, Twitter, Facebook, Linkedin, Copy, Check } from "lucide-react"
 import { Newsletter } from "@/components/newsletter"
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import rehypeHighlight from 'rehype-highlight'
 
 interface BlogPost {
   id: string
@@ -460,6 +463,10 @@ export default function BlogPostPage() {
   useEffect(() => {
     // In a real app, this would fetch from an API
     const foundPost = mockPosts.find(p => p.id === params.slug)
+    console.log('Blog post slug:', params.slug)
+    console.log('Found post:', foundPost?.title)
+    console.log('Post content length:', foundPost?.content?.length)
+    console.log('Post content preview:', foundPost?.content?.substring(0, 100))
     setPost(foundPost || null)
     setIsLoading(false)
   }, [params.slug])
@@ -567,7 +574,7 @@ export default function BlogPostPage() {
         </Button>
 
         {/* Article Header */}
-        <Card className="glass-effect mb-8">
+        <Card className="glass-effect mb-8 bg-card/90 border-border/80 dark:bg-card/50 dark:border-border/30">
           <CardHeader className="pb-6">
             <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-4">
               <Badge variant="secondary" className="bg-accent/20 text-accent">
@@ -622,23 +629,41 @@ export default function BlogPostPage() {
         </Card>
 
         {/* Article Content */}
-        <Card className="glass-effect mb-8">
-          <CardContent className="prose prose-lg dark:prose-invert max-w-none pt-6">
-            <div 
-              className="text-foreground leading-relaxed"
-              dangerouslySetInnerHTML={{ 
-                __html: post.content.replace(/\n/g, '<br/>').replace(/#{1,6}\s+/g, match => {
-                  const level = match.trim().length;
-                  const tag = `h${Math.min(level, 6)}`;
-                  return `<${tag} class="font-playfair font-bold text-foreground mt-8 mb-4">`;
-                }).replace(/<br\/><br\/>/g, '</p><p class="mb-4">').replace(/^\s*/, '<p class="mb-4">') + '</p>'
-              }}
-            />
+        <Card className="glass-effect mb-8 bg-card/90 border-border/80 dark:bg-card/50 dark:border-border/30">
+          <CardContent className="pt-6">
+            <div className="blog-post-content prose prose-lg dark:prose-invert max-w-none">
+              <ReactMarkdown 
+                remarkPlugins={[remarkGfm]}
+                rehypePlugins={[rehypeHighlight]}
+                components={{
+                  h1: ({node, ...props}) => <h1 className="text-3xl font-playfair font-bold text-foreground mt-8 mb-6 first:mt-0" {...props} />,
+                  h2: ({node, ...props}) => <h2 className="text-2xl font-playfair font-bold text-foreground mt-6 mb-4" {...props} />,
+                  h3: ({node, ...props}) => <h3 className="text-xl font-playfair font-semibold text-foreground mt-6 mb-3" {...props} />,
+                  h4: ({node, ...props}) => <h4 className="text-lg font-playfair font-semibold text-foreground mt-4 mb-2" {...props} />,
+                  p: ({node, ...props}) => <p className="text-foreground leading-relaxed mb-4" {...props} />,
+                  ul: ({node, ...props}) => <ul className="text-foreground mb-4 pl-6 space-y-2 list-disc" {...props} />,
+                  ol: ({node, ...props}) => <ol className="text-foreground mb-4 pl-6 space-y-2 list-decimal" {...props} />,
+                  li: ({node, ...props}) => <li className="text-foreground" {...props} />,
+                  strong: ({node, ...props}) => <strong className="font-semibold text-foreground" {...props} />,
+                  em: ({node, ...props}) => <em className="italic text-foreground" {...props} />,
+                  blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-accent pl-4 italic text-muted-foreground my-4 bg-muted/30 py-2 rounded-r" {...props} />,
+                  code: ({node, className, children, ...props}: any) => {
+                    const isInline = !className || !className.includes('language-');
+                    return isInline ? 
+                      <code className="bg-muted px-2 py-1 rounded text-sm text-foreground font-mono" {...props}>{children}</code> :
+                      <code className="block bg-muted p-4 rounded overflow-x-auto text-sm text-foreground font-mono" {...props}>{children}</code>;
+                  },
+                  pre: ({node, ...props}) => <pre className="bg-muted p-4 rounded overflow-x-auto mb-4" {...props} />,
+                }}
+              >
+                {post.content}
+              </ReactMarkdown>
+            </div>
           </CardContent>
         </Card>
 
         {/* Article Footer */}
-        <Card className="glass-effect mb-8">
+        <Card className="glass-effect mb-8 bg-card/90 border-border/80 dark:bg-card/50 dark:border-border/30">
           <CardContent className="pt-6">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-4">
