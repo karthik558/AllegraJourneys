@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { Calendar, Clock, User, ArrowLeft, Share2, Heart } from "lucide-react"
+import { Calendar, Clock, User, ArrowLeft, Share2, Heart, Twitter, Facebook, Linkedin, Copy, Check } from "lucide-react"
 import { Newsletter } from "@/components/newsletter"
 
 interface BlogPost {
@@ -125,7 +125,328 @@ Jyotish is a profound tool for self-understanding that can illuminate your path 
     tags: ["Astrology", "Birth Chart", "Vedic"],
     featured: true
   },
-  // Add other posts here...
+  {
+    id: "power-of-somatic-release",
+    title: "The Power of Somatic Release",
+    excerpt: "Learn how stored emotions in the body can be released through conscious breathwork and movement practices.",
+    content: `
+# The Power of Somatic Release
+
+Our bodies hold the wisdom of every experience we've ever had. Trauma, stress, and unexpressed emotions become stored in our cellular memory, creating patterns of tension and dis-ease that can persist for years or even decades.
+
+## Understanding Somatic Experience
+
+Somatic therapy recognizes that the body and mind are inseparable. When we experience overwhelming stress or trauma, our nervous system activates survival responses - fight, flight, or freeze. Sometimes, these responses get stuck, leaving us in a chronic state of hypervigilance or numbness.
+
+### Signs Your Body is Holding Trauma
+
+- Chronic tension in specific areas
+- Unexplained physical symptoms
+- Feeling disconnected from your body
+- Difficulty breathing deeply
+- Hypervigilance or anxiety
+- Depression or emotional numbness
+
+## The Breath as Gateway
+
+Conscious breathing is one of the most powerful tools for somatic release. Unlike many bodily functions, breathing bridges the conscious and unconscious, giving us direct access to our nervous system.
+
+### Simple Breathing Practice
+
+1. Find a comfortable position
+2. Place one hand on chest, one on belly
+3. Breathe slowly, allowing the belly to expand
+4. Notice areas of restriction without forcing
+5. Send breath to tense areas with compassion
+
+## Movement and Release
+
+Gentle movement can help trapped energy find expression and flow. This isn't about perfect form - it's about authentic expression of what wants to move through you.
+
+### Practices to Try
+
+- **Shaking** - Allow your body to shake naturally
+- **Dancing** - Move however feels good
+- **Stretching** - Follow your body's impulses
+- **Walking** - Mindful movement in nature
+
+## The Role of Awareness
+
+Healing happens when we can be present with our experience without immediately trying to fix or change it. This compassionate awareness allows the nervous system to gradually discharge stored activation.
+
+### Developing Body Awareness
+
+- Regular body scans
+- Noticing sensations throughout the day
+- Journaling about physical experiences
+- Working with a somatic practitioner
+
+## Integration and Patience
+
+Somatic healing is not linear. There may be periods of intensity followed by integration. Trust your body's wisdom and go at your own pace.
+
+Remember: You don't need to understand the story to release the pattern. Your body knows how to heal when given the right conditions.
+    `,
+    author: "Allegra Journey",
+    publishedAt: "2024-11-28",
+    readTime: 6,
+    category: "Somatic",
+    tags: ["Healing", "Breathwork", "Embodiment"],
+    featured: false
+  },
+  {
+    id: "walking-yogic-path-modern-times",
+    title: "Walking the Yogic Path in Modern Times",
+    excerpt: "Integrating ancient yogic principles into contemporary life for spiritual growth and inner peace.",
+    content: `
+# Walking the Yogic Path in Modern Times
+
+The ancient practice of yoga offers timeless wisdom for navigating the complexities of modern life. More than physical postures, yoga is a complete system for spiritual development and conscious living.
+
+## The Eight Limbs of Yoga
+
+Patanjali's eight-limbed path provides a comprehensive framework for yogic living:
+
+### 1. Yamas (Ethical Restraints)
+- **Ahimsa** - Non-violence in thought, word, and action
+- **Satya** - Truthfulness and authenticity
+- **Asteya** - Non-stealing, including time and energy
+- **Brahmacharya** - Conscious use of vital energy
+- **Aparigraha** - Non-possessiveness and contentment
+
+### 2. Niyamas (Observances)
+- **Saucha** - Cleanliness of body and mind
+- **Santosha** - Contentment and gratitude
+- **Tapas** - Disciplined practice and focus
+- **Svadhyaya** - Self-study and reflection
+- **Ishvara Pranidhana** - Surrender to the divine
+
+### 3. Asana (Physical Postures)
+Creating stability and ease in the body to support meditation and spiritual practice.
+
+### 4. Pranayama (Breath Control)
+Working with the life force energy through conscious breathing techniques.
+
+### 5. Pratyahara (Withdrawal of Senses)
+Learning to turn attention inward, away from external distractions.
+
+### 6. Dharana (Concentration)
+Developing the ability to focus the mind on a single object or concept.
+
+### 7. Dhyana (Meditation)
+Sustained awareness and presence without effort or struggle.
+
+### 8. Samadhi (Union/Absorption)
+The ultimate goal - complete absorption in pure consciousness.
+
+## Practical Application in Daily Life
+
+### Morning Practice
+- Begin with gratitude and intention setting
+- Include breathwork, movement, and meditation
+- Even 10-15 minutes can transform your day
+
+### Mindful Consumption
+- Choose foods that nourish body and spirit
+- Consume media consciously
+- Create space for silence and reflection
+
+### Relationship as Practice
+- Practice ahimsa in all interactions
+- Listen deeply and speak truthfully
+- See others as reflections of the divine
+
+### Work as Seva (Service)
+- Approach work as an offering
+- Find meaning in contribution to others
+- Balance effort with surrender
+
+## Overcoming Modern Challenges
+
+### Information Overload
+- Regular digital detoxes
+- Prioritize inner wisdom over external opinions
+- Create boundaries around consumption
+
+### Anxiety and Stress
+- Use breath awareness as anchor
+- Practice present-moment awareness
+- Remember impermanence of all conditions
+
+### Materialism and Comparison
+- Cultivate gratitude for what you have
+- Find joy in simplicity
+- Define success by inner peace rather than external achievements
+
+## The Gradual Path
+
+Yoga is a lifelong journey, not a destination. Start where you are and progress gradually:
+
+1. **Begin with awareness** - Simply notice your patterns
+2. **Choose one practice** - Consistency over intensity
+3. **Find community** - Connect with fellow seekers
+4. **Study the teachings** - Learn from authentic sources
+5. **Trust the process** - Allow transformation to unfold naturally
+
+## Integration Beyond the Mat
+
+The true test of yogic practice is how we show up in daily life. Can we maintain equanimity in traffic? Respond with compassion when triggered? Find peace amid chaos?
+
+This is the real yoga - the union of ancient wisdom with contemporary living, creating a life of purpose, peace, and profound fulfillment.
+    `,
+    author: "Allegra Journey",
+    publishedAt: "2024-11-25",
+    readTime: 10,
+    category: "Yogic Path",
+    tags: ["Yoga", "Spirituality", "Lifestyle"],
+    featured: true
+  },
+  {
+    id: "moon-cycles-emotional-healing",
+    title: "Moon Cycles and Emotional Healing",
+    excerpt: "How lunar phases affect our emotional states and can be used for deeper healing work.",
+    content: `
+# Moon Cycles and Emotional Healing
+
+For millennia, humans have recognized the profound connection between lunar cycles and our inner emotional landscape. Just as the moon influences the tides, it also affects the fluid nature of our emotions and psyche.
+
+## Understanding Lunar Influence
+
+The moon's gravitational pull affects all water on Earth, including the water in our bodies (which comprises 60-70% of our total mass). This creates subtle but measurable effects on our nervous system, sleep patterns, and emotional states.
+
+### Scientific Backing
+
+Research has shown correlations between lunar phases and:
+- Sleep quality and duration
+- Mood fluctuations
+- Hormonal cycles
+- Emergency room visits
+- Surgical outcomes
+
+## The Four Primary Phases
+
+### New Moon (Dark Moon)
+**Energy:** Introspection, new beginnings, setting intentions
+**Emotional themes:** Rest, reflection, planning
+**Healing work:** 
+- Setting intentions for the cycle ahead
+- Inner child work
+- Shadow integration
+- Meditation and stillness practices
+
+### Waxing Moon
+**Energy:** Building, growing, manifesting
+**Emotional themes:** Optimism, momentum, expansion
+**Healing work:**
+- Taking action on intentions
+- Building healthy habits
+- Creativity and expression
+- Confidence building
+
+### Full Moon
+**Energy:** Peak intensity, illumination, release
+**Emotional themes:** Heightened emotions, clarity, completion
+**Healing work:**
+- Releasing what no longer serves
+- Forgiveness practices
+- Celebration of progress
+- Energy clearing and cleansing
+
+### Waning Moon
+**Energy:** Letting go, gratitude, wisdom integration
+**Emotional themes:** Reflection, gratitude, preparation
+**Healing work:**
+- Processing experiences
+- Gratitude practices
+- Wisdom integration
+- Preparing for new cycle
+
+## Working with Your Personal Lunar Calendar
+
+### Track Your Patterns
+Keep a moon journal noting:
+- Your emotional state each day
+- Energy levels
+- Sleep quality
+- Dreams and intuitive insights
+- Relationship dynamics
+
+### Align Your Healing Work
+
+**New Moon Practices:**
+- Vision boarding
+- Journaling intentions
+- Cord cutting ceremonies
+- Deep rest and self-care
+
+**Full Moon Practices:**
+- Release rituals
+- Emotional expression through art/movement
+- Forgiveness letters (burn after writing)
+- Community gatherings and sharing
+
+## Moon Signs and Emotional Themes
+
+The zodiac sign the moon is transiting adds another layer of influence:
+
+- **Fire signs (Aries, Leo, Sagittarius):** Action, passion, inspiration
+- **Earth signs (Taurus, Virgo, Capricorn):** Grounding, practical healing, body work
+- **Air signs (Gemini, Libra, Aquarius):** Communication, relationships, mental clarity
+- **Water signs (Cancer, Scorpio, Pisces):** Deep emotional work, intuition, psychic healing
+
+## Creating Lunar Rituals
+
+### Simple New Moon Ritual
+1. Create sacred space with candles or crystals
+2. Write intentions for the coming cycle
+3. Meditate on what you wish to cultivate
+4. Plant seeds (literal or metaphorical)
+5. Rest in the darkness and silence
+
+### Simple Full Moon Ritual
+1. Light a white candle
+2. Write what you're ready to release
+3. Safely burn the paper
+4. Take a cleansing bath with salt or herbs
+5. Express gratitude for lessons learned
+
+## Honoring Your Sensitivity
+
+If you're highly sensitive to lunar energy:
+- Plan your schedule around moon phases
+- Use grounding techniques during intense phases
+- Seek community support during emotional peaks
+- Trust your intuitive responses
+
+## Integration with Other Practices
+
+Lunar awareness enhances:
+- Meditation and mindfulness
+- Breathwork and yoga
+- Journaling and therapy
+- Energy healing modalities
+- Relationship communication
+
+## Beyond Individual Healing
+
+Working with moon cycles can also enhance:
+- Family harmony
+- Community building
+- Business timing
+- Creative projects
+- Spiritual development
+
+Remember, you don't need to believe in astrology to benefit from lunar awareness. Simply paying attention to natural cycles can help you flow more harmoniously with life's rhythms and your own emotional landscape.
+
+The moon teaches us that everything is cyclical - emotions, energy, relationships, and healing. By aligning with these natural rhythms, we can work with our emotional nature rather than against it, creating space for deeper healing and authentic self-expression.
+    `,
+    author: "Allegra Journey",
+    publishedAt: "2024-11-22",
+    readTime: 7,
+    category: "Astrology",
+    tags: ["Moon", "Emotions", "Cycles"],
+    featured: false
+  }
 ]
 
 export default function BlogPostPage() {
@@ -134,6 +455,7 @@ export default function BlogPostPage() {
   const [post, setPost] = useState<BlogPost | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [liked, setLiked] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     // In a real app, this would fetch from an API
@@ -151,6 +473,10 @@ export default function BlogPostPage() {
   }
 
   const handleShare = async () => {
+    const url = window.location.href
+    const title = post?.title || 'Check out this article'
+
+    // Native sharing
     if (navigator.share && post) {
       try {
         await navigator.share({
@@ -158,13 +484,46 @@ export default function BlogPostPage() {
           text: post.excerpt,
           url: window.location.href,
         })
+        return
       } catch (error) {
-        // Fallback to copying URL to clipboard
-        navigator.clipboard.writeText(window.location.href)
+        // Fall through to copy URL
       }
-    } else {
-      // Fallback to copying URL to clipboard
-      navigator.clipboard.writeText(window.location.href)
+    }
+    
+    // Fallback to copying URL
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch (err) {
+      console.error('Failed to copy URL:', err)
+    }
+  }
+
+  const handlePlatformShare = async (platform: string) => {
+    const url = window.location.href
+    const title = post?.title || 'Check out this article'
+
+    // Platform-specific sharing
+    switch (platform) {
+      case 'twitter':
+        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`, '_blank')
+        break
+      case 'facebook':
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank')
+        break
+      case 'linkedin':
+        window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank')
+        break
+      case 'copy':
+        try {
+          await navigator.clipboard.writeText(url)
+          setCopied(true)
+          setTimeout(() => setCopied(false), 2000)
+        } catch (err) {
+          console.error('Failed to copy URL:', err)
+        }
+        break
     }
   }
 
@@ -185,7 +544,7 @@ export default function BlogPostPage() {
         <div className="text-center">
           <h1 className="text-2xl font-bold mb-2 text-foreground">Article Not Found</h1>
           <p className="text-muted-foreground mb-4">The article you're looking for doesn't exist.</p>
-          <Button onClick={() => router.push('/blog')} variant="outline">
+          <Button onClick={() => router.push('/blog')} variant="outline" className="back-to-blog-btn">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Blog
           </Button>
@@ -195,13 +554,13 @@ export default function BlogPostPage() {
   }
 
   return (
-    <div className="min-h-screen glass-effect">
-      <div className="container mx-auto px-4 py-12 relative z-10 max-w-4xl">
+    <div className="min-h-screen pt-24">
+      <div className="container mx-auto px-4 py-8 relative z-10 max-w-4xl">
         {/* Back Button */}
         <Button 
           onClick={() => router.push('/blog')} 
           variant="ghost" 
-          className="mb-6 hover:text-accent"
+          className="mb-6 back-to-blog-btn"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Blog
@@ -281,7 +640,7 @@ export default function BlogPostPage() {
         {/* Article Footer */}
         <Card className="glass-effect mb-8">
           <CardContent className="pt-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <div className="text-sm text-muted-foreground">
                   Was this article helpful?
@@ -291,10 +650,46 @@ export default function BlogPostPage() {
                   <Button variant="outline" size="sm">👎 No</Button>
                 </div>
               </div>
-              <Button variant="outline" size="sm" onClick={handleShare}>
-                <Share2 className="w-4 h-4 mr-2" />
-                Share Article
-              </Button>
+              
+              <div className="flex items-center gap-2 share-buttons">
+                <span className="text-sm text-muted-foreground mr-2">Share:</span>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => handlePlatformShare('twitter')}
+                  className="hover:bg-blue-500 hover:text-white"
+                >
+                  <Twitter className="w-4 h-4" />
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => handlePlatformShare('facebook')}
+                  className="hover:bg-blue-600 hover:text-white"
+                >
+                  <Facebook className="w-4 h-4" />
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => handlePlatformShare('linkedin')}
+                  className="hover:bg-blue-700 hover:text-white"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => handlePlatformShare('copy')}
+                  className="hover:bg-green-600 hover:text-white"
+                >
+                  {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                </Button>
+                <Button variant="outline" size="sm" onClick={handleShare}>
+                  <Share2 className="w-4 h-4 mr-2" />
+                  More
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>

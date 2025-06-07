@@ -16,9 +16,9 @@ export function Hero() {
       
       <div className="container mx-auto px-4 text-center z-10">
         <div className="max-w-4xl mx-auto space-y-8 animate-float">
-          <h1 className="text-5xl md:text-7xl font-playfair font-bold leading-tight">
+          <h1 className="text-5xl md:text-7xl font-playfair font-bold leading-tight pb-4">
             Welcome to Your
-            <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent font-extrabold">
+            <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent font-extrabold leading-relaxed py-2">
               Allegra Journey
             </span>
           </h1>
