@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Moon, Sun, Menu, X } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
@@ -25,10 +26,27 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           <Link 
             href="/" 
-            className="text-2xl font-playfair font-bold brand-name hover:scale-105 transition-all duration-300"
-            style={{ color: 'hsl(var(--foreground))' }}
+            className="flex items-center hover:scale-105 transition-all duration-300"
           >
-            Allegra Journeys
+            {currentTheme === 'dark' ? (
+              <Image
+                src="/logo-dark.png"
+                alt="Allegra Journeys"
+                width={180}
+                height={60}
+                className="h-12 w-auto"
+                priority
+              />
+            ) : (
+              <Image
+                src="/logo-light.png"
+                alt="Allegra Journeys"
+                width={180}
+                height={60}
+                className="h-12 w-auto"
+                priority
+              />
+            )}
           </Link>
 
           <nav className="hidden md:flex items-center space-x-2">

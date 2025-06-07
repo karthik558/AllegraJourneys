@@ -1,12 +1,45 @@
+"use client"
+
 import Link from "next/link"
+import Image from "next/image"
+import { useTheme } from "next-themes"
+import { useState, useEffect } from "react"
 
 export function Footer() {
+  const { theme, systemTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) return null
+
+  const currentTheme = theme === 'system' ? systemTheme : theme
   return (
     <footer className="border-t border-border/50 py-12">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-4 gap-8">
           <div className="space-y-4">
-            <h3 className="text-xl font-playfair font-bold text-foreground">Allegra Journeys</h3>
+            <Link href="/" className="block">
+              {currentTheme === 'dark' ? (
+                <Image
+                  src="/logo-dark.png"
+                  alt="Allegra Journeys"
+                  width={160}
+                  height={53}
+                  className="h-10 w-auto"
+                />
+              ) : (
+                <Image
+                  src="/logo-light.png"
+                  alt="Allegra Journeys"
+                  width={160}
+                  height={53}
+                  className="h-10 w-auto"
+                />
+              )}
+            </Link>
             <p className="text-sm text-muted-foreground">
               Guiding souls toward healing, wisdom, and spiritual awakening through ancient practices and modern
               understanding.
