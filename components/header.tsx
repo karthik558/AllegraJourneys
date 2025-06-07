@@ -44,6 +44,9 @@ export function Header() {
             <Button asChild variant="ghost" className="btn-nav text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
               <Link href="/yogic-path">Yogic Path</Link>
             </Button>
+            <Button asChild variant="ghost" className="btn-nav text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+              <Link href="/blog">Blog</Link>
+            </Button>
             <Button asChild variant="outline" className="btn-nav text-foreground border-accent/50 hover:text-accent-foreground hover:bg-accent transition-colors font-medium bg-accent/5">
               <Link href="/contact">Contact</Link>
             </Button>
@@ -86,6 +89,9 @@ export function Header() {
               </Button>
               <Button asChild variant="ghost" className="btn-nav justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
                 <Link href="/yogic-path">Yogic Path</Link>
+              </Button>
+              <Button asChild variant="ghost" className="btn-nav justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+                <Link href="/blog">Blog</Link>
               </Button>
               <Button asChild variant="outline" className="btn-nav justify-start text-foreground border-accent/50 hover:text-accent-foreground hover:bg-accent transition-colors font-medium mt-2 bg-accent/5">
                 <Link href="/contact">Contact</Link>
