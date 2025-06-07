@@ -7,9 +7,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { StarField } from "@/components/star-field"
 import { ZodiacWheel } from "@/components/zodiac-wheel"
-import { MoonPhases } from "@/components/moon-phases"
 import { CosmicCursor } from "@/components/cosmic-cursor"
-import { ThemeDebug } from "@/components/theme-debug"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" })
@@ -43,14 +41,12 @@ export default function RootLayout({
           <div className="relative min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
             <StarField />
             <ZodiacWheel />
-            <MoonPhases />
             <div className="hidden lg:block">
               <CosmicCursor />
             </div>
             <Header />
             {children}
             <Footer />
-            <ThemeDebug />
           </div>
         </ThemeProvider>
       </body>
