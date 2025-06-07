@@ -6,6 +6,9 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 
+// Required for Cloudflare Pages deployment
+export const runtime = 'edge'
+
 export default function ContactPage() {
   return (
     <main className="min-h-screen pt-24 pb-16">

@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     generator: 'v0.dev'
 }
 
+// Required for Cloudflare Pages deployment
+export const runtime = 'edge'
+
 export default function RootLayout({
   children,
 }: {

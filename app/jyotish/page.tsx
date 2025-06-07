@@ -1,6 +1,9 @@
 import { BookingSection } from "@/components/booking-section"
 import { Stars, Clock, Users } from "lucide-react"
 
+// Required for Cloudflare Pages deployment
+export const runtime = 'edge'
+
 export default function JyotishPage() {
   return (
     <main className="min-h-screen pt-20 relative">

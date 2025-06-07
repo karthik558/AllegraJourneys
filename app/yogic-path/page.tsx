@@ -1,6 +1,9 @@
 import { BookingSection } from "@/components/booking-section"
 import { NotebookIcon as Lotus, Clock, Compass } from "lucide-react"
 
+// Required for Cloudflare Pages deployment
+export const runtime = 'edge'
+
 export default function YogicPathPage() {
   return (
     <main className="min-h-screen pt-20 relative">

@@ -1,6 +1,9 @@
 import { BookingSection } from "@/components/booking-section"
 import { Heart, Clock, MapPin } from "lucide-react"
 
+// Required for Cloudflare Pages deployment
+export const runtime = 'edge'
+
 export default function SomaticPage() {
   return (
     <main className="min-h-screen pt-20 relative">

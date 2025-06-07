@@ -1,3 +1,6 @@
+// Required for Cloudflare Pages deployment
+export const runtime = 'edge'
+
 import { Hero } from "@/components/hero"
 import { Pillars } from "@/components/pillars"
 import { Offerings } from "@/components/offerings"

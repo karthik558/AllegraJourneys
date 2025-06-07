@@ -2,6 +2,9 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
+// Required for Cloudflare Pages deployment
+export const runtime = 'edge'
+
 export default function TermsPage() {
   return (
     <main className="min-h-screen pt-24 pb-16">
