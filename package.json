@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "cf-deploy": "npm run build && npx @cloudflare/next-on-pages",
+    "cf-preview": "npm run cf-deploy && npx wrangler pages dev .vercel/output/static"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
