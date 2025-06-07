@@ -31,21 +31,19 @@ export function Hero() {
   }, [isAnimating])
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Enhanced cosmic background elements */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-1/4 left-1/4 text-4xl text-accent animate-orbit">✦</div>
-        <div className="absolute top-3/4 right-1/4 text-3xl text-accent animate-constellation">☾</div>
-        <div className="absolute top-1/2 left-1/6 text-3xl text-accent animate-zodiac-glow">☽</div>
-        <div className="absolute bottom-1/4 left-3/4 text-2xl text-accent animate-twinkle">✧</div>
-        <div className="absolute top-1/6 right-1/6 text-2xl text-accent animate-cosmic-pulse">◈</div>
+      {/* Enhanced cosmic background elements - reduced and more subtle */}
+      <div className="absolute inset-0 opacity-10 dark:opacity-15">
+        <div className="absolute top-1/4 left-1/4 text-2xl text-accent animate-orbit">✦</div>
+        <div className="absolute top-3/4 right-1/4 text-xl text-accent animate-constellation">☾</div>
+        <div className="absolute bottom-1/4 left-3/4 text-lg text-accent animate-twinkle">✧</div>
       </div>
 
-      {/* Floating particles */}
+      {/* Floating particles - reduced count */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+        {[...Array(8)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-1 h-1 bg-accent/30 rounded-full animate-float"
+            className="absolute w-1 h-1 bg-accent/20 rounded-full animate-float"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
@@ -98,14 +96,14 @@ export function Hero() {
 
           {/* Enhanced action buttons */}
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-            <Button asChild size="lg" className="text-lg px-10 py-6 bg-accent hover:bg-accent/90 text-accent-foreground group transform hover:scale-105 transition-all duration-300">
+            <Button asChild size="lg" className="text-lg px-10 py-6 bg-accent hover:bg-accent/90 text-white hover:text-white group transform hover:scale-105 transition-all duration-300">
               <Link href="#pillars">
                 <Sparkles className="mr-2 h-5 w-5 group-hover:animate-spin" />
                 Explore My Work
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-lg px-10 py-6 border-accent text-accent hover:bg-accent hover:text-accent-foreground group transform hover:scale-105 transition-all duration-300">
+            <Button asChild variant="outline" size="lg" className="text-lg px-10 py-6 border-accent text-accent hover:bg-accent hover:text-white group transform hover:scale-105 transition-all duration-300">
               <Link href="#offerings">
                 <Calendar className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
                 Book Your Session
@@ -113,23 +111,7 @@ export function Hero() {
             </Button>
           </div>
 
-          {/* Trust indicators */}
-          <div className="flex justify-center items-center space-x-8 pt-8 opacity-70">
-            <div className="text-center">
-              <p className="text-lg font-bold text-accent">500+</p>
-              <p className="text-xs text-muted-foreground">Souls Guided</p>
-            </div>
-            <div className="w-px h-8 bg-accent/30"></div>
-            <div className="text-center">
-              <p className="text-lg font-bold text-accent">5+ Years</p>
-              <p className="text-xs text-muted-foreground">Experience</p>
-            </div>
-            <div className="w-px h-8 bg-accent/30"></div>
-            <div className="text-center">
-              <p className="text-lg font-bold text-accent">Ancient</p>
-              <p className="text-xs text-muted-foreground">Wisdom</p>
-            </div>
-          </div>
+
         </div>
       </div>
 

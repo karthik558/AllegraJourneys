@@ -32,22 +32,22 @@ export function Header() {
           </Link>
 
           <nav className="hidden md:flex items-center space-x-2">
-            <Button asChild variant="ghost" className="btn-nav text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+            <Button asChild variant="ghost" className="text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
               <Link href="/">Home</Link>
             </Button>
-            <Button asChild variant="ghost" className="btn-nav text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+            <Button asChild variant="ghost" className="text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
               <Link href="/jyotish">Jyotish</Link>
             </Button>
-            <Button asChild variant="ghost" className="btn-nav text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+            <Button asChild variant="ghost" className="text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
               <Link href="/somatic">Somatic Release</Link>
             </Button>
-            <Button asChild variant="ghost" className="btn-nav text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+            <Button asChild variant="ghost" className="text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
               <Link href="/yogic-path">Yogic Path</Link>
             </Button>
-            <Button asChild variant="ghost" className="btn-nav text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+            <Button asChild variant="ghost" className="text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
               <Link href="/blog">Blog</Link>
             </Button>
-            <Button asChild variant="outline" className="btn-nav text-foreground border-accent/50 hover:text-accent-foreground hover:bg-accent transition-colors font-medium bg-accent/5">
+            <Button asChild variant="outline" className="text-foreground border-accent/50 hover:text-white hover:bg-accent transition-colors font-medium bg-accent/5">
               <Link href="/contact">Contact</Link>
             </Button>
           </nav>
@@ -78,22 +78,22 @@ export function Header() {
         {isMenuOpen && (
           <nav className="md:hidden mt-4 pb-4 border-t border-border/20">
             <div className="flex flex-col space-y-2 pt-4">
-              <Button asChild variant="ghost" className="btn-nav justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
                 <Link href="/">Home</Link>
               </Button>
-              <Button asChild variant="ghost" className="btn-nav justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
                 <Link href="/jyotish">Jyotish</Link>
               </Button>
-              <Button asChild variant="ghost" className="btn-nav justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
                 <Link href="/somatic">Somatic Release</Link>
               </Button>
-              <Button asChild variant="ghost" className="btn-nav justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
                 <Link href="/yogic-path">Yogic Path</Link>
               </Button>
-              <Button asChild variant="ghost" className="btn-nav justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-foreground hover:text-accent hover:bg-accent/10 transition-colors">
                 <Link href="/blog">Blog</Link>
               </Button>
-              <Button asChild variant="outline" className="btn-nav justify-start text-foreground border-accent/50 hover:text-accent-foreground hover:bg-accent transition-colors font-medium mt-2 bg-accent/5">
+              <Button asChild variant="outline" className="justify-start text-foreground border-accent/50 hover:text-white hover:bg-accent transition-colors font-medium mt-2 bg-accent/5">
                 <Link href="/contact">Contact</Link>
               </Button>
             </div>

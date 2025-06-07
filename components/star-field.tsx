@@ -67,7 +67,7 @@ export function StarField() {
   }, [])
 
   return (
-    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 opacity-60">
+    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 opacity-20 dark:opacity-30 star-field">
       {/* Stars */}
       {stars.map((star) => (
         <div
@@ -90,7 +90,7 @@ export function StarField() {
       {planets.map((planet) => (
         <div
           key={planet.id}
-          className="absolute rounded-full animate-orbit animate-cosmic-pulse opacity-40"
+          className="absolute rounded-full animate-orbit animate-cosmic-pulse opacity-20"
           style={{
             left: `${planet.x}%`,
             top: `${planet.y}%`,
@@ -107,7 +107,7 @@ export function StarField() {
       {zodiacSymbols.map((zodiac) => (
         <div
           key={zodiac.id}
-          className="absolute text-accent text-lg font-bold animate-zodiac-glow opacity-10 hover:opacity-40 transition-opacity duration-300 select-none"
+          className="absolute text-accent text-lg font-bold animate-zodiac-glow opacity-5 hover:opacity-20 transition-opacity duration-300 select-none dark:opacity-10 dark:hover:opacity-30"
           style={{
             left: `${zodiac.x}%`,
             top: `${zodiac.y}%`,

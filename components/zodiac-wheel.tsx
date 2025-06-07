@@ -35,7 +35,7 @@ export function ZodiacWheel() {
   }, [])
 
   return (
-    <div className="fixed bottom-8 right-8 z-30 opacity-30 hover:opacity-80 transition-opacity duration-300 pointer-events-none">
+    <div className="fixed bottom-8 right-8 z-30 opacity-15 hover:opacity-50 transition-opacity duration-300 pointer-events-none dark:opacity-20 dark:hover:opacity-60 zodiac-wheel">
       <div 
         className="relative w-32 h-32"
         style={{ transform: `rotate(${rotation}deg)` }}

@@ -60,28 +60,7 @@ export function CallToAction() {
               </Button>
             </div>
 
-            {/* Trust indicators */}
-            <div className="pt-8 border-t border-accent/20 space-y-4">
-              <p className="text-sm text-muted-foreground">
-                Join hundreds of souls who have found healing and awakening
-              </p>
-              <div className="flex justify-center items-center space-x-6">
-                <div className="text-center">
-                  <p className="text-2xl font-bold text-accent">500+</p>
-                  <p className="text-xs text-muted-foreground">Souls Guided</p>
-                </div>
-                <div className="w-px h-8 bg-accent/20"></div>
-                <div className="text-center">
-                  <p className="text-2xl font-bold text-accent">5+ Years</p>
-                  <p className="text-xs text-muted-foreground">Experience</p>
-                </div>
-                <div className="w-px h-8 bg-accent/20"></div>
-                <div className="text-center">
-                  <p className="text-2xl font-bold text-accent">98%</p>
-                  <p className="text-xs text-muted-foreground">Satisfaction</p>
-                </div>
-              </div>
-            </div>
+
 
             {/* Bottom cosmic decoration */}
             <div className="flex justify-center items-center space-x-4 pt-6">

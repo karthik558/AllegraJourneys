@@ -723,3 +723,119 @@ body {
 .light .blog-post-content blockquote {
   color: hsl(240 3.8% 46.1%) !important;
 }
+
+/* Light mode button hover text fixes */
+.light .hover\:text-accent-foreground:hover {
+  color: white !important;
+}
+
+.light .light\:hover\:text-white:hover {
+  color: white !important;
+}
+
+.light .dark\:hover\:text-accent-foreground:hover {
+  color: hsl(var(--foreground)) !important;
+}
+
+.light .btn-nav:hover {
+  color: white !important;
+}
+
+/* Navigation hover fixes for light mode */
+.light .hover\:text-accent:hover {
+  color: white !important;
+}
+
+.light .hover\:bg-accent\/10:hover {
+  color: hsl(var(--accent)) !important;
+  background-color: hsl(var(--accent) / 0.1) !important;
+}
+
+/* Ensure Contact button text is visible in light mode */
+.light button[variant="outline"]:hover {
+  color: white !important;
+}
+
+.light .border-accent:hover {
+  color: white !important;
+}
+
+/* Hero button fixes for light mode */
+.light .hover\:bg-accent:hover {
+  color: white !important;
+}
+
+.light .hover\:bg-accent:hover * {
+  color: white !important;
+}
+
+/* Navigation ghost button hover fix */
+.light button[variant="ghost"]:hover {
+  color: hsl(var(--accent)) !important;
+  background-color: hsl(var(--accent) / 0.1) !important;
+}
+
+/* Outline button hover fix for light mode */
+.light button[variant="outline"]:hover {
+  color: white !important;
+  background-color: hsl(var(--accent)) !important;
+}
+
+/* Additional hover text fixes for light mode */
+.light .hover\:text-white:hover {
+  color: white !important;
+}
+
+.light .text-white {
+  color: white !important;
+}
+
+/* Ensure buttons with accent background always have white text */
+.light .bg-accent {
+  color: white !important;
+}
+
+.light .bg-accent * {
+  color: white !important;
+}
+
+/* Hero buttons light mode fixes */
+.light .bg-accent {
+  color: white !important;
+}
+
+.light .text-accent-foreground {
+  color: white !important;
+}
+
+.light .light\:text-white {
+  color: white !important;
+}
+
+/* Blog preview button light mode fix */
+.light .border-accent.text-accent:hover {
+  color: white !important;
+}
+
+/* Ensure all accent background buttons have white text in light mode */
+.light .hover\:bg-accent:hover {
+  color: white !important;
+}
+
+.light .hover\:bg-accent:hover * {
+  color: white !important;
+}
+
+/* Star field and zodiac reduced visibility in light mode */
+.light .star-field {
+  opacity: 0.1 !important;
+}
+
+.light .zodiac-wheel {
+  opacity: 0.08 !important;
+}
+
+/* Blog preview cosmic elements - reduced in light mode */
+.light .blog-preview .cosmic-bg {
+  opacity: 0.05 !important;
+}
