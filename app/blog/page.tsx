@@ -6,9 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
-import { Calendar, Clock, User, Search, Filter } from "lucide-react"
+import { Calendar, Clock, User, Search, Filter, Loader2 } from "lucide-react"
 import { Newsletter } from "@/components/newsletter"
-import { blogService, type BlogPost } from "@/lib/blog-service"
+import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
 
 const categories = ["All", "Jyotish", "Somatic", "Yogic Path", "Astrology"]
 
@@ -17,12 +17,24 @@ export default function BlogPage() {
   const [filteredPosts, setFilteredPosts] = useState<BlogPost[]>([])
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Load published posts from blog service
-    const publishedPosts = blogService.getPublishedPosts()
-    setPosts(publishedPosts)
-    setFilteredPosts(publishedPosts)
+    const loadPosts = async () => {
+      try {
+        setLoading(true)
+        // Load published posts from Supabase
+        const publishedPosts = await supabaseBlogService.getPublishedPosts()
+        setPosts(publishedPosts)
+        setFilteredPosts(publishedPosts)
+      } catch (error) {
+        console.error('Error loading blog posts:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadPosts()
   }, [])
 
   useEffect(() => {
@@ -44,6 +56,7 @@ export default function BlogPage() {
   }, [posts, searchTerm, selectedCategory])
 
   const formatDate = (dateString: string) => {
+    if (!dateString) return 'Not published'
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
@@ -94,6 +107,34 @@ export default function BlogPage() {
           </div>
         </div>
 
+        {/* Loading State */}
+        {loading ? (
+          <div className="flex flex-col items-center justify-center py-20">
+            <Loader2 className="h-8 w-8 animate-spin text-accent mb-4" />
+            <p className="text-muted-foreground">Loading sacred wisdom...</p>
+          </div>
+        ) : filteredPosts.length === 0 ? (
+          <div className="text-center py-20">
+            <h3 className="text-2xl font-playfair font-bold mb-4">No articles found</h3>
+            <p className="text-muted-foreground mb-8">
+              {searchTerm || selectedCategory !== "All" 
+                ? "Try adjusting your search or filter criteria." 
+                : "The sacred writings are being prepared. Check back soon for wisdom."}
+            </p>
+            {(searchTerm || selectedCategory !== "All") && (
+              <Button 
+                onClick={() => {
+                  setSearchTerm("")
+                  setSelectedCategory("All")
+                }}
+                variant="outline"
+              >
+                Clear filters
+              </Button>
+            )}
+          </div>
+        ) : (
+          <>
         {/* Featured Posts */}
         {featuredPosts.length > 0 && (
           <div className="mb-12">
@@ -110,11 +151,11 @@ export default function BlogPage() {
                         <div className="flex items-center gap-4">
                           <div className="flex items-center gap-1">
                             <Calendar className="w-4 h-4" />
-                            {formatDate(post.publishedAt)}
+                            {formatDate(post.published_at)}
                           </div>
                           <div className="flex items-center gap-1">
                             <Clock className="w-4 h-4" />
-                            {post.readTime} min read
+                            {post.read_time} min read
                           </div>
                         </div>
                       </div>
@@ -165,7 +206,7 @@ export default function BlogPage() {
                         </Badge>
                         <div className="flex items-center gap-1">
                           <Clock className="w-4 h-4" />
-                          {post.readTime} min
+                          {post.read_time} min
                         </div>
                       </div>
                       <CardTitle className="text-lg group-hover:text-accent transition-colors">
@@ -179,7 +220,7 @@ export default function BlogPage() {
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-1 text-sm text-muted-foreground">
                           <Calendar className="w-4 h-4" />
-                          {formatDate(post.publishedAt)}
+                          {formatDate(post.published_at)}
                         </div>
                         <Button variant="ghost" size="sm" className="group-hover:text-accent-foreground group-hover:bg-accent transition-colors text-foreground hover:text-accent-foreground">
                           Read More
@@ -199,24 +240,7 @@ export default function BlogPage() {
             </div>
           </div>
         )}
-
-        {/* No Results */}
-        {filteredPosts.length === 0 && (
-          <div className="text-center py-12">
-            <h3 className="text-xl font-semibold mb-2 text-foreground">No articles found</h3>
-            <p className="text-muted-foreground mb-4">
-              Try adjusting your search terms or category filter.
-            </p>
-            <Button 
-              onClick={() => {
-                setSearchTerm("")
-                setSelectedCategory("All")
-              }}
-              variant="outline"
-            >
-              Reset Filters
-            </Button>
-          </div>
+        </>
         )}
 
         {/* Newsletter Subscription */}

@@ -5,31 +5,39 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
-import { blogService } from "@/lib/blog-service"
+import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
 import { useEffect, useState } from "react"
-
-interface BlogPost {
-  id: string
-  title: string
-  excerpt: string
-  category: string
-  readTime: number
-  publishedAt: string
-}
 
 export function BlogPreview() {
   const [featuredPosts, setFeaturedPosts] = useState<BlogPost[]>([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Get the 3 most recent published posts
-    const allPosts = blogService.getPublishedPosts()
-    const recentPosts = allPosts
-      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-      .slice(0, 3)
-    setFeaturedPosts(recentPosts)
+    const loadFeaturedPosts = async () => {
+      try {
+        setLoading(true)
+        // Get featured posts, fallback to recent published posts
+        let posts = await supabaseBlogService.getFeaturedPosts()
+        
+        if (posts.length === 0) {
+          // If no featured posts, get 3 most recent published posts
+          const allPosts = await supabaseBlogService.getPublishedPosts()
+          posts = allPosts.slice(0, 3)
+        }
+        
+        setFeaturedPosts(posts)
+      } catch (error) {
+        console.error('Error loading featured posts:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadFeaturedPosts()
   }, [])
 
   const formatDate = (dateString: string) => {
+    if (!dateString) return 'Not published'
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
@@ -79,7 +87,31 @@ export function BlogPreview() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {featuredPosts.map((post, index) => (
+          {loading ? (
+            // Loading skeleton
+            Array.from({ length: 3 }).map((_, index) => (
+              <Card key={index} className="h-full glass-effect bg-gradient-to-br from-primary/3 to-accent/5 border-accent/20">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="w-20 h-6 bg-accent/20 rounded animate-pulse"></div>
+                    <div className="w-16 h-4 bg-muted/50 rounded animate-pulse"></div>
+                  </div>
+                  <div className="w-full h-6 bg-muted/50 rounded animate-pulse"></div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <div className="w-full h-4 bg-muted/50 rounded animate-pulse"></div>
+                    <div className="w-3/4 h-4 bg-muted/50 rounded animate-pulse"></div>
+                  </div>
+                  <div className="flex items-center justify-between pt-4 border-t border-accent/20">
+                    <div className="w-24 h-4 bg-muted/50 rounded animate-pulse"></div>
+                    <div className="w-4 h-4 bg-muted/50 rounded animate-pulse"></div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))
+          ) : featuredPosts.length > 0 ? (
+            featuredPosts.map((post, index) => (
             <Card
               key={post.id}
               className={`h-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${getGradient(post.category)} border-accent/20 hover:border-accent/40 relative overflow-hidden group`}
@@ -97,7 +129,7 @@ export function BlogPreview() {
                   </Badge>
                   <div className="flex items-center text-xs text-muted-foreground">
                     <Clock className="h-3 w-3 mr-1" />
-                    {post.readTime} min read
+                    {post.read_time} min read
                   </div>
                 </div>
                 <CardTitle className="font-playfair text-xl group-hover:text-accent transition-colors">
@@ -113,7 +145,7 @@ export function BlogPreview() {
                 <div className="flex items-center justify-between pt-4 border-t border-accent/20">
                   <div className="flex items-center text-xs text-muted-foreground">
                     <Calendar className="h-3 w-3 mr-1" />
-                    {formatDate(post.publishedAt)}
+                    {formatDate(post.published_at)}
                   </div>
                   <Link href={`/blog/${post.id}`} className="group/link">
                     <ArrowRight className="h-4 w-4 text-accent group-hover/link:translate-x-1 transition-transform" />
@@ -121,7 +153,13 @@ export function BlogPreview() {
                 </div>
               </CardContent>
             </Card>
-          ))}
+          ))
+          ) : (
+            // No posts available
+            <div className="col-span-full text-center py-12">
+              <p className="text-lg text-muted-foreground">No blog posts available yet.</p>
+            </div>
+          )}
         </div>
 
         {/* View all posts button */}

@@ -29,10 +29,14 @@ import {
   Save,
   X,
   CheckCircle,
-  Monitor
+  Monitor,
+  Loader2,
+  LogOut
 } from "lucide-react"
-import { newsletterService, emailTemplates, type NewsletterEmail } from "@/lib/newsletter-service"
-import { blogService, type BlogPost } from "@/lib/blog-service"
+import { supabaseNewsletterService, emailTemplates, type NewsletterEmail } from "@/lib/supabase-newsletter-service"
+import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
+import { authService, type AuthUser } from "@/lib/auth-service"
+import { LoginForm } from "@/components/login-form"
 import dynamic from 'next/dynamic'
 
 // Dynamically import the markdown editor to avoid SSR issues
@@ -42,6 +46,7 @@ const MDEditor = dynamic(
 )
 
 interface NewsletterSubscription {
+  id: string
   email: string
   preferences: {
     weeklyInsights: boolean
@@ -49,7 +54,10 @@ interface NewsletterSubscription {
     eventUpdates: boolean
     blogUpdates: boolean
   }
-  subscribedAt: string
+  subscribed_at: string
+  active: boolean
+  created_at: string
+  updated_at: string
 }
 
 interface AdminStats {
@@ -62,10 +70,11 @@ interface AdminStats {
 }
 
 export default function AdminPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [password, setPassword] = useState("")
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
   const [subscriptions, setSubscriptions] = useState<NewsletterSubscription[]>([])
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
+  const [loading, setLoading] = useState(false)
   const [stats, setStats] = useState<AdminStats>({
     totalSubscribers: 0,
     totalPosts: 0,
@@ -96,40 +105,71 @@ export default function AdminPage() {
   })
 
   useEffect(() => {
-    if (isAuthenticated) {
+    checkAuthState()
+  }, [])
+
+  useEffect(() => {
+    if (user) {
       loadData()
     }
-  }, [isAuthenticated])
+  }, [user])
 
-  const loadData = () => {
-    // Load newsletter subscriptions using the service
-    const newsletterStats = newsletterService.getStats()
-    const activeSubscriptions = newsletterService.getActiveSubscribers()
-    setSubscriptions(activeSubscriptions)
-
-    // Load blog posts using the blog service
-    const allPosts = blogService.getAllPosts()
-    setBlogPosts(allPosts)
-
-    // Update stats with service data
-    const blogStats = blogService.getStats()
-    setStats({
-      totalSubscribers: newsletterStats.active,
-      totalPosts: blogStats.total,
-      publishedPosts: blogStats.published,
-      draftPosts: blogStats.drafts,
-      monthlySubscribers: newsletterStats.monthlyGrowth,
-      weeklyViews: 1247
-    })
+  const checkAuthState = async () => {
+    setIsLoading(true)
+    try {
+      const currentUser = await authService.getCurrentUser()
+      setUser(currentUser)
+    } catch (error) {
+      console.error('Error checking auth state:', error)
+      setUser(null)
+    } finally {
+      setIsLoading(false)
+    }
   }
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Simple password check - in a real app, this would be proper authentication
-    if (password === "allegra2024") {
-      setIsAuthenticated(true)
-    } else {
-      alert("Invalid password")
+  const loadData = async () => {
+    setLoading(true)
+    try {
+      // Load newsletter subscriptions using Supabase service
+      const newsletterStats = await supabaseNewsletterService.getStats()
+      const activeSubscriptions = await supabaseNewsletterService.getActiveSubscribers()
+      setSubscriptions(activeSubscriptions)
+
+      // Load blog posts using Supabase blog service
+      const allPosts = await supabaseBlogService.getAllPosts()
+      setBlogPosts(allPosts)
+
+      // Update stats with service data
+      const blogStats = await supabaseBlogService.getStats()
+      setStats({
+        totalSubscribers: newsletterStats.active,
+        totalPosts: blogStats.total,
+        publishedPosts: blogStats.published,
+        draftPosts: blogStats.drafts,
+        monthlySubscribers: newsletterStats.monthlyGrowth,
+        weeklyViews: 1247
+      })
+    } catch (error) {
+      console.error('Error loading data:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleLogin = (loggedInUser: AuthUser) => {
+    setUser(loggedInUser)
+  }
+
+  const handleLoginError = (error: string) => {
+    console.error('Login error:', error)
+  }
+
+  const handleLogout = async () => {
+    try {
+      await authService.signOut()
+      setUser(null)
+    } catch (error) {
+      console.error('Logout error:', error)
     }
   }
 
@@ -166,59 +206,97 @@ export default function AdminPage() {
     window.open(`/blog/${post.id}`, '_blank')
   }
 
-  const handleDeletePost = (postId: string) => {
-    if (confirm('Are you sure you want to delete this post?')) {
-      const success = blogService.deletePost(postId)
+  const handleDeletePost = async (postId: string) => {
+    if (!confirm('Are you sure you want to delete this post?')) return
+
+    setLoading(true)
+    try {
+      const success = await supabaseBlogService.deletePost(postId)
       if (success) {
-        // Reload data from service
-        loadData()
+        setBlogPosts(prev => prev.filter(post => post.id !== postId))
+        await loadData() // Refresh stats
       }
+    } catch (error) {
+      console.error('Error deleting post:', error)
+      alert('Error deleting post. Please try again.')
+    } finally {
+      setLoading(false)
     }
   }
 
-  const handleSavePost = () => {
-    const postData = {
-      title: editorData.title,
-      excerpt: editorData.excerpt,
-      content: editorData.content,
-      author: "Allegra Journey",
-      publishedAt: editingPost?.publishedAt || new Date().toISOString().split('T')[0],
-      readTime: Math.ceil((editorData.content?.split(' ').length || 0) / 200),
-      category: editorData.category,
-      tags: editorData.tags.split(',').map(tag => tag.trim()).filter(Boolean),
-      featured: editorData.featured,
-      status: editorData.status
+  const handleSavePost = async () => {
+    if (!editorData.title || !editorData.content || !editorData.category) {
+      alert("Please fill in all required fields (Title, Content, Category)")
+      return
     }
 
-    if (editingPost) {
-      // Update existing post
-      blogService.updatePost(editingPost.id, postData)
-    } else {
-      // Create new post
-      blogService.createPost(postData)
+    setLoading(true)
+    try {
+      const postData = {
+        title: editorData.title,
+        excerpt: editorData.excerpt,
+        content: editorData.content,
+        category: editorData.category,
+        tags: editorData.tags.split(',').map(tag => tag.trim()).filter(Boolean),
+        featured: editorData.featured,
+        status: editorData.status,
+        author: 'Allegra',
+        read_time: supabaseBlogService.calculateReadTime(editorData.content)
+      }
+
+      let result: BlogPost | null = null
+      if (editingPost) {
+        // Update existing post
+        result = await supabaseBlogService.updatePost(editingPost.id, postData)
+        if (result) {
+          setBlogPosts(prev => prev.map(post => post.id === editingPost.id ? result! : post))
+          console.log('Post updated successfully:', result)
+        }
+      } else {
+        // Create new post with custom slug
+        const slug = supabaseBlogService.generateSlug(editorData.title)
+        result = await supabaseBlogService.createPost({
+          ...postData,
+          id: slug
+        })
+        if (result) {
+          setBlogPosts(prev => [result!, ...prev])
+          console.log('Post created successfully:', result)
+        }
+      }
+
+      if (result) {
+        setIsEditorOpen(false)
+        setEditingPost(null)
+        setEditorData({
+          title: "",
+          excerpt: "",
+          content: "",
+          category: "",
+          tags: "",
+          featured: false,
+          status: "draft"
+        })
+        
+        // Refresh stats
+        await loadData()
+        alert(`Post ${editingPost ? 'updated' : 'created'} successfully!`)
+      } else {
+        throw new Error('No result returned from save operation')
+      }
+    } catch (error) {
+      console.error('Error saving post:', error)
+      alert(`Error saving post: ${error instanceof Error ? error.message : 'Unknown error'}. Please check the console for details.`)
+    } finally {
+      setLoading(false)
     }
-
-    setIsEditorOpen(false)
-    setEditingPost(null)
-    setEditorData({
-      title: "",
-      excerpt: "",
-      content: "",
-      category: "",
-      tags: "",
-      featured: false,
-      status: "draft"
-    })
-
-    // Reload data from service
-    loadData()
   }
 
   const exportSubscribers = () => {
     const csvContent = [
       "Email,Weekly Insights,Monthly Horoscope,Event Updates,Blog Updates,Subscribed At",
       ...subscriptions.map(sub => 
-        `${sub.email},${sub.preferences.weeklyInsights},${sub.preferences.monthlyHoroscope},${sub.preferences.eventUpdates},${sub.preferences.blogUpdates},${sub.subscribedAt}`
+        `${sub.email},${sub.preferences.weeklyInsights},${sub.preferences.monthlyHoroscope},${sub.preferences.eventUpdates},${sub.preferences.blogUpdates},${sub.subscribed_at}`
       )
     ].join('\n')
 
@@ -231,34 +309,25 @@ export default function AdminPage() {
     window.URL.revokeObjectURL(url)
   }
 
-  if (!isAuthenticated) {
+  // Show loading while checking authentication
+  if (isLoading) {
     return (
       <div className="min-h-screen glass-effect flex items-center justify-center">
         <Card className="w-full max-w-md glass-effect">
-          <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-playfair text-foreground">Admin Access</CardTitle>
-            <CardDescription>Enter password to access the admin dashboard</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleLogin} className="space-y-4">
-              <Input
-                type="password"
-                placeholder="Enter admin password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="glass-effect"
-              />
-              <Button type="submit" className="w-full bg-accent hover:bg-accent/90">
-                Login
-              </Button>
-            </form>
-            <p className="text-xs text-muted-foreground text-center mt-4">
-              Demo password: allegra2024
-            </p>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-center space-x-2">
+              <Loader2 className="w-6 h-6 animate-spin" />
+              <span>Loading...</span>
+            </div>
           </CardContent>
         </Card>
       </div>
     )
+  }
+
+  // Show login form if not authenticated
+  if (!user) {
+    return <LoginForm onLogin={handleLogin} onError={handleLoginError} />
   }
 
   return (
@@ -269,13 +338,14 @@ export default function AdminPage() {
           <div className="flex justify-between items-center mb-8">
             <div>
               <h1 className="text-3xl font-playfair font-bold text-foreground">Admin Dashboard</h1>
-              <p className="text-muted-foreground">Manage your spiritual platform</p>
+              <p className="text-muted-foreground">Welcome back, {user.email}</p>
             </div>
             <Button 
-              onClick={() => setIsAuthenticated(false)} 
+              onClick={handleLogout} 
               variant="outline"
               className="glass-effect"
             >
+              <LogOut className="w-4 h-4 mr-2" />
               Logout
             </Button>
           </div>
@@ -379,7 +449,7 @@ export default function AdminPage() {
                         <div className="flex-1">
                           <p className="font-medium text-foreground">{subscription.email}</p>
                           <p className="text-sm text-muted-foreground">
-                            Subscribed: {new Date(subscription.subscribedAt).toLocaleDateString()}
+                            Subscribed: {new Date(subscription.subscribed_at).toLocaleDateString()}
                           </p>
                           <div className="flex gap-2 mt-2">
                             {subscription.preferences.weeklyInsights && (
@@ -449,8 +519,8 @@ export default function AdminPage() {
                           <p className="text-sm text-muted-foreground mb-2">{post.excerpt}</p>
                           <div className="flex items-center gap-4 text-xs text-muted-foreground">
                             <span>{post.category}</span>
-                            <span>{post.readTime} min read</span>
-                            <span>{new Date(post.publishedAt).toLocaleDateString()}</span>
+                            <span>{post.read_time} min read</span>
+                            <span>{post.published_at ? new Date(post.published_at).toLocaleDateString() : 'Not published'}</span>
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -665,11 +735,19 @@ export default function AdminPage() {
                   </div>
 
                   <div className="flex flex-col gap-2 pt-4">
-                    <Button onClick={handleSavePost} className="bg-accent hover:bg-accent/90">
-                      <Save className="w-4 h-4 mr-2" />
+                    <Button 
+                      onClick={handleSavePost} 
+                      className="bg-accent hover:bg-accent/90"
+                      disabled={loading}
+                    >
+                      {loading ? (
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      ) : (
+                        <Save className="w-4 h-4 mr-2" />
+                      )}
                       {editingPost ? 'Update Post' : 'Create Post'}
                     </Button>
-                    <Button variant="outline" onClick={() => setIsEditorOpen(false)}>
+                    <Button variant="outline" onClick={() => setIsEditorOpen(false)} disabled={loading}>
                       Cancel
                     </Button>
                   </div>

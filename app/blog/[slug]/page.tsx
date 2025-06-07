@@ -11,7 +11,7 @@ import { Newsletter } from "@/components/newsletter"
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
-import { blogService, type BlogPost } from "@/lib/blog-service"
+import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
 
 export default function BlogPostPage() {
   const params = useParams()
@@ -22,10 +22,14 @@ export default function BlogPostPage() {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    // Use blog service to find the post
-    const foundPost = blogService.getPostById(params.slug as string)
-    setPost(foundPost || null)
-    setIsLoading(false)
+    // Use Supabase blog service to find the post
+    const fetchPost = async () => {
+      const foundPost = await supabaseBlogService.getPostById(params.slug as string)
+      setPost(foundPost || null)
+      setIsLoading(false)
+    }
+    
+    fetchPost()
   }, [params.slug])
 
   const formatDate = (dateString: string) => {
@@ -148,11 +152,11 @@ export default function BlogPostPage() {
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
-                <span>{formatDate(post.publishedAt)}</span>
+                <span>{formatDate(post.published_at)}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
-                <span>{post.readTime} min read</span>
+                <span>{post.read_time} min read</span>
               </div>
             </div>
 
