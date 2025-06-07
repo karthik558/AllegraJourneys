@@ -30,7 +30,7 @@ export default function TermsPage() {
                   1. Acceptance of Terms
                 </h2>
                 <p className="mb-4">
-                  By accessing and using the Soulful Journeys website and services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
+                  By accessing and using the Allegra Journeys website and services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
                 </p>
               </section>
 
@@ -39,7 +39,7 @@ export default function TermsPage() {
                   2. Services Provided
                 </h2>
                 <p className="mb-4">
-                  Soulful Journeys offers spiritual healing and guidance services including:
+                  Allegra Journeys offers spiritual healing and guidance services including:
                 </p>
                 <ul className="list-disc list-inside space-y-2 mb-4">
                   <li>Jyotish (Vedic Astrology) consultations</li>
@@ -85,7 +85,7 @@ export default function TermsPage() {
                   5. Disclaimer
                 </h2>
                 <p className="mb-4">
-                  The services provided by Soulful Journeys are for spiritual, emotional, and personal development purposes. They are not intended to diagnose, treat, cure, or prevent any medical condition. Always consult with qualified healthcare professionals for medical concerns.
+                  The services provided by Allegra Journeys are for spiritual, emotional, and personal development purposes. They are not intended to diagnose, treat, cure, or prevent any medical condition. Always consult with qualified healthcare professionals for medical concerns.
                 </p>
               </section>
 
@@ -103,7 +103,7 @@ export default function TermsPage() {
                   7. Limitation of Liability
                 </h2>
                 <p className="mb-4">
-                  Soulful Journeys and its practitioners shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from the use of our services.
+                  Allegra Journeys and its practitioners shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from the use of our services.
                 </p>
               </section>
 

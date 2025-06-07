@@ -17,6 +17,7 @@
   --muted-foreground: 240 3.8% 46.1%;
   --accent: 280 100% 70%;
   --accent-foreground: 300 100% 98%;
+  --accent-rgb: 189, 85, 255;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
   --border: 240 5.9% 90%;
@@ -40,11 +41,17 @@
   --muted-foreground: 240 5% 64.9%;
   --accent: 280 100% 80%;
   --accent-foreground: 300 100% 10%;
+  --accent-rgb: 204, 102, 255;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
   --border: 240 3.7% 15.9%;
   --input: 240 3.7% 15.9%;
   --ring: 300 76% 20%;
+}
+
+/* Ensure body has proper spacing for fixed header */
+body {
+  padding-top: 80px; /* Account for fixed header height */
 }
 
 * {
@@ -91,10 +98,12 @@ body {
 
 @keyframes zodiac-glow {
   0%, 100% {
-    box-shadow: 0 0 5px hsl(var(--accent)), 0 0 10px hsl(var(--accent)), 0 0 15px hsl(var(--accent));
+    text-shadow: 0 0 5px hsl(var(--accent)), 0 0 10px hsl(var(--accent));
+    opacity: 0.3;
   }
   50% {
-    box-shadow: 0 0 10px hsl(var(--accent)), 0 0 20px hsl(var(--accent)), 0 0 30px hsl(var(--accent));
+    text-shadow: 0 0 10px hsl(var(--accent)), 0 0 20px hsl(var(--accent));
+    opacity: 0.7;
   }
 }
 
@@ -124,6 +133,11 @@ body {
   }
 }
 
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
@@ -151,10 +165,167 @@ body {
 .glass-effect {
   backdrop-filter: blur(10px);
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .dark .glass-effect {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Header specific styles for better visibility */
+header.glass-effect {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.15);
+  min-height: 64px;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.dark header.glass-effect {
+  background: rgba(0, 0, 0, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Ensure header text is always visible */
+header .text-foreground {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Additional header content visibility */
+header * {
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: inherit !important;
+}
+
+header button {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+header nav * {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark header nav * {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark header .text-foreground {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Button enhancements for header */
+header .btn-nav {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+header .btn-nav:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dark header .btn-nav:hover {
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+/* Brand name styling for header */
+header .brand-name {
+  color: hsl(var(--primary)) !important;
+  font-weight: bold !important;
+  /* Gradient as enhancement, but fallback to solid color */
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease-in-out infinite;
+}
+
+.dark header .brand-name {
+  color: hsl(var(--accent)) !important;
+  background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* Ensure header is always visible and above other elements */
+header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 9999 !important;
+  width: 100% !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.dark header {
+  background: rgba(0, 0, 0, 0.95) !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Enhanced dark mode visibility fixes */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: hsl(var(--foreground));
+}
+
+.dark .text-foreground {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Icon visibility in dark mode */
+.dark svg {
+  color: hsl(var(--foreground));
+}
+
+/* Primary color adjustments for better contrast */
+.dark .text-primary {
+  color: hsl(var(--accent)) !important;
+}
+
+/* Ensure all text content is visible */
+.dark p, .dark li, .dark span {
+  color: hsl(var(--foreground));
+}
+
+/* Card and section backgrounds for better readability */
+.dark .bg-muted\/50 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .bg-primary\/10 {
+  background-color: rgba(var(--accent-rgb), 0.1) !important;
+  border-color: rgba(var(--accent-rgb), 0.2) !important;
+}
+
+/* Final comprehensive visibility fixes */
+.dark * {
+  color: hsl(var(--foreground));
+}
+
+.dark .text-muted-foreground {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.dark .prose * {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark .prose p, .dark .prose li, .dark .prose ul {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Ensure icons are visible in dark mode */
+.dark .lucide {
+  color: hsl(var(--foreground));
+}
+
+.dark .text-primary .lucide {
+  color: hsl(var(--accent));
 }

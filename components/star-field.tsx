@@ -28,14 +28,14 @@ export function StarField() {
   useEffect(() => {
     // Generate stars
     const newStars: Star[] = []
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 80; i++) {
       newStars.push({
         id: i,
         x: Math.random() * 100,
         y: Math.random() * 100,
-        size: Math.random() * 3 + 1,
+        size: Math.random() * 2 + 0.5,
         twinkleDelay: Math.random() * 4,
-        constellation: Math.random() < 0.1, // 10% chance to be constellation star
+        constellation: Math.random() < 0.05, // 5% chance to be constellation star
       })
     }
     setStars(newStars)
@@ -43,14 +43,14 @@ export function StarField() {
     // Generate planets
     const planetColors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD']
     const newPlanets: Planet[] = []
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 3; i++) {
       newPlanets.push({
         id: i,
         x: Math.random() * 80 + 10,
         y: Math.random() * 80 + 10,
-        size: Math.random() * 8 + 4,
+        size: Math.random() * 4 + 2,
         color: planetColors[i],
-        orbitSpeed: (Math.random() * 20 + 10) + i * 5,
+        orbitSpeed: (Math.random() * 30 + 20) + i * 10,
       })
     }
     setPlanets(newPlanets)
@@ -67,7 +67,7 @@ export function StarField() {
   }, [])
 
   return (
-    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 opacity-60">
       {/* Stars */}
       {stars.map((star) => (
         <div
@@ -81,7 +81,7 @@ export function StarField() {
             width: `${star.size}px`,
             height: `${star.size}px`,
             animationDelay: `${star.twinkleDelay}s`,
-            boxShadow: star.constellation ? '0 0 10px rgba(255, 255, 255, 0.8)' : 'none',
+            boxShadow: star.constellation ? '0 0 6px rgba(255, 255, 255, 0.6)' : 'none',
           }}
         />
       ))}
@@ -90,7 +90,7 @@ export function StarField() {
       {planets.map((planet) => (
         <div
           key={planet.id}
-          className="absolute rounded-full animate-orbit animate-cosmic-pulse"
+          className="absolute rounded-full animate-orbit animate-cosmic-pulse opacity-40"
           style={{
             left: `${planet.x}%`,
             top: `${planet.y}%`,
@@ -98,7 +98,7 @@ export function StarField() {
             height: `${planet.size}px`,
             backgroundColor: planet.color,
             animationDuration: `${planet.orbitSpeed}s, 2s`,
-            boxShadow: `0 0 15px ${planet.color}40`,
+            boxShadow: `0 0 8px ${planet.color}30`,
           }}
         />
       ))}
@@ -107,11 +107,13 @@ export function StarField() {
       {zodiacSymbols.map((zodiac) => (
         <div
           key={zodiac.id}
-          className="absolute text-accent text-2xl font-bold animate-zodiac-glow opacity-30 hover:opacity-80 transition-opacity duration-300 select-none"
+          className="absolute text-accent text-lg font-bold animate-zodiac-glow opacity-10 hover:opacity-40 transition-opacity duration-300 select-none"
           style={{
             left: `${zodiac.x}%`,
             top: `${zodiac.y}%`,
             animationDelay: `${zodiac.id * 0.5}s`,
+            textShadow: 'none',
+            background: 'none',
           }}
         >
           {zodiac.symbol}

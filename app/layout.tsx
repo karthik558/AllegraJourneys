@@ -15,7 +15,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" })
 
 export const metadata: Metadata = {
-  title: "Soulful Journeys - Spiritual Healing & Guidance",
+  title: "Allegra Journeys - Spiritual Healing & Guidance",
   description:
     "Discover your path through Jyotish, Somatic-Emotional Release, and the Yogic Path. Book your transformative session today.",
     generator: 'v0.dev'
@@ -31,10 +31,11 @@ export default function RootLayout({
       <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`}>
         <ThemeProvider 
           attribute="class" 
-          defaultTheme="dark" 
+          defaultTheme="system" 
           enableSystem 
           disableTransitionOnChange={false}
-          storageKey="soulful-theme"
+          storageKey="allegra-theme"
+          themes={['light', 'dark', 'system']}
         >
           <div className="relative min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
             <StarField />

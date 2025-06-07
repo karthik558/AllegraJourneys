@@ -33,7 +33,7 @@ export default function PrivacyPage() {
                   </h2>
                 </div>
                 <p className="mb-4">
-                  At Soulful Journeys, we deeply respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website and services.
+                  At Allegra Journeys, we deeply respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your information when you use our website and services.
                 </p>
               </section>
 

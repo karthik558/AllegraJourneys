@@ -8,18 +8,18 @@ export function Hero() {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Cosmic background elements */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-1/4 left-1/4 text-6xl text-accent animate-orbit">✦</div>
-        <div className="absolute top-3/4 right-1/4 text-4xl text-accent animate-constellation">☾</div>
-        <div className="absolute top-1/2 left-1/6 text-5xl text-accent animate-zodiac-glow">☽</div>
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-1/4 left-1/4 text-3xl text-accent animate-orbit">✦</div>
+        <div className="absolute top-3/4 right-1/4 text-2xl text-accent animate-constellation">☾</div>
+        <div className="absolute top-1/2 left-1/6 text-2xl text-accent animate-zodiac-glow">☽</div>
       </div>
       
       <div className="container mx-auto px-4 text-center z-10">
         <div className="max-w-4xl mx-auto space-y-8 animate-float">
           <h1 className="text-5xl md:text-7xl font-playfair font-bold leading-tight">
             Welcome to Your
-            <span className="block text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Soulful Journey
+            <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent font-extrabold">
+              Allegra Journey
             </span>
           </h1>
 
