@@ -8,15 +8,8 @@ import { ArrowRight, Calendar, Heart, Sparkles } from "lucide-react"
 export function CallToAction() {
   return (
     <section className="py-20 relative overflow-hidden">
-      {/* Dramatic background */}
+      {/* Elegant background */}
       <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-primary/5 to-accent/10"></div>
-      
-      {/* Large cosmic elements */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-8 left-8 text-8xl text-accent animate-orbit">✦</div>
-        <div className="absolute bottom-8 right-8 text-6xl text-accent animate-constellation">☾</div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-9xl text-accent animate-cosmic-pulse">◯</div>
-      </div>
 
       <div className="container mx-auto px-4 relative z-10">
         <Card className="max-w-4xl mx-auto glass-effect border-accent/30 relative overflow-hidden">
@@ -24,11 +17,11 @@ export function CallToAction() {
           <div className="absolute inset-0 bg-gradient-to-r from-accent/20 via-transparent to-accent/20 animate-gradient-x"></div>
           
           <CardContent className="p-12 text-center space-y-8 relative z-10">
-            {/* Animated cosmic header */}
+            {/* Elegant header */}
             <div className="flex justify-center items-center space-x-4 mb-6">
-              <Sparkles className="h-8 w-8 text-accent animate-twinkle" />
-              <span className="text-accent text-3xl animate-cosmic-pulse">✦</span>
-              <Sparkles className="h-8 w-8 text-accent animate-twinkle" style={{ animationDelay: '0.5s' }} />
+              <div className="w-12 h-px bg-gradient-to-r from-transparent to-accent"></div>
+              <Sparkles className="h-8 w-8 text-accent" />
+              <div className="w-12 h-px bg-gradient-to-l from-transparent to-accent"></div>
             </div>
 
             <h2 className="text-4xl md:text-6xl font-playfair font-bold leading-tight">
@@ -62,11 +55,9 @@ export function CallToAction() {
 
 
 
-            {/* Bottom cosmic decoration */}
+            {/* Bottom elegant decoration */}
             <div className="flex justify-center items-center space-x-4 pt-6">
-              <span className="text-accent text-xl animate-twinkle">☾</span>
-              <span className="text-accent text-2xl animate-zodiac-glow">✦</span>
-              <span className="text-accent text-xl animate-constellation">☽</span>
+              <div className="w-16 h-px bg-gradient-to-r from-transparent via-accent to-transparent"></div>
             </div>
           </CardContent>
         </Card>

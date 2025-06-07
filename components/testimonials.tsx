@@ -45,13 +45,8 @@ const testimonials = [
 export function Testimonials() {
   return (
     <section className="py-20 relative overflow-hidden">
-      {/* Background cosmic elements */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-10 left-10 text-6xl text-accent animate-constellation">✧</div>
-        <div className="absolute bottom-20 right-20 text-4xl text-accent animate-zodiac-glow">☆</div>
-        <div className="absolute top-1/2 left-1/4 text-3xl text-accent animate-twinkle">❋</div>
-        <div className="absolute top-1/4 right-1/3 text-5xl text-accent animate-orbit">✦</div>
-      </div>
+      {/* Elegant background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/3 via-transparent to-accent/5 opacity-50"></div>
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
@@ -75,10 +70,8 @@ export function Testimonials() {
                 animationDelay: `${index * 200}ms`
               }}
             >
-              {/* Zodiac symbol */}
-              <div className="absolute top-4 right-4 text-2xl text-accent/30 group-hover:text-accent/50 transition-colors animate-cosmic-pulse">
-                {testimonial.zodiac}
-              </div>
+              {/* Elegant corner decoration */}
+              <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-accent/20 group-hover:border-accent/40 transition-colors"></div>
 
               {/* Quote icon */}
               <div className="absolute top-4 left-4 text-accent/20 group-hover:text-accent/40 transition-colors">
@@ -114,8 +107,8 @@ export function Testimonials() {
           <p className="text-lg text-muted-foreground mb-4">
             Ready to begin your own transformation story?
           </p>
-          <div className="animate-cosmic-pulse">
-            <span className="text-accent text-2xl">✦ ★ ✧</span>
+          <div className="flex justify-center">
+            <div className="w-24 h-px bg-gradient-to-r from-transparent via-accent to-transparent"></div>
           </div>
         </div>
       </div>

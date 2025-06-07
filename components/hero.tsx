@@ -31,36 +31,16 @@ export function Hero() {
   }, [isAnimating])
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Enhanced cosmic background elements - reduced and more subtle */}
-      <div className="absolute inset-0 opacity-10 dark:opacity-15">
-        <div className="absolute top-1/4 left-1/4 text-2xl text-accent animate-orbit">✦</div>
-        <div className="absolute top-3/4 right-1/4 text-xl text-accent animate-constellation">☾</div>
-        <div className="absolute bottom-1/4 left-3/4 text-lg text-accent animate-twinkle">✧</div>
-      </div>
-
-      {/* Floating particles - reduced count */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(8)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-accent/20 rounded-full animate-float"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${3 + Math.random() * 4}s`
-            }}
-          />
-        ))}
-      </div>
+      {/* Subtle decorative gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/10 opacity-50" />
       
       <div className="container mx-auto px-4 text-center z-10">
         <div className="max-w-4xl mx-auto space-y-8 animate-float">
-          {/* Cosmic greeting */}
+          {/* Elegant greeting */}
           <div className="flex justify-center items-center space-x-2 mb-4 opacity-80">
-            <span className="text-accent text-xl animate-twinkle">☾</span>
+            <div className="w-8 h-px bg-gradient-to-r from-transparent to-accent"></div>
             <span className="text-sm text-muted-foreground tracking-widest uppercase">Sacred Healing Awaits</span>
-            <span className="text-accent text-xl animate-twinkle" style={{ animationDelay: '0.5s' }}>☽</span>
+            <div className="w-8 h-px bg-gradient-to-l from-transparent to-accent"></div>
           </div>
 
           <h1 className="text-5xl md:text-7xl font-playfair font-bold leading-tight pb-4">

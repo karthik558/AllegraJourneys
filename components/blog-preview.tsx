@@ -62,11 +62,8 @@ export function BlogPreview() {
   }
   return (
     <section className="py-20 bg-muted/30 relative overflow-hidden">
-      {/* Cosmic background elements - reduced and more subtle */}
-      <div className="absolute inset-0 opacity-5 dark:opacity-8 cosmic-bg">
-        <div className="absolute top-8 right-12 text-2xl text-accent animate-orbit">✦</div>
-        <div className="absolute bottom-12 left-8 text-xl text-accent animate-constellation">☆</div>
-      </div>
+      {/* Elegant background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/3 via-transparent to-accent/5 opacity-60"></div>
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
@@ -90,10 +87,8 @@ export function BlogPreview() {
                 animationDelay: `${index * 150}ms`
               }}
             >
-              {/* Cosmic symbols */}
-              <div className="absolute top-4 right-4 text-accent/30 group-hover:text-accent/50 transition-colors text-sm animate-twinkle">
-                {getCosmicSymbols(post.category)}
-              </div>
+              {/* Elegant corner decoration */}
+              <div className="absolute top-4 right-4 w-6 h-6 border-t border-r border-accent/20 group-hover:border-accent/40 transition-colors"></div>
 
               <CardHeader>
                 <div className="flex items-center justify-between mb-2">

@@ -370,6 +370,61 @@ body {
   animation: pulse-glow 2s ease-in-out infinite;
 }
 
+/* Elegant Background Animations */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes draw-path {
+  0% {
+    stroke-dasharray: 0 1000;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 500 500;
+    stroke-dashoffset: -250;
+  }
+  100% {
+    stroke-dasharray: 1000 0;
+    stroke-dashoffset: -1000;
+  }
+}
+
+/* Utility classes */
+.animate-float-gentle {
+  animation: float-gentle 15s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
+
+.animate-draw-path {
+  animation: draw-path 20s ease-in-out infinite;
+}
+
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
+}
+
 /* Glass effect for cards */
 .glass-effect {
   background: rgba(255, 255, 255, 0.05);
@@ -824,15 +879,6 @@ body {
 
 .light .hover\:bg-accent:hover * {
   color: white !important;
-}
-
-/* Star field and zodiac reduced visibility in light mode */
-.light .star-field {
-  opacity: 0.1 !important;
-}
-
-.light .zodiac-wheel {
-  opacity: 0.08 !important;
 }
 
 /* Blog preview cosmic elements - reduced in light mode */

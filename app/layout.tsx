@@ -5,9 +5,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { StarField } from "@/components/star-field"
-import { ZodiacWheel } from "@/components/zodiac-wheel"
-import { CosmicCursor } from "@/components/cosmic-cursor"
+import { ElegantBackground } from "@/components/elegant-background"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" })
@@ -39,11 +37,7 @@ export default function RootLayout({
           themes={['light', 'dark', 'system']}
         >
           <div className="relative min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
-            <StarField />
-            <ZodiacWheel />
-            <div className="hidden lg:block">
-              <CosmicCursor />
-            </div>
+            <ElegantBackground />
             <Header />
             {children}
             <Footer />

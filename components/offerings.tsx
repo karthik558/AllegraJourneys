@@ -65,10 +65,8 @@ export function Offerings() {
               key={offering.title} 
               className={`h-full hover:shadow-lg transition-all duration-300 hover:scale-105 bg-gradient-to-br ${offering.accent} border-accent/20 hover:border-accent/40 relative overflow-hidden`}
             >
-              {/* Zodiac symbols in corner */}
-              <div className="absolute top-3 right-3 text-accent/30 text-sm animate-twinkle select-none">
-                {offering.zodiac}
-              </div>
+              {/* Elegant corner decoration */}
+              <div className="absolute top-3 right-3 w-5 h-5 border-t border-r border-accent/30"></div>
               
               <CardHeader>
                 <CardTitle className="font-playfair text-xl">{offering.title}</CardTitle>

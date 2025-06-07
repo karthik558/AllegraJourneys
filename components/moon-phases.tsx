@@ -33,7 +33,7 @@ export function MoonPhases() {
   return (
     <div className="fixed top-24 left-8 z-30 opacity-40 hover:opacity-90 transition-opacity duration-300 pointer-events-none">
       <div className="text-center space-y-2">
-        <div className="text-4xl animate-cosmic-pulse">
+        <div className="text-4xl">
           {moonPhases[currentPhase].phase}
         </div>
         <div className="text-xs text-accent font-medium">

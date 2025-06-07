@@ -50,12 +50,10 @@ export function Pillars() {
                 className={`h-full transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer glass-effect bg-gradient-to-br ${pillar.gradient} group border-accent/20 hover:border-accent/40`}
               >
                 <CardContent className="p-8 text-center space-y-6 relative overflow-hidden">
-                  {/* Zodiac symbols background */}
-                  <div className="absolute top-4 right-4 text-accent/20 text-sm font-bold select-none animate-twinkle">
-                    {pillar.zodiac}
-                  </div>
+                  {/* Elegant corner decoration */}
+                  <div className="absolute top-4 right-4 w-6 h-6 border-t border-r border-accent/20"></div>
                   
-                  <div className="mx-auto w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center group-hover:bg-accent/30 transition-colors animate-cosmic-pulse">
+                  <div className="mx-auto w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center group-hover:bg-accent/30 transition-colors">
                     <pillar.icon className="h-8 w-8 text-accent" />
                   </div>
 
