@@ -14,6 +14,8 @@ import { EarthMandala } from "@/components/earth-mandala"
 import { CosmicHerbsCrystals } from "@/components/cosmic-herbs-crystals"
 import { AstrologyScrollToTop } from "@/components/astrology-scroll-to-top"
 import { AstrologyScrollProgress } from "@/components/astrology-scroll-progress"
+import { CookieConsent } from "@/components/cookie-consent"
+import { Toaster } from "@/components/ui/toaster"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" })
@@ -60,8 +62,10 @@ export default function RootLayout({
             <Header />
             {children}
             <Footer />
+            <CookieConsent />
             <AstrologyScrollToTop />
           </div>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

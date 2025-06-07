@@ -85,6 +85,9 @@ export function Footer() {
               <Link href="/terms" className="block hover:text-accent transition-colors">
                 Terms of Service
               </Link>
+              <Link href="/privacy-settings" className="block hover:text-accent transition-colors">
+                Cookie Settings
+              </Link>
             </div>
           </div>
         </div>
