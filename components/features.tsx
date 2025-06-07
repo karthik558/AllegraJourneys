@@ -8,48 +8,48 @@ const features = [
     icon: Sparkles,
     title: "Personalized Guidance",
     description: "Every session is tailored to your unique soul journey and current life circumstances.",
-    accent: "text-purple-500",
-    bg: "from-purple-500/10 to-purple-600/10",
+    accent: "text-amber-700",
+    bg: "from-amber-800/10 to-amber-700/10",
     cosmic: "✦"
   },
   {
     icon: Heart,
     title: "Trauma-Informed Approach", 
     description: "Gentle healing methods that honor your nervous system and natural healing capacity.",
-    accent: "text-rose-500",
-    bg: "from-rose-500/10 to-pink-500/10",
+    accent: "text-orange-700",
+    bg: "from-orange-800/10 to-red-800/10",
     cosmic: "♡"
   },
   {
     icon: BookOpen,
     title: "Ancient Wisdom",
     description: "Time-tested practices from Vedic traditions adapted for modern life and understanding.",
-    accent: "text-amber-500",
-    bg: "from-amber-500/10 to-yellow-500/10",
+    accent: "text-amber-600",
+    bg: "from-amber-700/10 to-yellow-700/10",
     cosmic: "☉"
   },
   {
     icon: Users,
     title: "Supportive Community",
     description: "Join a sacred circle of souls on similar journeys of healing and awakening.",
-    accent: "text-blue-500",
-    bg: "from-blue-500/10 to-cyan-500/10",
+    accent: "text-stone-600",
+    bg: "from-stone-600/10 to-stone-500/10",
     cosmic: "◈"
   },
   {
     icon: Calendar,
     title: "Flexible Scheduling",
     description: "Sessions available online and in-person to accommodate your lifestyle and preferences.",
-    accent: "text-green-500",
-    bg: "from-green-500/10 to-emerald-500/10",
+    accent: "text-green-700",
+    bg: "from-green-800/10 to-green-700/10",
     cosmic: "◊"
   },
   {
     icon: Star,
     title: "Ongoing Support",
     description: "Integration sessions and follow-up guidance to support your continued growth.",
-    accent: "text-indigo-500",
-    bg: "from-indigo-500/10 to-violet-500/10",
+    accent: "text-amber-800",
+    bg: "from-amber-900/10 to-stone-700/10",
     cosmic: "☆"
   }
 ]

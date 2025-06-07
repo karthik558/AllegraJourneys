@@ -10,7 +10,7 @@ const pillars = [
     description: "Ancient Vedic astrology to illuminate your life path and cosmic connections.",
     icon: Stars,
     href: "/jyotish",
-    gradient: "from-accent/20 to-purple-500/20",
+    gradient: "from-accent/20 to-amber-700/20",
     zodiac: "♈ ♉ ♊",
   },
   {
@@ -18,7 +18,7 @@ const pillars = [
     description: "Gentle body-based healing to release stored trauma and restore emotional flow.",
     icon: Heart,
     href: "/somatic",
-    gradient: "from-blue-500/20 to-accent/20",
+    gradient: "from-stone-600/20 to-accent/20",
     zodiac: "♋ ♌ ♍",
   },
   {
@@ -26,7 +26,7 @@ const pillars = [
     description: "Traditional yogic practices for spiritual awakening and inner transformation.",
     icon: Lotus,
     href: "/yogic-path",
-    gradient: "from-green-500/20 to-accent/20",
+    gradient: "from-green-700/20 to-accent/20",
     zodiac: "♎ ♏ ♐",
   },
 ]

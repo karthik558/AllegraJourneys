@@ -3,50 +3,50 @@
 @tailwind utilities;
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-  --primary: 300 76% 20%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 36.1%;
-  --accent: 280 100% 70%;
-  --accent-foreground: 300 100% 98%;
-  --accent-rgb: 189, 85, 255;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 5.9% 85%;
-  --input: 240 5.9% 90%;
-  --ring: 300 76% 20%;
+  --background: 45 30% 96%; /* Warm cream */
+  --foreground: 30 15% 15%; /* Dark coffee brown */
+  --card: 42 25% 94%; /* Light sand */
+  --card-foreground: 30 15% 15%; /* Dark coffee brown */
+  --popover: 42 25% 94%; /* Light sand */
+  --popover-foreground: 30 15% 15%; /* Dark coffee brown */
+  --primary: 25 45% 35%; /* Rich brown */
+  --primary-foreground: 45 30% 96%; /* Warm cream */
+  --secondary: 40 20% 88%; /* Light taupe */
+  --secondary-foreground: 30 15% 25%; /* Medium brown */
+  --muted: 40 20% 88%; /* Light taupe */
+  --muted-foreground: 30 10% 45%; /* Muted brown */
+  --accent: 35 60% 50%; /* Warm terracotta */
+  --accent-foreground: 45 30% 96%; /* Warm cream */
+  --accent-rgb: 184, 115, 51; /* Terracotta RGB */
+  --destructive: 15 70% 45%; /* Earth red */
+  --destructive-foreground: 45 30% 96%; /* Warm cream */
+  --border: 40 15% 75%; /* Light brown border */
+  --input: 40 20% 85%; /* Light taupe input */
+  --ring: 35 60% 50%; /* Warm terracotta ring */
   --radius: 0.5rem;
 }
 
 .dark {
-  --background: 240 10% 3.9%;
-  --foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 300 76% 20%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 240 3.7% 15.9%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --accent: 280 100% 80%;
-  --accent-foreground: 300 100% 10%;
-  --accent-rgb: 204, 102, 255;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 300 76% 20%;
+  --background: 30 15% 8%; /* Deep earth brown */
+  --foreground: 45 20% 92%; /* Light cream */
+  --card: 30 15% 12%; /* Dark earth */
+  --card-foreground: 45 20% 92%; /* Light cream */
+  --popover: 30 15% 12%; /* Dark earth */
+  --popover-foreground: 45 20% 92%; /* Light cream */
+  --primary: 25 45% 35%; /* Rich brown */
+  --primary-foreground: 45 20% 92%; /* Light cream */
+  --secondary: 30 10% 20%; /* Dark taupe */
+  --secondary-foreground: 45 20% 92%; /* Light cream */
+  --muted: 30 10% 20%; /* Dark taupe */
+  --muted-foreground: 40 8% 65%; /* Medium earth */
+  --accent: 35 55% 60%; /* Lighter terracotta */
+  --accent-foreground: 30 15% 8%; /* Deep earth brown */
+  --accent-rgb: 194, 135, 81; /* Lighter terracotta RGB */
+  --destructive: 15 60% 55%; /* Lighter earth red */
+  --destructive-foreground: 45 20% 92%; /* Light cream */
+  --border: 30 10% 25%; /* Dark earth border */
+  --input: 30 10% 20%; /* Dark taupe input */
+  --ring: 35 55% 60%; /* Lighter terracotta ring */
 }
 
 /* Enhanced smooth scrolling and visual improvements */
@@ -425,67 +425,67 @@ body {
   background: radial-gradient(circle, var(--tw-gradient-stops));
 }
 
-/* Glass effect for cards */
+/* Glass effect for cards - Earth tone version */
 .glass-effect {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(184, 115, 51, 0.05); /* Warm terracotta tint */
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(184, 115, 51, 0.15); /* Terracotta border */
 }
 
 .dark .glass-effect {
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(25, 15, 8, 0.6); /* Dark earth background */
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(184, 115, 51, 0.2); /* Subtle terracotta border */
 }
 
-/* Blog page light mode improvements */
+/* Blog page light mode improvements - Earth tone version */
 .light .glass-effect {
-  background: rgba(255, 255, 255, 0.95) !important;
-  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  background: rgba(245, 240, 230, 0.95) !important; /* Warm cream background */
+  border: 1px solid rgba(120, 85, 60, 0.15) !important; /* Brown border */
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px rgba(120, 85, 60, 0.08); /* Soft brown shadow */
 }
 
 .light .glass-effect:hover {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border: 1px solid rgba(0, 0, 0, 0.15) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  background: rgba(245, 240, 230, 0.98) !important; /* Lighter cream on hover */
+  border: 1px solid rgba(184, 115, 51, 0.25) !important; /* Terracotta border on hover */
+  box-shadow: 0 8px 24px rgba(120, 85, 60, 0.12); /* Enhanced brown shadow */
 }
 
-/* Improved card contrast in light mode */
+/* Improved card contrast in light mode - Earth tone version */
 .light .bg-card\/90 {
-  background-color: rgba(255, 255, 255, 0.98) !important;
-  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  background-color: rgba(245, 240, 230, 0.98) !important; /* Warm cream */
+  border: 1px solid rgba(120, 85, 60, 0.18) !important; /* Brown border */
 }
 
-/* Input field improvements for light mode */
+/* Input field improvements for light mode - Earth tone version */
 .light .bg-background\/80 {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  background-color: rgba(240, 235, 225, 0.95) !important; /* Light earth tone */
+  border: 1px solid rgba(120, 85, 60, 0.2) !important; /* Brown border */
 }
 
-/* Filter button improvements */
+/* Filter button improvements - Earth tone version */
 .light button.glass-effect {
-  background: rgba(255, 255, 255, 0.9) !important;
-  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  background: rgba(240, 235, 225, 0.9) !important; /* Light earth background */
+  border: 1px solid rgba(120, 85, 60, 0.18) !important; /* Brown border */
   color: hsl(var(--foreground)) !important;
 }
 
 .light button.glass-effect:hover {
-  background: hsl(var(--accent)) !important;
+  background: hsl(var(--accent)) !important; /* Terracotta background */
   color: hsl(var(--accent-foreground)) !important;
   border: 1px solid hsl(var(--accent)) !important;
 }
 
-/* Enhanced button visibility in light mode */
+/* Enhanced button visibility in light mode - Earth tone version */
 .light button[variant="outline"] {
-  background-color: rgba(255, 255, 255, 0.9) !important;
+  background-color: rgba(240, 235, 225, 0.9) !important; /* Light earth background */
   border: 1px solid hsl(var(--border)) !important;
   color: hsl(var(--foreground)) !important;
 }
 
 .light button[variant="outline"]:hover {
-  background-color: hsl(var(--accent)) !important;
+  background-color: hsl(var(--accent)) !important; /* Terracotta hover */
   color: hsl(var(--accent-foreground)) !important;
   border-color: hsl(var(--accent)) !important;
 }
@@ -495,13 +495,13 @@ body {
 }
 
 .light button[variant="ghost"]:hover {
-  background-color: hsl(var(--accent) / 0.1) !important;
+  background-color: hsl(var(--accent) / 0.1) !important; /* Light terracotta tint */
   color: hsl(var(--accent)) !important;
 }
 
-/* Enhanced search input in light mode */
+/* Enhanced search input in light mode - Earth tone version */
 .light input[type="text"] {
-  background-color: rgba(255, 255, 255, 0.95) !important;
+  background-color: hsl(var(--background)) !important;
   border: 1px solid hsl(var(--border)) !important;
   color: hsl(var(--foreground)) !important;
 }
@@ -566,7 +566,7 @@ body {
   color: hsl(var(--foreground));
 }
 
-/* Gradient text effect for special headings */
+/* Gradient text effect for special headings - Earth tone version */
 .gradient-text {
   background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
   background-clip: text;
@@ -577,7 +577,7 @@ body {
 }
 
 .light .gradient-text {
-  background: linear-gradient(135deg, hsl(300 76% 15%), hsl(280 100% 60%));
+  background: linear-gradient(135deg, hsl(25 45% 25%), hsl(35 60% 40%));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -748,35 +748,35 @@ body {
   color: hsl(var(--muted-foreground)) !important;
 }
 
-/* Light mode specific improvements for blog content */
+/* Light mode specific improvements for blog content - Earth tone version */
 .light .blog-post-content h1,
 .light .blog-post-content h2,
 .light .blog-post-content h3,
 .light .blog-post-content h4,
 .light .blog-post-content h5,
 .light .blog-post-content h6 {
-  color: hsl(240 10% 3.9%) !important;
+  color: hsl(var(--foreground)) !important;
 }
 
 .light .blog-post-content p,
 .light .blog-post-content li,
 .light .blog-post-content strong,
 .light .blog-post-content em {
-  color: hsl(240 10% 3.9%) !important;
+  color: hsl(var(--foreground)) !important;
 }
 
 .light .blog-post-content code {
-  background-color: hsl(240 4.8% 95.9%) !important;
-  color: hsl(240 10% 3.9%) !important;
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
 }
 
 .light .blog-post-content pre {
-  background-color: hsl(240 4.8% 95.9%) !important;
-  color: hsl(240 10% 3.9%) !important;
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
 }
 
 .light .blog-post-content blockquote {
-  color: hsl(240 3.8% 46.1%) !important;
+  color: hsl(var(--muted-foreground)) !important;
 }
 
 /* Light mode button hover text fixes */

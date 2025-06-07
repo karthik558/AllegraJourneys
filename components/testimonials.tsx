@@ -20,7 +20,7 @@ const testimonials = [
     rating: 5,
     quote: "I came carrying years of stress in my body. Through gentle somatic work, I finally found release and peace. The healing continues to unfold weeks later.",
     zodiac: "♐",
-    gradient: "from-blue-500/20 to-purple-500/20"
+    gradient: "from-stone-700/20 to-amber-700/20"
   },
   {
     name: "Priya K.",
@@ -29,7 +29,7 @@ const testimonials = [
     rating: 5,
     quote: "The personalized spiritual practices have become the foundation of my daily life. Ancient wisdom made accessible and relevant for modern living.",
     zodiac: "♓",
-    gradient: "from-green-500/20 to-teal-500/20"
+    gradient: "from-green-700/20 to-green-600/20"
   },
   {
     name: "Elena R.",
@@ -38,7 +38,7 @@ const testimonials = [
     rating: 5,
     quote: "The follow-up support helped me truly integrate the profound insights from my reading. Having ongoing guidance makes all the difference.",
     zodiac: "♎",
-    gradient: "from-pink-500/20 to-rose-500/20"
+    gradient: "from-orange-800/20 to-red-800/20"
   }
 ]
 

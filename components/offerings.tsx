@@ -14,7 +14,7 @@ const offerings = [
     description: "Deep dive into your birth chart to understand your karmic patterns and life purpose.",
     href: "/jyotish",
     zodiac: "☉ ☽ ☿",
-    accent: "from-accent/20 to-purple-500/20",
+    accent: "from-accent/20 to-amber-700/20",
   },
   {
     title: "Somatic Release Session",
@@ -24,7 +24,7 @@ const offerings = [
     description: "Gentle bodywork to release emotional blocks and restore natural flow.",
     href: "/somatic",
     zodiac: "♡ ♢ ♧",
-    accent: "from-blue-500/20 to-accent/20",
+    accent: "from-stone-600/20 to-accent/20",
   },
   {
     title: "Yogic Path Guidance",
@@ -44,7 +44,7 @@ const offerings = [
     description: "Support session to integrate insights from your healing journey.",
     href: "/jyotish",
     zodiac: "✦ ✧ ✩",
-    accent: "from-accent/20 to-pink-500/20",
+    accent: "from-accent/20 to-orange-700/20",
   },
 ]
 

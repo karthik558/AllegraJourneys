@@ -51,12 +51,12 @@ export function BlogPreview() {
 
   const getGradient = (category: string) => {
     const gradientMap: { [key: string]: string } = {
-      'Astrology': 'from-blue-500/20 to-purple-500/20',
-      'Jyotish': 'from-accent/20 to-yellow-500/20',
-      'Somatic': 'from-green-500/20 to-teal-500/20',
-      'Yogic Path': 'from-purple-500/20 to-pink-500/20',
-      'Healing': 'from-rose-500/20 to-orange-500/20',
-      'Spiritual Practice': 'from-indigo-500/20 to-cyan-500/20'
+      'Astrology': 'from-amber-800/20 to-amber-600/20',
+      'Jyotish': 'from-accent/20 to-orange-800/20',
+      'Somatic': 'from-green-800/20 to-green-700/20',
+      'Yogic Path': 'from-stone-600/20 to-amber-700/20',
+      'Healing': 'from-orange-700/20 to-red-800/20',
+      'Spiritual Practice': 'from-amber-900/20 to-stone-700/20'
     }
     return gradientMap[category] || 'from-accent/20 to-primary/20'
   }

@@ -467,7 +467,7 @@ export default function AdminPage() {
                             variant="ghost" 
                             size="sm"
                             onClick={() => handleViewPost(post)}
-                            className="hover:bg-blue-500/20 hover:text-blue-500 transition-all"
+                            className="hover:bg-accent/20 hover:text-accent transition-all"
                             title="View post"
                           >
                             <Eye className="w-4 h-4" />

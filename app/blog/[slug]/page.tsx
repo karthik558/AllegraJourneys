@@ -221,7 +221,7 @@ export default function BlogPostPage() {
                   variant="outline" 
                   size="sm" 
                   onClick={() => handlePlatformShare('twitter')}
-                  className="hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500"
+                  className="hover:bg-accent hover:text-white dark:hover:bg-accent"
                 >
                   <Twitter className="w-4 h-4" />
                 </Button>
@@ -229,7 +229,7 @@ export default function BlogPostPage() {
                   variant="outline" 
                   size="sm" 
                   onClick={() => handlePlatformShare('facebook')}
-                  className="hover:bg-blue-700 hover:text-white dark:hover:bg-blue-600"
+                  className="hover:bg-primary hover:text-white dark:hover:bg-primary"
                 >
                   <Facebook className="w-4 h-4" />
                 </Button>
@@ -237,7 +237,7 @@ export default function BlogPostPage() {
                   variant="outline" 
                   size="sm" 
                   onClick={() => handlePlatformShare('linkedin')}
-                  className="hover:bg-blue-800 hover:text-white dark:hover:bg-blue-700"
+                  className="hover:bg-amber-700 hover:text-white dark:hover:bg-amber-600"
                 >
                   <Linkedin className="w-4 h-4" />
                 </Button>
