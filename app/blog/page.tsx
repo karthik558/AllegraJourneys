@@ -8,79 +8,22 @@ import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Calendar, Clock, User, Search, Filter } from "lucide-react"
 import { Newsletter } from "@/components/newsletter"
-
-interface BlogPost {
-  id: string
-  title: string
-  excerpt: string
-  content: string
-  author: string
-  publishedAt: string
-  readTime: number
-  category: string
-  tags: string[]
-  featured: boolean
-}
-
-// Mock blog data - in a real app, this would come from a CMS or database
-const mockPosts: BlogPost[] = [
-  {
-    id: "understanding-jyotish-birth-chart",
-    title: "Understanding Your Jyotish Birth Chart",
-    excerpt: "Discover the ancient wisdom of Vedic astrology and how your birth chart reveals your life's purpose and karmic patterns.",
-    content: "Full blog content would go here...",
-    author: "Allegra Journey",
-    publishedAt: "2024-12-01",
-    readTime: 8,
-    category: "Jyotish",
-    tags: ["Astrology", "Birth Chart", "Vedic"],
-    featured: true
-  },
-  {
-    id: "power-of-somatic-release",
-    title: "The Power of Somatic Release",
-    excerpt: "Learn how stored emotions in the body can be released through conscious breathwork and movement practices.",
-    content: "Full blog content would go here...",
-    author: "Allegra Journey",
-    publishedAt: "2024-11-28",
-    readTime: 6,
-    category: "Somatic",
-    tags: ["Healing", "Breathwork", "Embodiment"],
-    featured: false
-  },
-  {
-    id: "walking-yogic-path-modern-times",
-    title: "Walking the Yogic Path in Modern Times",
-    excerpt: "Integrating ancient yogic principles into contemporary life for spiritual growth and inner peace.",
-    content: "Full blog content would go here...",
-    author: "Allegra Journey",
-    publishedAt: "2024-11-25",
-    readTime: 10,
-    category: "Yogic Path",
-    tags: ["Yoga", "Spirituality", "Lifestyle"],
-    featured: true
-  },
-  {
-    id: "moon-cycles-emotional-healing",
-    title: "Moon Cycles and Emotional Healing",
-    excerpt: "How lunar phases affect our emotional states and can be used for deeper healing work.",
-    content: "Full blog content would go here...",
-    author: "Allegra Journey",
-    publishedAt: "2024-11-22",
-    readTime: 7,
-    category: "Astrology",
-    tags: ["Moon", "Emotions", "Cycles"],
-    featured: false
-  }
-]
+import { blogService, type BlogPost } from "@/lib/blog-service"
 
 const categories = ["All", "Jyotish", "Somatic", "Yogic Path", "Astrology"]
 
 export default function BlogPage() {
-  const [posts, setPosts] = useState<BlogPost[]>(mockPosts)
-  const [filteredPosts, setFilteredPosts] = useState<BlogPost[]>(mockPosts)
+  const [posts, setPosts] = useState<BlogPost[]>([])
+  const [filteredPosts, setFilteredPosts] = useState<BlogPost[]>([])
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
+
+  useEffect(() => {
+    // Load published posts from blog service
+    const publishedPosts = blogService.getPublishedPosts()
+    setPosts(publishedPosts)
+    setFilteredPosts(publishedPosts)
+  }, [])
 
   useEffect(() => {
     let filtered = posts

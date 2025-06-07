@@ -32,6 +32,7 @@ import {
   Monitor
 } from "lucide-react"
 import { newsletterService, emailTemplates, type NewsletterEmail } from "@/lib/newsletter-service"
+import { blogService, type BlogPost } from "@/lib/blog-service"
 import dynamic from 'next/dynamic'
 
 // Dynamically import the markdown editor to avoid SSR issues
@@ -49,20 +50,6 @@ interface NewsletterSubscription {
     blogUpdates: boolean
   }
   subscribedAt: string
-}
-
-interface BlogPost {
-  id: string
-  title: string
-  excerpt: string
-  content: string
-  author: string
-  publishedAt: string
-  readTime: number
-  category: string
-  tags: string[]
-  featured: boolean
-  status: 'draft' | 'published'
 }
 
 interface AdminStats {
@@ -116,90 +103,22 @@ export default function AdminPage() {
 
   const loadData = () => {
     // Load newsletter subscriptions using the service
-    const stats = newsletterService.getStats()
+    const newsletterStats = newsletterService.getStats()
     const activeSubscriptions = newsletterService.getActiveSubscribers()
     setSubscriptions(activeSubscriptions)
 
-    // Load blog posts (mock data for now)
-    const mockPosts: BlogPost[] = [
-      {
-        id: "understanding-jyotish-birth-chart",
-        title: "Understanding Your Jyotish Birth Chart",
-        excerpt: "Discover the ancient wisdom of Vedic astrology and how your birth chart reveals your life's purpose and karmic patterns.",
-        content: `# Understanding Your Jyotish Birth Chart
-
-Jyotish, also known as Vedic astrology, is an ancient system of divination that has been practiced in India for thousands of years. Unlike Western astrology, Jyotish is based on the sidereal zodiac and incorporates the concept of karma and dharma into its interpretations.
-
-## What is a Birth Chart?
-
-Your birth chart, or *Janma Kundali*, is a cosmic snapshot of the heavens at the exact moment and location of your birth. It serves as a blueprint of your soul's journey, revealing:
-
-- Your inherent strengths and challenges
-- Life purpose and dharmic path
-- Karmic patterns from past lives
-- Optimal timing for major life decisions
-- Relationship compatibility
-- Career and financial potential
-
-## The Nine Planets (Grahas)
-
-In Jyotish, we work with nine celestial bodies, each representing different aspects of consciousness:
-
-1. **Surya (Sun)** - Soul, ego, father, authority
-2. **Chandra (Moon)** - Mind, emotions, mother, nurturing
-3. **Mangal (Mars)** - Energy, courage, siblings, conflict
-4. **Budha (Mercury)** - Intelligence, communication, friends
-5. **Guru (Jupiter)** - Wisdom, spirituality, teachers, children
-6. **Shukra (Venus)** - Love, beauty, relationships, luxury
-7. **Shani (Saturn)** - Discipline, karma, delays, lessons
-8. **Rahu (North Node)** - Desires, obsessions, foreign influences
-9. **Ketu (South Node)** - Liberation, spirituality, past-life karma`,
-        author: "Allegra Journey",
-        publishedAt: "2024-12-01",
-        readTime: 8,
-        category: "Jyotish",
-        tags: ["Astrology", "Birth Chart", "Vedic"],
-        featured: true,
-        status: "published"
-      },
-      {
-        id: "power-of-somatic-release",
-        title: "The Power of Somatic Release",
-        excerpt: "Learn how stored emotions in the body can be released through conscious breathwork and movement practices.",
-        content: `# The Power of Somatic Release
-
-Our bodies hold the wisdom of every experience we've ever had. Trauma, stress, and unexpressed emotions become stored in our cellular memory, creating patterns of tension and dis-ease that can persist for years or even decades.
-
-## Understanding Somatic Experience
-
-Somatic therapy recognizes that the body and mind are inseparable. When we experience overwhelming stress or trauma, our nervous system activates survival responses - fight, flight, or freeze.
-
-### Signs Your Body is Holding Trauma
-
-- Chronic tension in specific areas
-- Unexplained physical symptoms
-- Feeling disconnected from your body
-- Difficulty breathing deeply
-- Hypervigilance or anxiety
-- Depression or emotional numbness`,
-        author: "Allegra Journey",
-        publishedAt: "2024-11-28",
-        readTime: 6,
-        category: "Somatic",
-        tags: ["Healing", "Breathwork", "Embodiment"],
-        featured: false,
-        status: "published"
-      }
-    ]
-    setBlogPosts(mockPosts)
+    // Load blog posts using the blog service
+    const allPosts = blogService.getAllPosts()
+    setBlogPosts(allPosts)
 
     // Update stats with service data
+    const blogStats = blogService.getStats()
     setStats({
-      totalSubscribers: stats.active,
-      totalPosts: mockPosts.length,
-      publishedPosts: mockPosts.filter(p => p.status === 'published').length,
-      draftPosts: mockPosts.filter(p => p.status === 'draft').length,
-      monthlySubscribers: stats.monthlyGrowth,
+      totalSubscribers: newsletterStats.active,
+      totalPosts: blogStats.total,
+      publishedPosts: blogStats.published,
+      draftPosts: blogStats.drafts,
+      monthlySubscribers: newsletterStats.monthlyGrowth,
       weeklyViews: 1247
     })
   }
@@ -249,28 +168,34 @@ Somatic therapy recognizes that the body and mind are inseparable. When we exper
 
   const handleDeletePost = (postId: string) => {
     if (confirm('Are you sure you want to delete this post?')) {
-      setBlogPosts(prev => prev.filter(p => p.id !== postId))
+      const success = blogService.deletePost(postId)
+      if (success) {
+        // Reload data from service
+        loadData()
+      }
     }
   }
 
   const handleSavePost = () => {
-    const postData: BlogPost = {
-      id: editingPost?.id || Date.now().toString(),
-      ...editorData,
+    const postData = {
+      title: editorData.title,
+      excerpt: editorData.excerpt,
+      content: editorData.content,
       author: "Allegra Journey",
       publishedAt: editingPost?.publishedAt || new Date().toISOString().split('T')[0],
       readTime: Math.ceil((editorData.content?.split(' ').length || 0) / 200),
-      tags: editorData.tags.split(',').map(tag => tag.trim()).filter(Boolean)
+      category: editorData.category,
+      tags: editorData.tags.split(',').map(tag => tag.trim()).filter(Boolean),
+      featured: editorData.featured,
+      status: editorData.status
     }
 
     if (editingPost) {
       // Update existing post
-      setBlogPosts(prev => prev.map(p => 
-        p.id === editingPost.id ? postData : p
-      ))
+      blogService.updatePost(editingPost.id, postData)
     } else {
       // Create new post
-      setBlogPosts(prev => [...prev, postData])
+      blogService.createPost(postData)
     }
 
     setIsEditorOpen(false)
@@ -285,17 +210,8 @@ Somatic therapy recognizes that the body and mind are inseparable. When we exper
       status: "draft"
     })
 
-    // Update stats
-    const updatedPosts = editingPost 
-      ? blogPosts.map(p => p.id === editingPost.id ? postData : p)
-      : [...blogPosts, postData]
-    
-    setStats(prev => ({
-      ...prev,
-      totalPosts: updatedPosts.length,
-      publishedPosts: updatedPosts.filter(p => p.status === 'published').length,
-      draftPosts: updatedPosts.filter(p => p.status === 'draft').length,
-    }))
+    // Reload data from service
+    loadData()
   }
 
   const exportSubscribers = () => {
