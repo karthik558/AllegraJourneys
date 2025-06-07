@@ -2,39 +2,93 @@
 
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { ArrowDown } from "lucide-react"
+import { ArrowDown, Sparkles, ArrowRight, Calendar } from "lucide-react"
 
 export function Hero() {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Cosmic background elements */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-1/4 left-1/4 text-3xl text-accent animate-orbit">✦</div>
-        <div className="absolute top-3/4 right-1/4 text-2xl text-accent animate-constellation">☾</div>
-        <div className="absolute top-1/2 left-1/6 text-2xl text-accent animate-zodiac-glow">☽</div>
+      {/* Enhanced cosmic background elements */}
+      <div className="absolute inset-0 opacity-20">
+        <div className="absolute top-1/4 left-1/4 text-4xl text-accent animate-orbit">✦</div>
+        <div className="absolute top-3/4 right-1/4 text-3xl text-accent animate-constellation">☾</div>
+        <div className="absolute top-1/2 left-1/6 text-3xl text-accent animate-zodiac-glow">☽</div>
+        <div className="absolute bottom-1/4 left-3/4 text-2xl text-accent animate-twinkle">✧</div>
+        <div className="absolute top-1/6 right-1/6 text-2xl text-accent animate-cosmic-pulse">◈</div>
+      </div>
+
+      {/* Floating particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {[...Array(20)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute w-1 h-1 bg-accent/30 rounded-full animate-float"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 5}s`,
+              animationDuration: `${3 + Math.random() * 4}s`
+            }}
+          />
+        ))}
       </div>
       
       <div className="container mx-auto px-4 text-center z-10">
         <div className="max-w-4xl mx-auto space-y-8 animate-float">
+          {/* Cosmic greeting */}
+          <div className="flex justify-center items-center space-x-2 mb-4 opacity-80">
+            <span className="text-accent text-xl animate-twinkle">☾</span>
+            <span className="text-sm text-muted-foreground tracking-widest uppercase">Sacred Healing Awaits</span>
+            <span className="text-accent text-xl animate-twinkle" style={{ animationDelay: '0.5s' }}>☽</span>
+          </div>
+
           <h1 className="text-5xl md:text-7xl font-playfair font-bold leading-tight pb-4">
             Welcome to Your
-            <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent font-extrabold leading-relaxed py-2">
+            <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent font-extrabold leading-relaxed py-2 animate-gradient-x">
               Allegra Journey
             </span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Discover profound healing and spiritual guidance through ancient wisdom and modern understanding. Your
-            transformation begins here.
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            Discover profound healing and spiritual awakening through the sacred arts of 
+            <span className="text-accent font-semibold"> Jyotish</span>, 
+            <span className="text-accent font-semibold"> Somatic Release</span>, and the 
+            <span className="text-accent font-semibold"> Yogic Path</span>. 
+            Your soul's transformation begins here.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button asChild size="lg" className="text-lg px-8 py-6 bg-accent hover:bg-accent/90 text-accent-foreground">
-              <Link href="#pillars">Explore My Work</Link>
+          {/* Enhanced action buttons */}
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <Button asChild size="lg" className="text-lg px-10 py-6 bg-accent hover:bg-accent/90 text-accent-foreground group transform hover:scale-105 transition-all duration-300">
+              <Link href="#pillars">
+                <Sparkles className="mr-2 h-5 w-5 group-hover:animate-spin" />
+                Explore My Work
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 border-accent text-accent hover:bg-accent hover:text-accent-foreground">
-              <Link href="#offerings">Book Your Session</Link>
+            <Button asChild variant="outline" size="lg" className="text-lg px-10 py-6 border-accent text-accent hover:bg-accent hover:text-accent-foreground group transform hover:scale-105 transition-all duration-300">
+              <Link href="#offerings">
+                <Calendar className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+                Book Your Session
+              </Link>
             </Button>
+          </div>
+
+          {/* Trust indicators */}
+          <div className="flex justify-center items-center space-x-8 pt-8 opacity-70">
+            <div className="text-center">
+              <p className="text-lg font-bold text-accent">500+</p>
+              <p className="text-xs text-muted-foreground">Souls Guided</p>
+            </div>
+            <div className="w-px h-8 bg-accent/30"></div>
+            <div className="text-center">
+              <p className="text-lg font-bold text-accent">5+ Years</p>
+              <p className="text-xs text-muted-foreground">Experience</p>
+            </div>
+            <div className="w-px h-8 bg-accent/30"></div>
+            <div className="text-center">
+              <p className="text-lg font-bold text-accent">Ancient</p>
+              <p className="text-xs text-muted-foreground">Wisdom</p>
+            </div>
           </div>
         </div>
       </div>
