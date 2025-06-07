@@ -8,17 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
-
-interface NewsletterSubscription {
-  email: string
-  preferences: {
-    weeklyInsights: boolean
-    monthlyHoroscope: boolean
-    eventUpdates: boolean
-    blogUpdates: boolean
-  }
-  subscribedAt: string
-}
+import { supabaseNewsletterService } from "@/lib/supabase-newsletter-service"
 
 export function Newsletter() {
   const [email, setEmail] = useState("")
@@ -36,26 +26,16 @@ export function Newsletter() {
     setIsLoading(true)
 
     try {
-      // Create subscription object
-      const subscription: NewsletterSubscription = {
-        email,
-        preferences,
-        subscribedAt: new Date().toISOString()
-      }
-
-      // In a real app, this would be an API call
-      // For now, we'll store in localStorage and log to console
-      console.log("Newsletter subscription:", subscription)
+      // Check if user is already subscribed
+      const isAlreadySubscribed = await supabaseNewsletterService.isSubscribed(email)
       
-      // Store subscription in localStorage for admin panel
-      const existingSubscriptions = JSON.parse(
-        localStorage.getItem('newsletter-subscriptions') || '[]'
-      )
-      existingSubscriptions.push(subscription)
-      localStorage.setItem('newsletter-subscriptions', JSON.stringify(existingSubscriptions))
-
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000))
+      if (isAlreadySubscribed) {
+        // Update preferences for existing subscriber
+        await supabaseNewsletterService.updatePreferences(email, preferences)
+      } else {
+        // Create new subscription
+        await supabaseNewsletterService.subscribe(email, preferences)
+      }
 
       setIsSubmitted(true)
       setEmail("")
@@ -67,6 +47,8 @@ export function Newsletter() {
       })
     } catch (error) {
       console.error("Subscription error:", error)
+      // Show error to user but don't block the UI
+      alert("There was an issue with your subscription. Please try again.")
     } finally {
       setIsLoading(false)
     }

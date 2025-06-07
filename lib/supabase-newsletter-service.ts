@@ -203,6 +203,70 @@ export class SupabaseNewsletterService {
     
     return !!data
   }
+
+  // Delete/unsubscribe a subscriber
+  async deleteSubscriber(email: string): Promise<boolean> {
+    try {
+      const { error } = await supabase
+        .from('newsletter_subscriptions')
+        .delete()
+        .eq('email', email)
+      
+      if (error) {
+        console.error('Error deleting subscriber:', error)
+        return false
+      }
+      
+      return true
+    } catch (error) {
+      console.error('Error deleting subscriber:', error)
+      return false
+    }
+  }
+
+  // Alternative: Deactivate subscriber (soft delete)
+  async deactivateSubscriber(email: string): Promise<NewsletterSubscription | null> {
+    try {
+      const { data, error } = await supabase
+        .from('newsletter_subscriptions')
+        .update({ active: false })
+        .eq('email', email)
+        .select()
+        .single()
+      
+      if (error) {
+        console.error('Error deactivating subscriber:', error)
+        return null
+      }
+      
+      return data
+    } catch (error) {
+      console.error('Error deactivating subscriber:', error)
+      return null
+    }
+  }
+
+  // Reactivate subscriber
+  async reactivateSubscriber(email: string): Promise<NewsletterSubscription | null> {
+    try {
+      const { data, error } = await supabase
+        .from('newsletter_subscriptions')
+        .update({ active: true })
+        .eq('email', email)
+        .select()
+        .single()
+      
+      if (error) {
+        console.error('Error reactivating subscriber:', error)
+        return null
+      }
+      
+      return data
+    } catch (error) {
+      console.error('Error reactivating subscriber:', error)
+      return null
+    }
+  }
 }
 
 // Email template types and data

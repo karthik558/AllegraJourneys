@@ -35,6 +35,7 @@ import {
 } from "lucide-react"
 import { supabaseNewsletterService, emailTemplates, type NewsletterEmail } from "@/lib/supabase-newsletter-service"
 import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
+import { supabaseBookingService, type BookingRequest } from "@/lib/supabase-booking-service"
 import { authService, type AuthUser } from "@/lib/auth-service"
 import { LoginForm } from "@/components/login-form"
 import dynamic from 'next/dynamic'
@@ -67,6 +68,8 @@ interface AdminStats {
   draftPosts: number
   monthlySubscribers: number
   weeklyViews: number
+  totalBookings: number
+  pendingBookings: number
 }
 
 export default function AdminPage() {
@@ -74,6 +77,7 @@ export default function AdminPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [subscriptions, setSubscriptions] = useState<NewsletterSubscription[]>([])
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
+  const [bookingRequests, setBookingRequests] = useState<BookingRequest[]>([])
   const [loading, setLoading] = useState(false)
   const [stats, setStats] = useState<AdminStats>({
     totalSubscribers: 0,
@@ -81,7 +85,9 @@ export default function AdminPage() {
     publishedPosts: 0,
     draftPosts: 0,
     monthlySubscribers: 0,
-    weeklyViews: 1247
+    weeklyViews: 1247,
+    totalBookings: 0,
+    pendingBookings: 0
   })
 
   // Editor state
@@ -132,22 +138,29 @@ export default function AdminPage() {
     try {
       // Load newsletter subscriptions using Supabase service
       const newsletterStats = await supabaseNewsletterService.getStats()
-      const activeSubscriptions = await supabaseNewsletterService.getActiveSubscribers()
-      setSubscriptions(activeSubscriptions)
+      const allSubscriptions = await supabaseNewsletterService.getAllSubscriptions()
+      setSubscriptions(allSubscriptions)
 
       // Load blog posts using Supabase blog service
       const allPosts = await supabaseBlogService.getAllPosts()
       setBlogPosts(allPosts)
 
+      // Load booking requests using Supabase booking service
+      const allBookings = await supabaseBookingService.getAllBookings()
+      setBookingRequests(allBookings)
+
       // Update stats with service data
       const blogStats = await supabaseBlogService.getStats()
+      const bookingStats = await supabaseBookingService.getStats()
       setStats({
         totalSubscribers: newsletterStats.active,
         totalPosts: blogStats.total,
         publishedPosts: blogStats.published,
         draftPosts: blogStats.drafts,
         monthlySubscribers: newsletterStats.monthlyGrowth,
-        weeklyViews: 1247
+        weeklyViews: 1247,
+        totalBookings: bookingStats.total,
+        pendingBookings: bookingStats.pending
       })
     } catch (error) {
       console.error('Error loading data:', error)
@@ -309,6 +322,138 @@ export default function AdminPage() {
     window.URL.revokeObjectURL(url)
   }
 
+  // Booking management functions
+  const handleUpdateBookingStatus = async (bookingId: string, newStatus: BookingRequest['status']) => {
+    try {
+      setLoading(true)
+      const updatedBooking = await supabaseBookingService.updateBookingStatus(bookingId, newStatus)
+      
+      if (updatedBooking) {
+        // Update the booking in local state
+        setBookingRequests(prev => 
+          prev.map(booking => 
+            booking.id === bookingId ? updatedBooking : booking
+          )
+        )
+
+        // Refresh stats to update counts
+        const bookingStats = await supabaseBookingService.getStats()
+        setStats(prev => ({
+          ...prev,
+          totalBookings: bookingStats.total,
+          pendingBookings: bookingStats.pending
+        }))
+
+        console.log('Booking status updated successfully:', updatedBooking)
+      }
+    } catch (error) {
+      console.error('Error updating booking status:', error)
+      alert(`Error updating booking status: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleDeleteBooking = async (bookingId: string) => {
+    if (!confirm('Are you sure you want to delete this booking request? This action cannot be undone.')) {
+      return
+    }
+
+    try {
+      setLoading(true)
+      const success = await supabaseBookingService.deleteBooking(bookingId)
+      
+      if (success) {
+        // Remove the booking from local state
+        setBookingRequests(prev => prev.filter(booking => booking.id !== bookingId))
+
+        // Refresh stats to update counts
+        const bookingStats = await supabaseBookingService.getStats()
+        setStats(prev => ({
+          ...prev,
+          totalBookings: bookingStats.total,
+          pendingBookings: bookingStats.pending
+        }))
+
+        console.log('Booking deleted successfully')
+      }
+    } catch (error) {
+      console.error('Error deleting booking:', error)
+      alert(`Error deleting booking: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Newsletter subscriber management functions
+  const handleDeleteSubscriber = async (email: string) => {
+    if (!confirm('Are you sure you want to delete this subscriber? This action cannot be undone.')) {
+      return
+    }
+
+    try {
+      setLoading(true)
+      const success = await supabaseNewsletterService.deleteSubscriber(email)
+      
+      if (success) {
+        // Remove the subscriber from local state
+        setSubscriptions(prev => prev.filter(sub => sub.email !== email))
+
+        // Refresh stats to update counts
+        const newsletterStats = await supabaseNewsletterService.getStats()
+        setStats(prev => ({
+          ...prev,
+          totalSubscribers: newsletterStats.active,
+          monthlySubscribers: newsletterStats.monthlyGrowth
+        }))
+
+        console.log('Subscriber deleted successfully')
+      }
+    } catch (error) {
+      console.error('Error deleting subscriber:', error)
+      alert(`Error deleting subscriber: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleToggleSubscriberStatus = async (email: string, currentActive: boolean) => {
+    try {
+      setLoading(true)
+      
+      let updatedSubscriber = null
+      if (currentActive) {
+        updatedSubscriber = await supabaseNewsletterService.deactivateSubscriber(email)
+      } else {
+        updatedSubscriber = await supabaseNewsletterService.reactivateSubscriber(email)
+      }
+      
+      if (updatedSubscriber) {
+        // Update the subscriber in local state
+        setSubscriptions(prev => 
+          prev.map(sub => 
+            sub.email === email ? updatedSubscriber! : sub
+          )
+        )
+
+        // Refresh stats
+        const newsletterStats = await supabaseNewsletterService.getStats()
+        setStats(prev => ({
+          ...prev,
+          totalSubscribers: newsletterStats.active,
+          monthlySubscribers: newsletterStats.monthlyGrowth
+        }))
+
+        console.log(`Subscriber ${currentActive ? 'deactivated' : 'reactivated'} successfully`)
+      }
+    } catch (error) {
+      console.error('Error toggling subscriber status:', error)
+      alert(`Error updating subscriber: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
   // Show loading while checking authentication
   if (isLoading) {
     return (
@@ -351,7 +496,7 @@ export default function AdminPage() {
           </div>
 
           {/* Stats Overview */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6 mb-8">
             <Card className="glass-effect">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
@@ -372,6 +517,30 @@ export default function AdminPage() {
                     <p className="text-2xl font-bold text-foreground">{stats.publishedPosts}</p>
                   </div>
                   <FileText className="w-8 h-8 text-accent" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="glass-effect">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-muted-foreground">Total Bookings</p>
+                    <p className="text-2xl font-bold text-foreground">{stats.totalBookings}</p>
+                  </div>
+                  <Calendar className="w-8 h-8 text-accent" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="glass-effect">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-muted-foreground">Pending Requests</p>
+                    <p className="text-2xl font-bold text-foreground">{stats.pendingBookings}</p>
+                  </div>
+                  <Monitor className="w-8 h-8 text-accent" />
                 </div>
               </CardContent>
             </Card>
@@ -410,6 +579,13 @@ export default function AdminPage() {
               >
                 <Mail className="w-4 h-4 mr-2" />
                 Newsletter
+              </TabsTrigger>
+              <TabsTrigger 
+                value="bookings"
+                className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20"
+              >
+                <Calendar className="w-4 h-4 mr-2" />
+                Bookings
               </TabsTrigger>
               <TabsTrigger 
                 value="blog"
@@ -466,9 +642,23 @@ export default function AdminPage() {
                             )}
                           </div>
                         </div>
-                        <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive hover:bg-destructive/20 transition-all">
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button 
+                            variant="ghost" 
+                            size="sm"
+                            onClick={() => handleToggleSubscriberStatus(subscription.email, subscription.active)}
+                            className={`transition-all ${subscription.active ? 'text-destructive hover:text-destructive' : 'text-accent hover:text-accent'}`}
+                            title={subscription.active ? "Deactivate subscriber" : "Reactivate subscriber"}
+                          >
+                            {subscription.active ? <X className="w-4 h-4" /> : <CheckCircle className="w-4 h-4" />}
+                          </Button>
+                          <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive hover:bg-destructive/20 transition-all"
+                            onClick={() => handleDeleteSubscriber(subscription.email)}
+                            title="Delete subscriber"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
                       </div>
                     ))}
                     
@@ -477,6 +667,106 @@ export default function AdminPage() {
                         <Mail className="w-12 h-12 mx-auto mb-4 opacity-50" />
                         <p className="text-lg font-medium mb-2">No subscribers yet</p>
                         <p className="text-sm">Newsletter signup is available on the blog page</p>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Booking Requests Tab */}
+            <TabsContent value="bookings" className="space-y-6">
+              <Card className="glass-effect">
+                <CardHeader>
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <CardTitle className="text-foreground">Session Booking Requests</CardTitle>
+                      <CardDescription>Manage booking requests from your website</CardDescription>
+                    </div>
+                    <div className="flex gap-2">
+                      <Select defaultValue="all" onValueChange={(value) => {
+                        if (value === "all") {
+                          setBookingRequests(bookingRequests)
+                        } else {
+                          setBookingRequests(bookingRequests.filter(booking => booking.status === value))
+                        }
+                      }}>
+                        <SelectTrigger className="w-32">
+                          <SelectValue placeholder="Status" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Status</SelectItem>
+                          <SelectItem value="pending">Pending</SelectItem>
+                          <SelectItem value="confirmed">Confirmed</SelectItem>
+                          <SelectItem value="completed">Completed</SelectItem>
+                          <SelectItem value="cancelled">Cancelled</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {bookingRequests.map((booking) => (
+                      <div key={booking.id} className="flex items-center justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <p className="font-medium text-foreground">{booking.name}</p>
+                            <Badge variant={
+                              booking.status === 'pending' ? 'secondary' :
+                              booking.status === 'confirmed' ? 'default' :
+                              booking.status === 'completed' ? 'outline' : 'destructive'
+                            }>
+                              {booking.status}
+                            </Badge>
+                          </div>
+                          <p className="text-sm text-muted-foreground">{booking.email}</p>
+                          <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
+                            <span>Session: {booking.session_type}</span>
+                            {booking.preferred_date && <span>Date: {new Date(booking.preferred_date).toLocaleDateString()}</span>}
+                            {booking.preferred_time && <span>Time: {booking.preferred_time}</span>}
+                            <span>Requested: {new Date(booking.created_at).toLocaleDateString()}</span>
+                          </div>
+                          {booking.intention && (
+                            <p className="text-sm text-muted-foreground mt-2 italic">"{booking.intention}"</p>
+                          )}
+                          {booking.notes && (
+                            <p className="text-sm text-foreground mt-2 bg-accent/10 p-2 rounded">
+                              <strong>Admin Notes:</strong> {booking.notes}
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex gap-2">
+                          <Select
+                            value={booking.status}
+                            onValueChange={(newStatus) => handleUpdateBookingStatus(booking.id, newStatus as any)}
+                          >
+                            <SelectTrigger className="w-32">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="pending">Pending</SelectItem>
+                              <SelectItem value="confirmed">Confirmed</SelectItem>
+                              <SelectItem value="completed">Completed</SelectItem>
+                              <SelectItem value="cancelled">Cancelled</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleDeleteBooking(booking.id)}
+                            className="hover:bg-destructive hover:text-destructive-foreground"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                    {bookingRequests.length === 0 && (
+                      <div className="text-center py-8 text-muted-foreground">
+                        <Calendar className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                        <p>No booking requests yet</p>
+                        <p className="text-sm">Requests will appear here when users submit the booking form</p>
                       </div>
                     )}
                   </div>

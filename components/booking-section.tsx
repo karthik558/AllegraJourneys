@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Calendar } from "lucide-react"
+import { supabaseBookingService } from "@/lib/supabase-booking-service"
 
 interface BookingSectionProps {
   title: string
@@ -26,12 +27,42 @@ export function BookingSection({ title, description, sessionType }: BookingSecti
     intention: "",
   })
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState("")
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Here you would integrate with your booking system (Calendly, etc.)
-    console.log("Booking request:", { sessionType, ...formData })
-    setIsSubmitted(true)
+    setIsLoading(true)
+    setError("")
+    
+    try {
+      await supabaseBookingService.createBooking({
+        session_type: sessionType,
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone || null,
+        preferred_date: formData.preferredDate || null,
+        preferred_time: formData.preferredTime || null,
+        intention: formData.intention || null,
+      })
+      
+      setIsSubmitted(true)
+      
+      // Reset form
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        preferredDate: "",
+        preferredTime: "",
+        intention: "",
+      })
+    } catch (error) {
+      console.error("Booking request error:", error)
+      setError("There was an issue submitting your request. Please try again.")
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -65,6 +96,12 @@ export function BookingSection({ title, description, sessionType }: BookingSecti
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
+              {error && (
+                <div className="p-3 bg-red-100 border border-red-300 text-red-700 rounded-md">
+                  {error}
+                </div>
+              )}
+              
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Full Name *</Label>
@@ -125,8 +162,15 @@ export function BookingSection({ title, description, sessionType }: BookingSecti
                 />
               </div>
 
-              <Button type="submit" className="w-full" size="lg">
-                Request Session
+              <Button type="submit" className="w-full" size="lg" disabled={isLoading}>
+                {isLoading ? (
+                  <div className="flex items-center gap-2">
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current"></div>
+                    Submitting Request...
+                  </div>
+                ) : (
+                  "Request Session"
+                )}
               </Button>
 
               <p className="text-xs text-muted-foreground text-center">

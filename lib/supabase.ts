@@ -100,6 +100,50 @@ export interface Database {
           updated_at?: string
         }
       }
+      booking_requests: {
+        Row: {
+          id: string
+          session_type: string
+          name: string
+          email: string
+          phone: string | null
+          preferred_date: string | null
+          preferred_time: string | null
+          intention: string | null
+          status: 'pending' | 'confirmed' | 'completed' | 'cancelled'
+          notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          session_type: string
+          name: string
+          email: string
+          phone?: string | null
+          preferred_date?: string | null
+          preferred_time?: string | null
+          intention?: string | null
+          status?: 'pending' | 'confirmed' | 'completed' | 'cancelled'
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          session_type?: string
+          name?: string
+          email?: string
+          phone?: string | null
+          preferred_date?: string | null
+          preferred_time?: string | null
+          intention?: string | null
+          status?: 'pending' | 'confirmed' | 'completed' | 'cancelled'
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
     }
   }
 }
@@ -111,3 +155,7 @@ export type BlogPostUpdate = Database['public']['Tables']['blog_posts']['Update'
 export type NewsletterSubscription = Database['public']['Tables']['newsletter_subscriptions']['Row']
 export type NewsletterSubscriptionInsert = Database['public']['Tables']['newsletter_subscriptions']['Insert']
 export type NewsletterSubscriptionUpdate = Database['public']['Tables']['newsletter_subscriptions']['Update']
+
+export type BookingRequest = Database['public']['Tables']['booking_requests']['Row']
+export type BookingRequestInsert = Database['public']['Tables']['booking_requests']['Insert']
+export type BookingRequestUpdate = Database['public']['Tables']['booking_requests']['Update']
