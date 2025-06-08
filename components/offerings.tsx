@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Clock, Users, Video } from "lucide-react"
+import { Clock, Users, Video, Sparkles } from "lucide-react"
 
 const offerings = [
   {
@@ -13,7 +13,7 @@ const offerings = [
     format: "Video Call",
     description: "Deep dive into your birth chart to understand your karmic patterns and life purpose.",
     href: "/jyotish",
-    accent: "from-accent/20 to-amber-700/20",
+    gradient: "bg-gradient-to-br from-accent/15 to-amber-100/20",
   },
   {
     title: "Somatic Release Session",
@@ -22,7 +22,7 @@ const offerings = [
     format: "In-Person/Online",
     description: "Gentle bodywork to release emotional blocks and restore natural flow.",
     href: "/somatic",
-    accent: "from-stone-600/20 to-accent/20",
+    gradient: "bg-gradient-to-br from-emerald-100/20 to-accent/15",
   },
   {
     title: "Yogic Path Guidance",
@@ -31,7 +31,7 @@ const offerings = [
     format: "Flexible",
     description: "Personalized spiritual practice and meditation guidance.",
     href: "/yogic-path",
-    accent: "from-green-500/20 to-accent/20",
+    gradient: "bg-gradient-to-br from-purple-100/20 to-accent/15",
   },
   {
     title: "Integration Session",
@@ -40,15 +40,19 @@ const offerings = [
     format: "Video Call",
     description: "Support session to integrate insights from your healing journey.",
     href: "/jyotish",
-    accent: "from-accent/20 to-orange-700/20",
+    gradient: "bg-gradient-to-br from-rose-100/20 to-accent/15",
   },
 ]
 
 export function Offerings() {
   return (
-    <section id="offerings" className="py-20 bg-muted/30">
+    <section id="offerings" className="py-16 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
+            <Sparkles className="h-4 w-4 text-accent" />
+            <span className="text-sm font-medium text-accent">Sacred Offerings</span>
+          </div>
           <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">Explore All Offerings</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Choose from a range of healing modalities designed to support your unique journey.
@@ -59,15 +63,12 @@ export function Offerings() {
           {offerings.map((offering, index) => (
             <Card 
               key={offering.title} 
-              className={`h-full hover:shadow-lg transition-all duration-300 hover:scale-105 bg-gradient-to-br ${offering.accent} border-accent/20 hover:border-accent/40 relative overflow-hidden`}
+              className={`h-full hover:shadow-lg transition-all duration-300 ${offering.gradient} border-muted-foreground/20 hover:border-accent/40 flex flex-col hover:shadow-xl`}
             >
-              {/* Elegant corner decoration */}
-              <div className="absolute top-3 right-3 w-5 h-5 border-t border-r border-accent/30"></div>
-              
               <CardHeader>
                 <CardTitle className="font-playfair text-xl">{offering.title}</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="flex-1 flex flex-col space-y-4">
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <Clock className="h-4 w-4 text-accent" />
@@ -83,9 +84,9 @@ export function Offerings() {
                   </div>
                 </div>
 
-                <p className="text-sm leading-relaxed">{offering.description}</p>
+                <p className="text-sm leading-relaxed flex-1">{offering.description}</p>
 
-                <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+                <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground mt-auto">
                   <Link href={offering.href}>Book Session</Link>
                 </Button>
               </CardContent>

@@ -330,6 +330,33 @@ body {
   animation: pulse-glow 2s ease-in-out infinite;
 }
 
+/* Additional floating animations for Features component */
+@keyframes float-delay-1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes float-delay-2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-1deg);
+  }
+}
+
+.animate-float-delay-1 {
+  animation: float-delay-1 8s ease-in-out infinite 2s;
+}
+
+.animate-float-delay-2 {
+  animation: float-delay-2 10s ease-in-out infinite 4s;
+}
+
 /* Natural Environment Animations */
 @keyframes natural-float {
   0%, 100% {

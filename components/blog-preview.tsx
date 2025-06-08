@@ -4,7 +4,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, Clock, ArrowRight } from "lucide-react"
+import { Calendar, Clock, ArrowRight, Sparkles } from "lucide-react"
 import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
 import { useEffect, useState } from "react"
 
@@ -44,33 +44,17 @@ export function BlogPreview() {
       day: 'numeric'
     })
   }
-
-  const getCosmicSymbols = (category: string) => {
-    // Return simple bullet points for all categories instead of cosmic symbols
-    return '• • •'
-  }
-
-  const getGradient = (category: string) => {
-    const gradientMap: { [key: string]: string } = {
-      'Astrology': 'from-amber-800/20 to-amber-600/20',
-      'Jyotish': 'from-accent/20 to-orange-800/20',
-      'Somatic': 'from-green-800/20 to-green-700/20',
-      'Yogic Path': 'from-stone-600/20 to-amber-700/20',
-      'Healing': 'from-orange-700/20 to-red-800/20',
-      'Spiritual Practice': 'from-amber-900/20 to-stone-700/20'
-    }
-    return gradientMap[category] || 'from-accent/20 to-primary/20'
-  }
   return (
-    <section className="py-20 bg-muted/30 relative overflow-hidden">
-      {/* Elegant background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/3 via-transparent to-accent/5 opacity-60"></div>
-
+    <section className="py-16 bg-muted/30 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
+            <Sparkles className="h-4 w-4 text-accent" />
+            <span className="text-sm font-medium text-accent">Sacred Wisdom</span>
+          </div>
           <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 leading-tight">
             Wisdom from the
-            <span className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent pb-2">
+            <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-2">
               Sacred Blog
             </span>
           </h2>
@@ -83,7 +67,7 @@ export function BlogPreview() {
           {loading ? (
             // Loading skeleton
             Array.from({ length: 3 }).map((_, index) => (
-              <Card key={index} className="h-full glass-effect bg-gradient-to-br from-primary/3 to-accent/5 border-accent/20">
+              <Card key={index} className="h-full bg-card border-muted-foreground/20">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
                     <div className="w-20 h-6 bg-accent/20 rounded animate-pulse"></div>
@@ -107,14 +91,8 @@ export function BlogPreview() {
             featuredPosts.map((post, index) => (
             <Card
               key={post.id}
-              className={`h-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${getGradient(post.category)} border-accent/20 hover:border-accent/40 relative overflow-hidden group`}
-              style={{
-                animationDelay: `${index * 150}ms`
-              }}
+              className="h-full bg-card border-muted-foreground/20 hover:border-accent/40 transition-all duration-300 group"
             >
-              {/* Elegant corner decoration */}
-              <div className="absolute top-4 right-4 w-6 h-6 border-t border-r border-accent/20 group-hover:border-accent/40 transition-colors"></div>
-
               <CardHeader>
                 <div className="flex items-center justify-between mb-2">
                   <Badge variant="secondary" className="bg-accent/20 text-accent border-accent/30">
