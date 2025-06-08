@@ -13,7 +13,6 @@ const offerings = [
     format: "Video Call",
     description: "Deep dive into your birth chart to understand your karmic patterns and life purpose.",
     href: "/jyotish",
-    zodiac: "☉ ☽ ☿",
     accent: "from-accent/20 to-amber-700/20",
   },
   {
@@ -23,7 +22,6 @@ const offerings = [
     format: "In-Person/Online",
     description: "Gentle bodywork to release emotional blocks and restore natural flow.",
     href: "/somatic",
-    zodiac: "♡ ♢ ♧",
     accent: "from-stone-600/20 to-accent/20",
   },
   {
@@ -33,7 +31,6 @@ const offerings = [
     format: "Flexible",
     description: "Personalized spiritual practice and meditation guidance.",
     href: "/yogic-path",
-    zodiac: "☸ ॐ ☮",
     accent: "from-green-500/20 to-accent/20",
   },
   {
@@ -43,7 +40,6 @@ const offerings = [
     format: "Video Call",
     description: "Support session to integrate insights from your healing journey.",
     href: "/jyotish",
-    zodiac: "✦ ✧ ✩",
     accent: "from-accent/20 to-orange-700/20",
   },
 ]

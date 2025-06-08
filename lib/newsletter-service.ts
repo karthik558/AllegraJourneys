@@ -216,10 +216,10 @@ export const emailTemplates = {
       <p>Thank you for joining the Allegra Journeys community. You've taken a beautiful step on your spiritual path.</p>
       <p>Here's what you can expect:</p>
       <ul>
-        <li>🌟 Weekly spiritual insights and guidance</li>
-        <li>🌙 Monthly Jyotish forecasts aligned with lunar cycles</li>
-        <li>✨ Exclusive content on somatic healing and yogic practices</li>
-        <li>🔮 Early access to workshops and events</li>
+        <li>• Weekly spiritual insights and guidance</li>
+        <li>• Monthly Jyotish forecasts aligned with lunar cycles</li>
+        <li>• Exclusive content on somatic healing and yogic practices</li>
+        <li>• Early access to workshops and events</li>
       </ul>
       <p>Your journey toward deeper spiritual connection and healing begins now.</p>
       <p>With love and light,<br>Allegra</p>

@@ -19,8 +19,8 @@ export function EarthScrollProgress() {
     return () => window.removeEventListener('scroll', updateScrollProgress)
   }, [])
 
-  // Natural journey markers based on progress
-  const journeyMarkers = ['🌱', '🌿', '🍃', '🌳', '🏔️', '🏞️', '⛰️', '🗻', '❄️', '🔮', '✨', '🌟']
+  // Natural journey markers based on progress - using simple dots instead of emojis
+  const journeyMarkers = ['•', '•', '•', '•', '•', '•', '•', '•', '•', '•', '•', '•']
   const currentMarkerIndex = Math.floor((scrollProgress / 100) * journeyMarkers.length)
 
   return (
@@ -80,11 +80,11 @@ export function EarthScrollProgress() {
           />
           <circle cx="12" cy="12" r="2" fill="currentColor" className="animate-natural-sparkle"/>
           
-          {/* Natural directions */}
-          <text x="12" y="4" textAnchor="middle" className="fill-current text-xs font-bold opacity-50">🏔️</text>
-          <text x="12" y="22" textAnchor="middle" className="fill-current text-xs font-bold opacity-50">🌊</text>
-          <text x="3" y="13" textAnchor="middle" className="fill-current text-xs font-bold opacity-50">🌅</text>
-          <text x="21" y="13" textAnchor="middle" className="fill-current text-xs font-bold opacity-50">🌄</text>
+          {/* Natural directions - simple dots */}
+          <circle cx="12" cy="4" r="1" fill="currentColor" className="opacity-50"/>
+          <circle cx="12" cy="20" r="1" fill="currentColor" className="opacity-50"/>
+          <circle cx="4" cy="12" r="1" fill="currentColor" className="opacity-50"/>
+          <circle cx="20" cy="12" r="1" fill="currentColor" className="opacity-50"/>
         </svg>
       </div>
     </div>

@@ -46,15 +46,8 @@ export function BlogPreview() {
   }
 
   const getCosmicSymbols = (category: string) => {
-    const cosmicMap: { [key: string]: string } = {
-      'Astrology': '☽ ◯ ☾',
-      'Jyotish': '☉ ☿ ♀',
-      'Somatic': '♡ ◈ ❋',
-      'Yogic Path': '◯ ♦ ☆',
-      'Healing': '✧ ◈ ♡',
-      'Spiritual Practice': '☾ ✦ ☽'
-    }
-    return cosmicMap[category] || '✦ ◯ ✧'
+    // Return simple bullet points for all categories instead of cosmic symbols
+    return '• • •'
   }
 
   const getGradient = (category: string) => {

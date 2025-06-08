@@ -65,17 +65,15 @@ export function EarthScrollToTop() {
           {Array.from({ length: 2 }, (_, i) => (
             <div
               key={`leaf-${i}`}
-              className="absolute text-secondary animate-gentle-drift text-xs"
+              className="absolute w-2 h-2 bg-secondary/40 rounded-full animate-gentle-drift"
               style={{
-                left: `${25 + Math.random() * 50}%`,
+                left: `${30 + Math.random() * 40}%`,
                 top: `${25 + Math.random() * 50}%`,
                 animationDelay: `${i * 1.5}s`,
                 animationDuration: `${5 + Math.random() * 2}s`,
                 opacity: 0.4
               }}
-            >
-              🍃
-            </div>
+            />
           ))}
         </div>
 

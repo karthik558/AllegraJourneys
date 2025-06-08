@@ -66,9 +66,9 @@ export function Newsletter() {
       <div className="container mx-auto px-4">
         <Card className="max-w-2xl mx-auto glass-effect border-accent/20 bg-card/90 dark:bg-card/50 border-border/80 dark:border-accent/20 relative overflow-hidden">
           {/* Natural background elements */}
-          <div className="absolute top-4 left-4 text-accent/20 text-xl animate-natural-sparkle">🌿</div>
-          <div className="absolute bottom-4 right-4 text-accent/20 text-xl animate-gentle-sway">🍃</div>
-          <div className="absolute top-1/2 right-8 text-accent/10 text-2xl animate-natural-float">✧</div>
+          <div className="absolute top-4 left-4 w-5 h-5 bg-accent/20 rounded-full animate-natural-sparkle"></div>
+          <div className="absolute bottom-4 right-4 w-4 h-4 bg-accent/20 rounded-full animate-gentle-sway"></div>
+          <div className="absolute top-1/2 right-8 w-6 h-6 bg-accent/10 rounded-full animate-natural-float"></div>
           
           <CardContent className="p-8 text-center space-y-6 relative z-10">
             <h2 className="text-3xl md:text-4xl font-playfair font-bold text-foreground">Stay Connected</h2>
@@ -80,7 +80,9 @@ export function Newsletter() {
             {isSubmitted ? (
               <div className="p-6 bg-accent/10 rounded-lg border border-accent/20">
                 <div className="text-center space-y-2">
-                  <div className="text-4xl mb-2">🌟</div>
+                  <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-accent/20 flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-full bg-accent"></div>
+                  </div>
                   <p className="text-accent font-semibold text-lg">
                     Welcome to our Sacred Circle!
                   </p>

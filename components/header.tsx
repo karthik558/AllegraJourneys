@@ -16,8 +16,7 @@ export function Header() {
     setMounted(true)
   }, [])
 
-  if (!mounted) return null
-
+  // Show header immediately, avoid flash
   const currentTheme = theme === 'system' ? systemTheme : theme
 
   return (
@@ -28,7 +27,7 @@ export function Header() {
             href="/" 
             className="flex items-center hover:scale-105 transition-all duration-300"
           >
-            {currentTheme === 'dark' ? (
+            {mounted && currentTheme === 'dark' ? (
               <Image
                 src="/logo-dark.png"
                 alt="Allegra Journeys"
@@ -76,6 +75,7 @@ export function Header() {
               size="icon" 
               onClick={() => setTheme(currentTheme === "dark" ? "light" : "dark")}
               className="text-foreground hover:bg-accent/20 hover:text-accent transition-colors"
+              disabled={!mounted}
             >
               <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
               <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />

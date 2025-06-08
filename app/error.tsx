@@ -102,9 +102,9 @@ export default function Error({
 
               {/* Decorative elements */}
               <div className="flex justify-center space-x-2 opacity-50 pt-4">
-                <span className="text-accent text-sm">✦</span>
-                <span className="text-accent text-sm">✧</span>
-                <span className="text-accent text-sm">✦</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
               </div>
             </CardContent>
           </Card>

@@ -22,11 +22,11 @@ export function NaturalEnvironment() {
     const types: NaturalElement['type'][] = ['mountain', 'tree', 'leaf', 'snowflake', 'sand-grain', 'stone']
     
     // Generate natural elements
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 15; i++) {
       newElements.push({
         id: i,
         x: Math.random() * 100,
-        y: Math.random() * 100,
+        y: Math.random() * 80 + 20, // Keep elements away from top header area
         size: Math.random() * 25 + 8,
         type: types[Math.floor(Math.random() * types.length)],
         rotation: Math.random() * 360,
@@ -49,6 +49,11 @@ export function NaturalEnvironment() {
     const windOffset = Math.sin(windDirection * Math.PI / 180 + element.id) * 2
     
     const baseClasses = "absolute opacity-10 hover:opacity-30 transition-opacity duration-700 animate-natural-float pointer-events-none"
+    
+    // Reduce opacity for elements near the top to avoid header interference
+    const adjustedOpacity = element.y < 30 ? 'opacity-5' : 'opacity-10'
+    const finalClasses = baseClasses.replace('opacity-10', adjustedOpacity)
+    
     const style = {
       left: `calc(${element.x}% + ${windOffset}px)`,
       top: `${element.y}%`,
@@ -60,7 +65,7 @@ export function NaturalEnvironment() {
     switch (element.type) {
       case 'mountain':
         return (
-          <div key={element.id} className={baseClasses} style={style}>
+          <div key={element.id} className={finalClasses} style={style}>
             <svg width={element.size} height={element.size} viewBox="0 0 24 24" fill="none">
               <path 
                 d="M3 20h18L15 8 12 12 9 8 3 20z" 
@@ -84,7 +89,7 @@ export function NaturalEnvironment() {
       
       case 'tree':
         return (
-          <div key={element.id} className={baseClasses} style={style}>
+          <div key={element.id} className={finalClasses} style={style}>
             <svg width={element.size} height={element.size} viewBox="0 0 24 24" fill="none">
               {/* Tree trunk */}
               <rect x="11" y="16" width="2" height="6" fill="hsl(var(--secondary))" opacity="0.8"/>
@@ -108,7 +113,7 @@ export function NaturalEnvironment() {
       
       case 'leaf':
         return (
-          <div key={element.id} className={baseClasses} style={style}>
+          <div key={element.id} className={finalClasses} style={style}>
             <svg width={element.size} height={element.size} viewBox="0 0 24 24" fill="none">
               <path 
                 d="M12 2c-4 0-8 4-8 8 0 2 1 4 2 5l6-1c0-2 2-4 4-4s4 2 4 4l6 1c1-1 2-3 2-5 0-4-4-8-8-8z" 
@@ -122,7 +127,7 @@ export function NaturalEnvironment() {
       
       case 'snowflake':
         return (
-          <div key={element.id} className={baseClasses} style={style}>
+          <div key={element.id} className={finalClasses} style={style}>
             <svg width={element.size} height={element.size} viewBox="0 0 24 24" fill="none">
               <g stroke="hsl(var(--background))" strokeWidth="1" opacity="0.7">
                 <path d="M12 2v20M2 12h20"/>
@@ -135,7 +140,7 @@ export function NaturalEnvironment() {
       
       case 'sand-grain':
         return (
-          <div key={element.id} className={baseClasses} style={style}>
+          <div key={element.id} className={finalClasses} style={style}>
             <svg width={element.size} height={element.size} viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="3" fill="hsl(var(--primary))" opacity="0.5"/>
               <circle cx="8" cy="8" r="1.5" fill="hsl(var(--primary))" opacity="0.6"/>
@@ -146,7 +151,7 @@ export function NaturalEnvironment() {
       
       case 'stone':
         return (
-          <div key={element.id} className={baseClasses} style={style}>
+          <div key={element.id} className={finalClasses} style={style}>
             <svg width={element.size} height={element.size} viewBox="0 0 24 24" fill="none">
               <ellipse 
                 cx="12" 
@@ -174,9 +179,11 @@ export function NaturalEnvironment() {
   }
 
   return (
-    <div className="fixed inset-0 overflow-hidden pointer-events-none z-5 natural-environment">
-      {elements.map(renderElement)}
-      
+    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 natural-environment">
+      {/* Only render elements below the header area */}
+      <div className="absolute top-20 inset-x-0 bottom-0">
+        {elements.map(renderElement)}
+      </div>
       {/* Mountain range silhouette in background */}
       <div className="absolute bottom-0 left-0 right-0 h-1/3 opacity-5">
         <svg className="w-full h-full" viewBox="0 0 1200 400" preserveAspectRatio="none">
@@ -228,11 +235,11 @@ export function NaturalEnvironment() {
           <circle cx="40" cy="40" r="35" stroke="hsl(var(--primary))" strokeWidth="1" fill="none" />
           <circle cx="40" cy="40" r="25" stroke="hsl(var(--secondary))" strokeWidth="0.5" fill="none" />
           
-          {/* Natural cardinal markers */}
-          <text x="40" y="15" textAnchor="middle" className="fill-secondary text-xs font-medium">🏔️</text>
-          <text x="40" y="70" textAnchor="middle" className="fill-secondary text-xs font-medium">🌊</text>
-          <text x="15" y="45" textAnchor="middle" className="fill-secondary text-xs font-medium">🌲</text>
-          <text x="65" y="45" textAnchor="middle" className="fill-secondary text-xs font-medium">☀️</text>
+          {/* Natural cardinal markers - simple dots */}
+          <circle cx="40" cy="15" r="2" fill="hsl(var(--secondary))" className="opacity-60"/>
+          <circle cx="40" cy="65" r="2" fill="hsl(var(--secondary))" className="opacity-60"/>
+          <circle cx="20" cy="40" r="2" fill="hsl(var(--secondary))" className="opacity-60"/>
+          <circle cx="60" cy="40" r="2" fill="hsl(var(--secondary))" className="opacity-60"/>
           
           <circle cx="40" cy="40" r="3" fill="hsl(var(--primary))" className="animate-pulse" />
         </svg>

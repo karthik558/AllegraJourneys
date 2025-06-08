@@ -109,7 +109,7 @@ export class CookieManager {
     
     // Example: Initialize Google Analytics
     // This is where you would add your actual analytics initialization
-    console.log('🌟 Analytics initialized - tracking your spiritual journey respectfully')
+    console.log('Analytics initialized - tracking your spiritual journey respectfully')
   }
 
   /**
@@ -119,7 +119,7 @@ export class CookieManager {
     if (!this.allowsFunctional()) return
     
     // Example: Load functional scripts like chat widgets, preference systems, etc.
-    console.log('✨ Functional features activated - personalizing your experience')
+    console.log('Functional features activated - personalizing your experience')
   }
 }
 

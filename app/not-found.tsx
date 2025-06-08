@@ -149,11 +149,11 @@ export default function NotFound() {
 
               {/* Decorative elements */}
               <div className="flex justify-center space-x-4 opacity-70 pt-8">
-                <span className="text-accent text-xl">✦</span>
-                <span className="text-primary text-lg">✧</span>
-                <span className="text-accent text-xl">✦</span>
-                <span className="text-primary text-lg">✧</span>
-                <span className="text-accent text-xl">✦</span>
+                <div className="w-2 h-2 rounded-full bg-accent"></div>
+                <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+                <div className="w-2 h-2 rounded-full bg-accent"></div>
+                <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+                <div className="w-2 h-2 rounded-full bg-accent"></div>
               </div>
             </CardContent>
           </Card>
@@ -161,16 +161,16 @@ export default function NotFound() {
           {/* Additional Sacred Links */}
           <div className="grid md:grid-cols-4 gap-4 max-w-3xl mx-auto">
             {[
-              { href: "/about", label: "About Allegra", icon: "♡" },
-              { href: "/jyotish", label: "Jyotish Reading", icon: "☽" },
-              { href: "/somatic", label: "Somatic Healing", icon: "◊" },
-              { href: "/yogic-path", label: "Yogic Path", icon: "☀" }
+              { href: "/about", label: "About Allegra" },
+              { href: "/jyotish", label: "Jyotish Reading" },
+              { href: "/somatic", label: "Somatic Healing" },
+              { href: "/yogic-path", label: "Yogic Path" }
             ].map((link, index) => (
               <Link key={link.href} href={link.href}>
                 <Card className="glass-effect bg-gradient-to-br from-stone-600/10 to-stone-500/10 border-accent/20 hover:border-accent/40 hover:scale-105 transition-all duration-300 cursor-pointer group p-4">
                   <div className="text-center space-y-2">
-                    <div className="text-2xl text-accent group-hover:scale-110 transition-transform">
-                      {link.icon}
+                    <div className="w-8 h-8 mx-auto rounded-full bg-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <div className="w-3 h-3 rounded-full bg-accent"></div>
                     </div>
                     <p className="text-sm font-medium text-foreground group-hover:text-accent transition-colors">
                       {link.label}

@@ -137,9 +137,9 @@ export function Testimonials() {
 
                 {/* Decorative element */}
                 <div className="flex justify-center space-x-2 opacity-50 group-hover:opacity-100 transition-opacity">
-                  <span className="text-accent text-xs">✦</span>
-                  <span className="text-accent text-xs">✧</span>
-                  <span className="text-accent text-xs">✦</span>
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
                 </div>
               </CardContent>
             </Card>

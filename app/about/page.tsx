@@ -107,7 +107,7 @@ export default function AboutPage() {
                 <Flower2 className="w-8 h-8 text-accent" />
               </div>
               
-              <h2 className="text-3xl md:text-4xl font-playfair font-bold">✧ Essence of My Work ✧</h2>
+              <h2 className="text-3xl md:text-4xl font-playfair font-bold">Essence of My Work</h2>
               
               <div className="prose prose-lg max-w-none text-foreground leading-relaxed space-y-6">
                 <p>
@@ -119,9 +119,9 @@ export default function AboutPage() {
               </div>
 
               <div className="flex justify-center space-x-2 opacity-70">
-                <span className="text-accent text-sm">✦</span>
-                <span className="text-accent text-sm">✧</span>
-                <span className="text-accent text-sm">✦</span>
+                <div className="w-2 h-2 rounded-full bg-accent"></div>
+                <div className="w-2 h-2 rounded-full bg-accent"></div>
+                <div className="w-2 h-2 rounded-full bg-accent"></div>
               </div>
             </CardContent>
           </Card>
@@ -130,7 +130,7 @@ export default function AboutPage() {
         {/* How I Work Section */}
         <div className="max-w-4xl mx-auto mb-24">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">✧ How I Work ✧</h2>
+            <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">How I Work</h2>
             <p className="text-xl text-muted-foreground">My approach is simple and powerful: I work with presence.</p>
           </div>
 
@@ -165,7 +165,7 @@ export default function AboutPage() {
                 <Heart className="w-8 h-8 text-accent" />
               </div>
               
-              <h2 className="text-3xl md:text-4xl font-playfair font-bold">✧ Who I Work With ✧</h2>
+              <h2 className="text-3xl md:text-4xl font-playfair font-bold">Who I Work With</h2>
               
               <div className="prose prose-lg max-w-none text-foreground leading-relaxed space-y-4">
                 <p>
@@ -233,9 +233,9 @@ export default function AboutPage() {
 
                     {/* Decorative element */}
                     <div className="flex justify-center space-x-2 opacity-50 group-hover:opacity-100 transition-opacity pt-4">
-                      <span className="text-accent text-xs">✦</span>
-                      <span className="text-accent text-xs">✧</span>
-                      <span className="text-accent text-xs">✦</span>
+                      <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                      <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                      <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
                     </div>
                   </CardContent>
                 </Card>
@@ -253,7 +253,7 @@ export default function AboutPage() {
                   <Star className="w-8 h-8 text-accent" />
                 </div>
                 
-                <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-6">✧ The Journey We Take ✧</h2>
+                <h2 className="text-3xl md:text-4xl font-playfair font-bold mb-6">The Journey We Take</h2>
                 <p className="text-xl text-muted-foreground mb-8">This is a path of coming home to yourself.</p>
               </div>
               

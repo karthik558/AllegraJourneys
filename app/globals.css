@@ -434,10 +434,25 @@ body {
   border: 1px solid rgba(184, 115, 51, 0.15); /* Terracotta border */
 }
 
+/* Enhanced header glass effect for better visibility */
+header.glass-effect {
+  background: rgba(245, 240, 230, 0.95) !important; /* More opaque for header */
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(184, 115, 51, 0.2);
+  box-shadow: 0 4px 16px rgba(120, 85, 60, 0.1);
+}
+
 .dark .glass-effect {
   background: rgba(25, 15, 8, 0.6); /* Dark earth background */
   backdrop-filter: blur(12px);
   border: 1px solid rgba(184, 115, 51, 0.2); /* Subtle terracotta border */
+}
+
+.dark header.glass-effect {
+  background: rgba(25, 15, 8, 0.95) !important; /* More opaque for dark header */
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(184, 115, 51, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
 /* Blog page light mode improvements - Earth tone version */
@@ -1000,4 +1015,33 @@ body {
 
 .animate-natural-aura {
   animation: natural-aura 8s ease-in-out infinite;
+}
+
+/* Prevent natural environment elements from interfering with header */
+.natural-environment {
+  z-index: 0 !important;
+}
+
+.natural-environment * {
+  z-index: 0 !important;
+}
+
+/* Ensure header is always on top */
+header {
+  z-index: 50 !important;
+  position: fixed !important;
+  top: 0 !important;
+}
+
+/* Hide natural elements in header area */
+.natural-environment::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: transparent;
+  z-index: 1;
+  pointer-events: none;
 }
