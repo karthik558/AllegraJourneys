@@ -38,6 +38,7 @@ import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
 import { supabaseBookingService, type BookingRequest } from "@/lib/supabase-booking-service"
 import { authService, type AuthUser } from "@/lib/auth-service"
 import { LoginForm } from "@/components/login-form"
+import { AdminSocialLinks } from "@/components/admin-social-links"
 import dynamic from 'next/dynamic'
 
 // Dynamically import the markdown editor to avoid SSR issues
@@ -867,67 +868,29 @@ export default function AdminPage() {
 
             {/* Settings Tab */}
             <TabsContent value="settings" className="space-y-6">
-              <Card className="glass-effect">
-                <CardHeader>
-                  <CardTitle className="text-foreground">Website Settings</CardTitle>
-                  <CardDescription>Configure your spiritual platform</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div>
-                    <Label className="text-base font-medium">Site Information</Label>
-                    <div className="space-y-3 mt-2">
-                      <div>
-                        <Label htmlFor="site-title">Site Title</Label>
-                        <Input id="site-title" defaultValue="Allegra Journeys" className="glass-effect" />
-                      </div>
-                      <div>
-                        <Label htmlFor="site-description">Description</Label>
-                        <Textarea 
-                          id="site-description" 
-                          defaultValue="Spiritual Healing & Guidance through Jyotish, Somatic Release, and Yogic Path"
-                          className="glass-effect"
-                        />
-                      </div>
+              <div className="grid gap-6 md:grid-cols-2">
+                <Card className="glass-effect">
+                  <CardHeader>
+                    <CardTitle className="text-foreground">Email Settings</CardTitle>
+                    <CardDescription>Configure newsletter and contact email settings</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label htmlFor="sender-email">Sender Email</Label>
+                      <Input id="sender-email" defaultValue="hello@allegrajourneys.com" className="glass-effect" />
                     </div>
-                  </div>
-                  
-                  <Separator />
-                  
-                  <div>
-                    <Label className="text-base font-medium">Newsletter Settings</Label>
-                    <div className="space-y-3 mt-2">
-                      <div>
-                        <Label htmlFor="sender-email">Sender Email</Label>
-                        <Input id="sender-email" defaultValue="hello@allegrajourneys.com" className="glass-effect" />
-                      </div>
-                      <div>
-                        <Label htmlFor="reply-email">Reply-To Email</Label>
-                        <Input id="reply-email" defaultValue="hello@allegrajourneys.com" className="glass-effect" />
-                      </div>
+                    <div>
+                      <Label htmlFor="reply-email">Reply-To Email</Label>
+                      <Input id="reply-email" defaultValue="hello@allegrajourneys.com" className="glass-effect" />
                     </div>
-                  </div>
-                  
-                  <Separator />
-                  
-                  <div>
-                    <Label className="text-base font-medium">Social Media</Label>
-                    <div className="space-y-3 mt-2">
-                      <div>
-                        <Label htmlFor="instagram">Instagram URL</Label>
-                        <Input id="instagram" placeholder="https://instagram.com/allegrajourneys" className="glass-effect" />
-                      </div>
-                      <div>
-                        <Label htmlFor="facebook">Facebook URL</Label>
-                        <Input id="facebook" placeholder="https://facebook.com/allegrajourneys" className="glass-effect" />
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <Button className="bg-accent hover:bg-accent/90">
-                    Save Settings
-                  </Button>
-                </CardContent>
-              </Card>
+                    <Button className="bg-accent hover:bg-accent/90">
+                      Save Email Settings
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                <AdminSocialLinks />
+              </div>
             </TabsContent>
           </Tabs>
         </div>

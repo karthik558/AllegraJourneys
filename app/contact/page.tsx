@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
+import { SocialLinks } from "@/components/social-links"
 
 // Required for Cloudflare Pages deployment
 export const runtime = 'edge'
@@ -89,6 +90,23 @@ export default function ContactPage() {
                       Send Message
                     </Button>
                   </form>
+                </CardContent>
+              </Card>
+
+              {/* Social Links Section - Moved here */}
+              <Card className="bg-card/50 backdrop-blur-sm border-accent/20">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-playfair">Connect With Us</CardTitle>
+                  <CardDescription>
+                    Follow our journey and stay connected through social media
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <SocialLinks 
+                    showTitle={false} 
+                    iconSize="lg"
+                    className="justify-center"
+                  />
                 </CardContent>
               </Card>
             </div>

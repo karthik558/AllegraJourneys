@@ -29,3 +29,6 @@ next-env.d.ts
 # Support files
 supabase-schema-idempotent.sql
 SUPABASE_SETUP.md
+
+# Ignore all .sql files
+*.sql

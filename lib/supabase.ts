@@ -144,6 +144,38 @@ export interface Database {
           updated_at?: string
         }
       }
+      social_links: {
+        Row: {
+          id: string
+          platform: 'facebook' | 'instagram' | 'whatsapp' | 'substack' | 'twitter' | 'youtube' | 'linkedin'
+          url: string
+          display_name: string
+          is_active: boolean
+          sort_order: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          platform: 'facebook' | 'instagram' | 'whatsapp' | 'substack' | 'twitter' | 'youtube' | 'linkedin'
+          url: string
+          display_name: string
+          is_active?: boolean
+          sort_order?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          platform?: 'facebook' | 'instagram' | 'whatsapp' | 'substack' | 'twitter' | 'youtube' | 'linkedin'
+          url?: string
+          display_name?: string
+          is_active?: boolean
+          sort_order?: number
+          created_at?: string
+          updated_at?: string
+        }
+      }
     }
   }
 }
@@ -159,3 +191,7 @@ export type NewsletterSubscriptionUpdate = Database['public']['Tables']['newslet
 export type BookingRequest = Database['public']['Tables']['booking_requests']['Row']
 export type BookingRequestInsert = Database['public']['Tables']['booking_requests']['Insert']
 export type BookingRequestUpdate = Database['public']['Tables']['booking_requests']['Update']
+
+export type SocialLink = Database['public']['Tables']['social_links']['Row']
+export type SocialLinkInsert = Database['public']['Tables']['social_links']['Insert']
+export type SocialLinkUpdate = Database['public']['Tables']['social_links']['Update']
