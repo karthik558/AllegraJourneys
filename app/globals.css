@@ -3,50 +3,50 @@
 @tailwind utilities;
 
 :root {
-  --background: 45 30% 96%; /* Warm cream */
-  --foreground: 30 15% 15%; /* Dark coffee brown */
-  --card: 42 25% 94%; /* Light sand */
-  --card-foreground: 30 15% 15%; /* Dark coffee brown */
-  --popover: 42 25% 94%; /* Light sand */
-  --popover-foreground: 30 15% 15%; /* Dark coffee brown */
-  --primary: 25 45% 35%; /* Rich brown */
-  --primary-foreground: 45 30% 96%; /* Warm cream */
-  --secondary: 40 20% 88%; /* Light taupe */
-  --secondary-foreground: 30 15% 25%; /* Medium brown */
-  --muted: 40 20% 88%; /* Light taupe */
-  --muted-foreground: 30 10% 45%; /* Muted brown */
-  --accent: 35 60% 50%; /* Warm terracotta */
-  --accent-foreground: 45 30% 96%; /* Warm cream */
-  --accent-rgb: 184, 115, 51; /* Terracotta RGB */
-  --destructive: 15 70% 45%; /* Earth red */
-  --destructive-foreground: 45 30% 96%; /* Warm cream */
-  --border: 40 15% 75%; /* Light brown border */
-  --input: 40 20% 85%; /* Light taupe input */
-  --ring: 35 60% 50%; /* Warm terracotta ring */
+  --background: 90 15% 98%; /* Very light warm cream */
+  --foreground: 40 25% 15%; /* Deep forest brown */
+  --card: 85 20% 95%; /* Light sand beige */
+  --card-foreground: 40 25% 15%; /* Deep forest brown */
+  --popover: 85 20% 95%; /* Light sand beige */
+  --popover-foreground: 40 25% 15%; /* Deep forest brown */
+  --primary: 45 50% 56%; /* Golden sand #BEA261 - Main Primary */
+  --primary-foreground: 40 25% 15%; /* Deep forest brown */
+  --secondary: 45 18% 28%; /* Forest green-brown #746C45 - Main Secondary */
+  --secondary-foreground: 90 15% 98%; /* Very light warm cream */
+  --muted: 80 15% 85%; /* Light stone */
+  --muted-foreground: 45 18% 28%; /* Forest green-brown */
+  --accent: 45 50% 56%; /* Golden sand #BEA261 */
+  --accent-foreground: 40 25% 15%; /* Deep forest brown */
+  --accent-rgb: 190, 162, 97; /* Golden sand RGB */
+  --destructive: 8 70% 50%; /* Rich terracotta red #B25344 */
+  --destructive-foreground: 90 15% 98%; /* Very light warm cream */
+  --border: 75 15% 75%; /* Light earth border */
+  --input: 85 15% 90%; /* Very light input */
+  --ring: 45 50% 56%; /* Golden sand ring */
   --radius: 0.5rem;
 }
 
 .dark {
-  --background: 30 15% 8%; /* Deep earth brown */
-  --foreground: 45 20% 92%; /* Light cream */
-  --card: 30 15% 12%; /* Dark earth */
-  --card-foreground: 45 20% 92%; /* Light cream */
-  --popover: 30 15% 12%; /* Dark earth */
-  --popover-foreground: 45 20% 92%; /* Light cream */
-  --primary: 25 45% 35%; /* Rich brown */
-  --primary-foreground: 45 20% 92%; /* Light cream */
-  --secondary: 30 10% 20%; /* Dark taupe */
-  --secondary-foreground: 45 20% 92%; /* Light cream */
-  --muted: 30 10% 20%; /* Dark taupe */
-  --muted-foreground: 40 8% 65%; /* Medium earth */
-  --accent: 35 55% 60%; /* Lighter terracotta */
-  --accent-foreground: 30 15% 8%; /* Deep earth brown */
-  --accent-rgb: 194, 135, 81; /* Lighter terracotta RGB */
-  --destructive: 15 60% 55%; /* Lighter earth red */
-  --destructive-foreground: 45 20% 92%; /* Light cream */
-  --border: 30 10% 25%; /* Dark earth border */
-  --input: 30 10% 20%; /* Dark taupe input */
-  --ring: 35 55% 60%; /* Lighter terracotta ring */
+  --background: 40 25% 8%; /* Deep forest floor */
+  --foreground: 85 20% 92%; /* Light sand */
+  --card: 40 25% 12%; /* Dark earth */
+  --card-foreground: 85 20% 92%; /* Light sand */
+  --popover: 40 25% 12%; /* Dark earth */
+  --popover-foreground: 85 20% 92%; /* Light sand */
+  --primary: 45 50% 56%; /* Golden sand #BEA261 - Main Primary */
+  --primary-foreground: 40 25% 8%; /* Deep forest floor */
+  --secondary: 45 18% 35%; /* Lighter forest green-brown for dark mode */
+  --secondary-foreground: 85 20% 92%; /* Light sand */
+  --muted: 40 15% 20%; /* Dark muted earth */
+  --muted-foreground: 75 15% 65%; /* Medium sand */
+  --accent: 45 50% 56%; /* Golden sand #BEA261 */
+  --accent-foreground: 40 25% 8%; /* Deep forest floor */
+  --accent-rgb: 190, 162, 97; /* Golden sand RGB */
+  --destructive: 8 65% 55%; /* Lighter terracotta red for dark mode */
+  --destructive-foreground: 85 20% 92%; /* Light sand */
+  --border: 40 15% 25%; /* Dark earth border */
+  --input: 40 15% 20%; /* Dark earth input */
+  --ring: 45 50% 56%; /* Golden sand ring */
 }
 
 /* Enhanced smooth scrolling and visual improvements */
@@ -116,16 +116,7 @@ body {
   }
 }
 
-@keyframes cosmic-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(1.05);
-    opacity: 1;
-  }
-}
+
 
 @keyframes gradient-shift {
   0%, 100% { background-position: 0% 50%; }
@@ -294,21 +285,13 @@ body {
   animation: float 6s ease-in-out infinite;
 }
 
-.animate-twinkle {
-  animation: twinkle 2s ease-in-out infinite;
-}
 
-.animate-orbit {
-  animation: orbit 20s linear infinite;
-}
 
-.animate-constellation {
-  animation: constellation 4s ease-in-out infinite;
-}
 
-.animate-cosmic-pulse {
-  animation: cosmic-pulse 2s ease-in-out infinite;
-}
+
+
+
+
 
 /* Enhanced animations for homepage */
 .animate-gradient-shift {
@@ -353,6 +336,40 @@ body {
 
 .animate-pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Natural Environment Animations */
+@keyframes natural-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+.animate-natural-float {
+  animation: natural-float 25s ease-in-out infinite;
+}
+
+/* Gentle wind sway animation */
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateX(3px) rotate(1deg);
+  }
+}
+
+.animate-gentle-sway {
+  animation: gentle-sway 8s ease-in-out infinite;
 }
 
 /* Elegant Background Animations */
@@ -872,8 +889,8 @@ body {
   color: white !important;
 }
 
-/* Blog preview cosmic elements - reduced in light mode */
-.light .blog-preview .cosmic-bg {
+/* Blog preview elements - reduced in light mode */
+.light .blog-preview .natural-bg {
   opacity: 0.05 !important;
 }
 
@@ -920,3 +937,67 @@ body {
 }
 
 /* Testimonials removed - now using consistent earth-tone theming */
+
+/* Natural sparkle animation */
+@keyframes natural-sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  25% {
+    opacity: 0.6;
+    transform: scale(1) rotate(90deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1) rotate(180deg);
+  }
+  75% {
+    opacity: 0.4;
+    transform: scale(0.9) rotate(270deg);
+  }
+}
+
+.animate-natural-sparkle {
+  animation: natural-sparkle 4s ease-in-out infinite;
+}
+
+/* Gentle drift animation */
+@keyframes gentle-drift {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0.4;
+  }
+  33% {
+    transform: translateY(-5px) translateX(2px) rotate(5deg);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translateY(-3px) translateX(-3px) rotate(-3deg);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0.4;
+  }
+}
+
+.animate-gentle-drift {
+  animation: gentle-drift 6s ease-in-out infinite;
+}
+
+/* Natural aura animation */
+@keyframes natural-aura {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.1;
+  }
+  50% {
+    transform: scale(1.05) rotate(180deg);
+    opacity: 0.2;
+  }
+}
+
+.animate-natural-aura {
+  animation: natural-aura 8s ease-in-out infinite;
+}

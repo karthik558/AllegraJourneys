@@ -65,10 +65,10 @@ export function Newsletter() {
     <section className="py-20">
       <div className="container mx-auto px-4">
         <Card className="max-w-2xl mx-auto glass-effect border-accent/20 bg-card/90 dark:bg-card/50 border-border/80 dark:border-accent/20 relative overflow-hidden">
-          {/* Cosmic background elements */}
-          <div className="absolute top-4 left-4 text-accent/20 text-xl animate-twinkle">✦</div>
-          <div className="absolute bottom-4 right-4 text-accent/20 text-xl animate-constellation">☾</div>
-          <div className="absolute top-1/2 right-8 text-accent/10 text-2xl animate-zodiac-glow">♦</div>
+          {/* Natural background elements */}
+          <div className="absolute top-4 left-4 text-accent/20 text-xl animate-natural-sparkle">🌿</div>
+          <div className="absolute bottom-4 right-4 text-accent/20 text-xl animate-gentle-sway">🍃</div>
+          <div className="absolute top-1/2 right-8 text-accent/10 text-2xl animate-natural-float">✧</div>
           
           <CardContent className="p-8 text-center space-y-6 relative z-10">
             <h2 className="text-3xl md:text-4xl font-playfair font-bold text-foreground">Stay Connected</h2>

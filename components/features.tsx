@@ -59,10 +59,10 @@ export function Features() {
     <section className="py-20 relative overflow-hidden">
       {/* Animated background pattern */}
       <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-12 left-12 text-5xl text-accent animate-orbit">✧</div>
-        <div className="absolute bottom-16 right-16 text-4xl text-accent animate-constellation">❋</div>
-        <div className="absolute top-1/2 left-1/3 text-3xl text-accent animate-zodiac-glow">◯</div>
-        <div className="absolute top-1/4 right-1/4 text-2xl text-accent animate-twinkle">◈</div>
+        <div className="absolute top-12 left-12 text-5xl text-accent animate-natural-float">🌸</div>
+        <div className="absolute bottom-16 right-16 text-4xl text-accent animate-gentle-sway">🍃</div>
+        <div className="absolute top-1/2 left-1/3 text-3xl text-accent animate-natural-sparkle">✧</div>
+        <div className="absolute top-1/4 right-1/4 text-2xl text-accent animate-gentle-drift">🌿</div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -87,8 +87,8 @@ export function Features() {
                 animationDelay: `${index * 100}ms`
               }}
             >
-              {/* Cosmic symbol */}
-              <div className="absolute top-4 right-4 text-2xl text-accent/30 group-hover:text-accent/50 transition-colors animate-cosmic-pulse">
+              {/* Natural symbol */}
+              <div className="absolute top-4 right-4 text-2xl text-accent/30 group-hover:text-accent/50 transition-colors animate-natural-sparkle">
                 {feature.cosmic}
               </div>
 
@@ -117,9 +117,9 @@ export function Features() {
         {/* Bottom decoration */}
         <div className="text-center mt-16">
           <div className="flex justify-center items-center space-x-4 opacity-60">
-            <span className="text-accent text-xl animate-twinkle">☾</span>
-            <span className="text-accent text-2xl animate-cosmic-pulse">✦</span>
-            <span className="text-accent text-xl animate-constellation">☽</span>
+            <span className="text-accent text-xl animate-gentle-sway">🌿</span>
+            <span className="text-accent text-2xl animate-natural-sparkle">✦</span>
+            <span className="text-accent text-xl animate-natural-float">🍃</span>
           </div>
         </div>
       </div>

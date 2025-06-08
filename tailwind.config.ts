@@ -53,6 +53,16 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        earth: {
+          primary1: "#B25344", // Rich terracotta red
+          primary2: "#394052", // Deep slate blue
+          primary3: "#BEA261", // Golden sand (main primary)
+          primary4: "#C1CDD8", // Light ice blue
+          secondary1: "#CB7F2F", // Warm amber
+          secondary2: "#746C45", // Forest green-brown (main secondary)
+          secondary3: "#F6FFF5", // Fresh ice white
+          secondary4: "#593959", // Deep plum
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

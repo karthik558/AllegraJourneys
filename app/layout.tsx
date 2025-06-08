@@ -5,15 +5,9 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { ElegantBackground } from "@/components/elegant-background"
-import { StarField } from "@/components/star-field"
-import { MoonPhases } from "@/components/moon-phases"
-import { EarthElements } from "@/components/earth-elements"
-import { AstrologicalSymbols } from "@/components/astrological-symbols"
-import { EarthMandala } from "@/components/earth-mandala"
-import { CosmicHerbsCrystals } from "@/components/cosmic-herbs-crystals"
-import { AstrologyScrollToTop } from "@/components/astrology-scroll-to-top"
-import { AstrologyScrollProgress } from "@/components/astrology-scroll-progress"
+import { NaturalEnvironment } from "@/components/natural-environment"
+import { EarthScrollToTop } from "@/components/earth-scroll-to-top"
+import { EarthScrollProgress } from "@/components/earth-scroll-progress"
 import { CookieConsent } from "@/components/cookie-consent"
 import { Toaster } from "@/components/ui/toaster"
 
@@ -50,20 +44,14 @@ export default function RootLayout({
           storageKey="allegra-theme"
           themes={['light', 'dark', 'system']}
         >
-          <AstrologyScrollProgress />
-          <div className="relative min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
-            <ElegantBackground />
-            <StarField />
-            <EarthElements />
-            <AstrologicalSymbols />
-            <CosmicHerbsCrystals />
-            <MoonPhases />
-            <EarthMandala />
+          <EarthScrollProgress />
+          <div className="relative min-h-screen bg-gradient-to-br from-background via-background/95 to-primary/10">
+            <NaturalEnvironment />
             <Header />
             {children}
             <Footer />
             <CookieConsent />
-            <AstrologyScrollToTop />
+            <EarthScrollToTop />
           </div>
           <Toaster />
         </ThemeProvider>
