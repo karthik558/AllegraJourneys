@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "About Allegra - Spiritual Guide & Healer | Soulful Journeys",
+  title: "Allegra | About",
   description: "Discover Allegra's journey and approach to spiritual guidance through ancient wisdom and modern healing. Learn about her unique blend of Jyotish, somatic healing, and yogic practices that help souls return to their true essence.",
   keywords: ["spiritual guide", "vedic astrology", "somatic healing", "yogic path", "gene keys", "spiritual awakening", "consciousness", "transformation"],
   openGraph: {

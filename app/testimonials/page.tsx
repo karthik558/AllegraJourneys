@@ -3,8 +3,8 @@ import { Testimonials } from "@/components/testimonials"
 import { CallToAction } from "@/components/call-to-action"
 
 export const metadata: Metadata = {
-  title: "Testimonials - Sacred Stories of Transformation | Allegra Journeys",
-  description: "Read inspiring testimonials from souls who have experienced profound healing and transformation through Jyotish, Somatic-Emotional Release, and Yogic Path guidance.",
+  title: "Allegra | Testimonials",
+  description: "Read genuine reviews and testimonials from clients who have experienced transformational healing through Jyotish readings, Somatic-Emotional Release sessions, and Yogic Path guidance.",
 }
 
 // Required for Cloudflare Pages deployment
@@ -32,22 +32,22 @@ export default function TestimonialsPage() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8">
               <div className="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
-              <span className="text-sm font-medium text-accent">Sacred Testimonials</span>
+              <span className="text-sm font-medium text-accent">Client Reviews</span>
             </div>
 
             {/* Main heading with enhanced typography */}
             <h1 className="text-6xl md:text-7xl lg:text-8xl font-playfair font-bold mb-8 leading-tight">
-              Sacred Stories of
+              Client
               <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-4">
-                Transformation
+                Testimonials
               </span>
             </h1>
             
             {/* Subtitle with better spacing */}
             <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-12 max-w-4xl mx-auto font-light">
-              Every soul's journey is unique, yet the path to healing and awakening shares common threads. 
-              Here are real stories from our spiritual community—souls who have walked through the doorway 
-              of transformation and emerged more aligned with their true essence.
+              Read genuine reviews and testimonials from clients who have experienced transformational healing 
+              through Jyotish readings, Somatic-Emotional Release sessions, and Yogic Path guidance. 
+              Discover how these sacred practices have supported their journey to greater wholeness and authentic living.
             </p>
             
             {/* Enhanced divider */}

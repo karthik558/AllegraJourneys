@@ -69,10 +69,10 @@ export default function PrivacySettingsPage() {
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-playfair font-bold text-foreground mb-4">
-            Privacy & Cookie Settings
+            Privacy Settings
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Manage your privacy preferences and control how we use cookies to enhance your spiritual journey
+            Manage your privacy preferences and control how we use cookies to enhance your experience
           </p>
         </div>
 
