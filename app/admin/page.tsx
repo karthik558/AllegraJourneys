@@ -916,15 +916,7 @@ export default function AdminPage() {
 
             {/* Testimonials Tab */}
             <TabsContent value="testimonials" className="space-y-6">
-              <Card className="glass-effect">
-                <CardHeader>
-                  <CardTitle className="text-foreground">Testimonials Management</CardTitle>
-                  <CardDescription>Manage client testimonials and reviews displayed on your website</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <AdminTestimonials onStatsUpdate={handleTestimonialStatsUpdate} />
-                </CardContent>
-              </Card>
+              <AdminTestimonials onStatsUpdate={handleTestimonialStatsUpdate} />
             </TabsContent>
 
             {/* Settings Tab */}
