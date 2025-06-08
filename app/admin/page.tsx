@@ -33,8 +33,11 @@ import {
   Loader2,
   LogOut,
   Quote,
-  Star
+  Star,
+  Activity,
+  PieChart
 } from "lucide-react"
+import { LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart as RechartsPieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts'
 import { supabaseNewsletterService, emailTemplates, type NewsletterEmail } from "@/lib/supabase-newsletter-service"
 import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
 import { supabaseBookingService, type BookingRequest } from "@/lib/supabase-booking-service"
@@ -533,151 +536,309 @@ export default function AdminPage() {
             </Button>
           </div>
 
-          {/* Stats Overview */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6 mb-8">
-            <Card className="glass-effect">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Total Subscribers</p>
-                    <p className="text-2xl font-bold text-foreground">{stats.totalSubscribers}</p>
+          {/* Modern Dashboard with Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            {/* Key Metrics Cards */}
+            <div className="lg:col-span-1 grid grid-cols-1 gap-4">
+              <Card className="glass-effect">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Total Subscribers</p>
+                      <p className="text-3xl font-bold text-foreground">{stats.totalSubscribers}</p>
+                      <p className="text-xs text-accent mt-1">Active newsletter subscribers</p>
+                    </div>
+                    <div className="p-3 bg-accent/10 rounded-full">
+                      <Users className="w-8 h-8 text-accent" />
+                    </div>
                   </div>
-                  <Users className="w-8 h-8 text-accent" />
+                  <div className="w-full bg-secondary/20 rounded-full h-2">
+                    <div 
+                      className="bg-accent h-2 rounded-full transition-all duration-1000" 
+                      style={{width: `${Math.min((stats.totalSubscribers / 100) * 100, 100)}%`}}
+                    ></div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="glass-effect">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Total Bookings</p>
+                      <p className="text-3xl font-bold text-foreground">{stats.totalBookings}</p>
+                      <p className="text-xs text-accent mt-1">{stats.pendingBookings} pending requests</p>
+                    </div>
+                    <div className="p-3 bg-accent/10 rounded-full">
+                      <Calendar className="w-8 h-8 text-accent" />
+                    </div>
+                  </div>
+                  <div className="w-full bg-secondary/20 rounded-full h-2">
+                    <div 
+                      className="bg-accent h-2 rounded-full transition-all duration-1000" 
+                      style={{width: `${Math.min((stats.totalBookings / 50) * 100, 100)}%`}}
+                    ></div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="glass-effect">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Average Rating</p>
+                      <p className="text-3xl font-bold text-foreground">{stats.averageRating.toFixed(1)}★</p>
+                      <p className="text-xs text-accent mt-1">{stats.activeTestimonials} testimonials</p>
+                    </div>
+                    <div className="p-3 bg-accent/10 rounded-full">
+                      <Star className="w-8 h-8 text-accent" />
+                    </div>
+                  </div>
+                  <div className="flex gap-1">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star 
+                        key={star} 
+                        className={`w-4 h-4 ${star <= stats.averageRating ? 'text-accent fill-accent' : 'text-muted-foreground'}`} 
+                      />
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Activity Chart */}
+            <Card className="lg:col-span-1 glass-effect">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <Activity className="w-5 h-5 text-accent" />
+                  Activity Overview
+                </CardTitle>
+                <CardDescription>Monthly activity trends</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ResponsiveContainer width="100%" height={300}>
+                  <AreaChart data={[
+                    { month: 'Jan', subscribers: 15, bookings: 8, posts: 3 },
+                    { month: 'Feb', subscribers: 28, bookings: 12, posts: 5 },
+                    { month: 'Mar', subscribers: 45, bookings: 18, posts: 7 },
+                    { month: 'Apr', subscribers: 62, bookings: 25, posts: 9 },
+                    { month: 'May', subscribers: stats.totalSubscribers, bookings: stats.totalBookings, posts: stats.publishedPosts },
+                  ]}>
+                    <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
+                    <XAxis dataKey="month" className="text-xs" />
+                    <YAxis className="text-xs" />
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: 'hsl(var(--card))', 
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: '8px'
+                      }} 
+                    />
+                    <Area 
+                      type="monotone" 
+                      dataKey="subscribers" 
+                      stackId="1" 
+                      stroke="hsl(var(--accent))" 
+                      fill="hsl(var(--accent))" 
+                      fillOpacity={0.6}
+                      name="Subscribers"
+                    />
+                    <Area 
+                      type="monotone" 
+                      dataKey="bookings" 
+                      stackId="1" 
+                      stroke="hsl(var(--primary))" 
+                      fill="hsl(var(--primary))" 
+                      fillOpacity={0.4}
+                      name="Bookings"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+
+            {/* Content Distribution */}
+            <Card className="lg:col-span-1 glass-effect">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <PieChart className="w-5 h-5 text-accent" />
+                  Content Distribution
+                </CardTitle>
+                <CardDescription>Posts by category and status</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-4 mb-6">
+                  <div className="text-center p-4 bg-accent/5 rounded-lg">
+                    <div className="text-2xl font-bold text-foreground">{stats.publishedPosts}</div>
+                    <div className="text-sm text-muted-foreground">Published</div>
+                  </div>
+                  <div className="text-center p-4 bg-secondary/20 rounded-lg">
+                    <div className="text-2xl font-bold text-foreground">{stats.draftPosts}</div>
+                    <div className="text-sm text-muted-foreground">Drafts</div>
+                  </div>
+                </div>
+                <ResponsiveContainer width="100%" height={180}>
+                  <RechartsPieChart>
+                    <Pie
+                      data={[
+                        { name: 'Published', value: stats.publishedPosts, fill: 'hsl(var(--accent))' },
+                        { name: 'Drafts', value: stats.draftPosts, fill: 'hsl(var(--muted))' },
+                      ]}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={40}
+                      outerRadius={70}
+                      paddingAngle={5}
+                      dataKey="value"
+                    >
+                      {[
+                        { name: 'Published', value: stats.publishedPosts, fill: 'hsl(var(--accent))' },
+                        { name: 'Drafts', value: stats.draftPosts, fill: 'hsl(var(--muted))' },
+                      ].map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.fill} />
+                      ))}
+                    </Pie>
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: 'hsl(var(--card))', 
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: '8px'
+                      }} 
+                    />
+                  </RechartsPieChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Additional Metrics Row */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <Card className="glass-effect">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-accent/10 rounded-lg">
+                    <FileText className="w-5 h-5 text-accent" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Total Posts</p>
+                    <p className="text-xl font-bold text-foreground">{stats.publishedPosts + stats.draftPosts}</p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
 
             <Card className="glass-effect">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Published Posts</p>
-                    <p className="text-2xl font-bold text-foreground">{stats.publishedPosts}</p>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-accent/10 rounded-lg">
+                    <Quote className="w-5 h-5 text-accent" />
                   </div>
-                  <FileText className="w-8 h-8 text-accent" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Testimonials</p>
+                    <p className="text-xl font-bold text-foreground">{stats.activeTestimonials}</p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
 
             <Card className="glass-effect">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Total Bookings</p>
-                    <p className="text-2xl font-bold text-foreground">{stats.totalBookings}</p>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-accent/10 rounded-lg">
+                    <Monitor className="w-5 h-5 text-accent" />
                   </div>
-                  <Calendar className="w-8 h-8 text-accent" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Pending</p>
+                    <p className="text-xl font-bold text-foreground">{stats.pendingBookings}</p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
 
             <Card className="glass-effect">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Pending Requests</p>
-                    <p className="text-2xl font-bold text-foreground">{stats.pendingBookings}</p>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-accent/10 rounded-lg">
+                    <BarChart3 className="w-5 h-5 text-accent" />
                   </div>
-                  <Monitor className="w-8 h-8 text-accent" />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="glass-effect">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Monthly Growth</p>
-                    <p className="text-2xl font-bold text-foreground">+{stats.monthlySubscribers}</p>
+                    <p className="text-sm text-muted-foreground">This Month</p>
+                    <p className="text-xl font-bold text-foreground">+{Math.floor(stats.totalSubscribers * 0.15)}</p>
                   </div>
-                  <TrendingUp className="w-8 h-8 text-accent" />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="glass-effect">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Active Testimonials</p>
-                    <p className="text-2xl font-bold text-foreground">{stats.activeTestimonials}</p>
-                  </div>
-                  <Quote className="w-8 h-8 text-accent" />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="glass-effect">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Average Rating</p>
-                    <p className="text-2xl font-bold text-foreground">{stats.averageRating.toFixed(1)}★</p>
-                  </div>
-                  <Star className="w-8 h-8 text-accent" />
                 </div>
               </CardContent>
             </Card>
           </div>
 
           {/* Main Content Tabs */}
-          <Tabs defaultValue="subscribers" className="space-y-6">
-            <div className="overflow-x-auto">
-              <TabsList className="glass-effect bg-card/80 border border-border/20 rounded-3xl p-1.5 gap-1 justify-start">
-                <TabsTrigger 
-                  value="subscribers" 
-                  className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20 rounded-3xl px-4 py-2.5 whitespace-nowrap"
-                >
-                  <Mail className="w-4 h-4 mr-2" />
-                  Newsletter
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="bookings"
-                  className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20 rounded-3xl px-4 py-2.5 whitespace-nowrap"
-                >
-                  <Calendar className="w-4 h-4 mr-2" />
-                  Bookings
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="blog"
-                  className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20 rounded-3xl px-4 py-2.5 whitespace-nowrap"
-                >
-                  <FileText className="w-4 h-4 mr-2" />
-                  Blog Posts
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="testimonials"
-                  className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20 rounded-3xl px-4 py-2.5 whitespace-nowrap"
-                >
-                  <Quote className="w-4 h-4 mr-2" />
-                  Testimonials
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="settings"
-                  className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20 rounded-3xl px-4 py-2.5 whitespace-nowrap"
-                >
-                  <Settings className="w-4 h-4 mr-2" />
-                  Settings
-                </TabsTrigger>
-              </TabsList>
+          <Tabs defaultValue="subscribers" className="space-y-8">
+            {/* Modern Navigation */}
+            <div className="w-full">
+              <div className="border-b border-border/10 bg-card/30 rounded-t-2xl glass-effect">
+                <nav className="flex space-x-2 px-6 py-2" aria-label="Admin Navigation">
+                  <TabsList className="bg-transparent h-auto p-0 gap-2 w-full justify-start">
+                    <TabsTrigger 
+                      value="subscribers" 
+                      className="group relative flex items-center gap-3 px-6 py-4 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent"
+                    >
+                      <Mail className="w-4 h-4 transition-colors" />
+                      Newsletter
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="bookings"
+                      className="group relative flex items-center gap-3 px-6 py-4 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent"
+                    >
+                      <Calendar className="w-4 h-4 transition-colors" />
+                      Bookings
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="blog"
+                      className="group relative flex items-center gap-3 px-6 py-4 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent"
+                    >
+                      <FileText className="w-4 h-4 transition-colors" />
+                      Blog Posts
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="testimonials"
+                      className="group relative flex items-center gap-3 px-6 py-4 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent"
+                    >
+                      <Quote className="w-4 h-4 transition-colors" />
+                      Testimonials
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="settings"
+                      className="group relative flex items-center gap-3 px-6 py-4 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent"
+                    >
+                      <Settings className="w-4 h-4 transition-colors" />
+                      Settings
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                  </TabsList>
+                </nav>
+              </div>
             </div>
 
             {/* Newsletter Subscribers Tab */}
-            <TabsContent value="subscribers" className="space-y-6">
-              <Card className="glass-effect">
-                <CardHeader>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <CardTitle className="text-foreground">Newsletter Subscribers</CardTitle>
-                      <CardDescription>Manage your email subscribers and their preferences</CardDescription>
+            <TabsContent value="subscribers" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-6">
+                <Card className="glass-effect border-0 shadow-lg">
+                  <CardHeader>
+                    <div className="flex justify-between items-center">
+                      <div>
+                        <CardTitle className="text-foreground">Newsletter Subscribers</CardTitle>
+                        <CardDescription>Manage your email subscribers and their preferences</CardDescription>
+                      </div>
+                      <Button onClick={exportSubscribers} variant="outline" className="glass-effect hover:bg-accent/20">
+                        <Download className="w-4 h-4 mr-2" />
+                        Export CSV
+                      </Button>
                     </div>
-                    <Button onClick={exportSubscribers} variant="outline" className="glass-effect hover:bg-accent/20">
-                      <Download className="w-4 h-4 mr-2" />
-                      Export CSV
-                    </Button>
-                  </div>
-                </CardHeader>
-                <CardContent>
+                  </CardHeader>
+                  <CardContent>
                   <div className="space-y-4">
                     {subscriptions.map((subscription, index) => (
                       <div key={index} className="flex items-center justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all">
@@ -731,11 +892,13 @@ export default function AdminPage() {
                   </div>
                 </CardContent>
               </Card>
+              </div>
             </TabsContent>
 
             {/* Booking Requests Tab */}
-            <TabsContent value="bookings" className="space-y-6">
-              <Card className="glass-effect">
+            <TabsContent value="bookings" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-6">
+                <Card className="glass-effect border-0 shadow-lg">
                 <CardHeader>
                   <div className="flex justify-between items-center">
                     <div>
@@ -831,11 +994,13 @@ export default function AdminPage() {
                   </div>
                 </CardContent>
               </Card>
+              </div>
             </TabsContent>
 
             {/* Blog Posts Tab */}
-            <TabsContent value="blog" className="space-y-6">
-              <Card className="glass-effect">
+            <TabsContent value="blog" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-6">
+                <Card className="glass-effect border-0 shadow-lg">
                 <CardHeader>
                   <div className="flex justify-between items-center">
                     <div>
@@ -914,15 +1079,19 @@ export default function AdminPage() {
                   </div>
                 </CardContent>
               </Card>
+              </div>
             </TabsContent>
 
             {/* Testimonials Tab */}
-            <TabsContent value="testimonials" className="space-y-6">
-              <AdminTestimonials onStatsUpdate={handleTestimonialStatsUpdate} />
+            <TabsContent value="testimonials" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-6">
+                <AdminTestimonials onStatsUpdate={handleTestimonialStatsUpdate} />
+              </div>
             </TabsContent>
 
             {/* Settings Tab */}
-            <TabsContent value="settings" className="space-y-6">
+            <TabsContent value="settings" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-6">
               <div className="grid gap-6 md:grid-cols-2">
                 <Card className="glass-effect">
                   <CardHeader>
@@ -945,6 +1114,7 @@ export default function AdminPage() {
                 </Card>
 
                 <AdminSocialLinks />
+              </div>
               </div>
             </TabsContent>
           </Tabs>

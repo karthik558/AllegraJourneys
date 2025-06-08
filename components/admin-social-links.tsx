@@ -124,78 +124,88 @@ export function AdminSocialLinks() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        {socialLinks.map((link, index) => (
-          <div key={link.platform} className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 flex items-center justify-center bg-accent/10 rounded-lg">
-                  {getSocialPlatformIcon(link.platform)}
+        {/* Grid Layout for Social Platforms */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {socialLinks.map((link) => (
+            <div 
+              key={link.platform} 
+              className={`group relative p-4 border rounded-lg transition-all duration-200 ${
+                link.is_active 
+                  ? 'border-accent/50 bg-accent/5 hover:border-accent hover:bg-accent/10' 
+                  : 'border-border/20 bg-card/50 hover:border-border/40'
+              }`}
+            >
+              {/* Header with Icon, Name, and Toggle */}
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center space-x-3">
+                  <div className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors ${
+                    link.is_active ? 'bg-accent/20 text-accent' : 'bg-muted/20 text-muted-foreground'
+                  }`}>
+                    {getSocialPlatformIcon(link.platform)}
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-foreground capitalize">{link.platform}</h4>
+                    <Badge 
+                      variant={link.is_active ? "default" : "secondary"} 
+                      className="text-xs"
+                    >
+                      {link.is_active ? 'Active' : 'Hidden'}
+                    </Badge>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-medium text-foreground capitalize">{link.platform}</h4>
-                  <p className="text-sm text-muted-foreground">{link.display_name}</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Badge variant={link.is_active ? "default" : "secondary"}>
-                  {link.is_active ? (
-                    <>
-                      <Eye className="w-3 h-3 mr-1" />
-                      Active
-                    </>
-                  ) : (
-                    <>
-                      <EyeOff className="w-3 h-3 mr-1" />
-                      Hidden
-                    </>
-                  )}
-                </Badge>
                 <Switch
                   checked={link.is_active}
                   onCheckedChange={(checked) => updateLink(link.platform, 'is_active', checked)}
                 />
               </div>
-            </div>
-            
-            <div className="grid gap-3">
-              <div>
-                <Label htmlFor={`${link.platform}-url`}>URL</Label>
-                <div className="flex space-x-2">
+              
+              {/* Compact Input Fields */}
+              <div className="space-y-2">
+                <div>
+                  <Label htmlFor={`${link.platform}-url`} className="text-xs text-muted-foreground">URL</Label>
+                  <div className="flex space-x-1">
+                    <Input
+                      id={`${link.platform}-url`}
+                      placeholder={`https://${link.platform}.com/your-profile`}
+                      value={link.url}
+                      onChange={(e) => updateLink(link.platform, 'url', e.target.value)}
+                      className="glass-effect text-sm"
+                    />
+                    {link.url && (
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => window.open(link.url, '_blank')}
+                        className="shrink-0 h-8 w-8"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                      </Button>
+                    )}
+                  </div>
+                </div>
+                
+                <div>
+                  <Label htmlFor={`${link.platform}-name`} className="text-xs text-muted-foreground">Display Name</Label>
                   <Input
-                    id={`${link.platform}-url`}
-                    placeholder={`https://${link.platform}.com/your-profile`}
-                    value={link.url}
-                    onChange={(e) => updateLink(link.platform, 'url', e.target.value)}
-                    className="glass-effect"
+                    id={`${link.platform}-name`}
+                    value={link.display_name}
+                    onChange={(e) => updateLink(link.platform, 'display_name', e.target.value)}
+                    className="glass-effect text-sm"
                   />
-                  {link.url && (
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      onClick={() => window.open(link.url, '_blank')}
-                      className="shrink-0"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </Button>
-                  )}
                 </div>
               </div>
-              
-              <div>
-                <Label htmlFor={`${link.platform}-name`}>Display Name</Label>
-                <Input
-                  id={`${link.platform}-name`}
-                  value={link.display_name}
-                  onChange={(e) => updateLink(link.platform, 'display_name', e.target.value)}
-                  className="glass-effect"
-                />
-              </div>
+
+              {/* Active Indicator */}
+              {link.is_active && (
+                <div className="absolute top-2 right-2">
+                  <div className="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                </div>
+              )}
             </div>
-            
-            {index < socialLinks.length - 1 && <Separator />}
-          </div>
-        ))}
+          ))}
+        </div>
         
+        {/* Save Button */}
         <Button 
           onClick={handleSave} 
           disabled={saving}
