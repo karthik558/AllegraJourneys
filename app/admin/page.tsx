@@ -622,43 +622,45 @@ export default function AdminPage() {
 
           {/* Main Content Tabs */}
           <Tabs defaultValue="subscribers" className="space-y-6">
-            <TabsList className="glass-effect bg-card/80 border border-border/20">
-              <TabsTrigger 
-                value="subscribers" 
-                className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20"
-              >
-                <Mail className="w-4 h-4 mr-2" />
-                Newsletter
-              </TabsTrigger>
-              <TabsTrigger 
-                value="bookings"
-                className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20"
-              >
-                <Calendar className="w-4 h-4 mr-2" />
-                Bookings
-              </TabsTrigger>
-              <TabsTrigger 
-                value="blog"
-                className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20"
-              >
-                <FileText className="w-4 h-4 mr-2" />
-                Blog Posts
-              </TabsTrigger>
-              <TabsTrigger 
-                value="testimonials"
-                className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20"
-              >
-                <Quote className="w-4 h-4 mr-2" />
-                Testimonials
-              </TabsTrigger>
-              <TabsTrigger 
-                value="settings"
-                className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20"
-              >
-                <Settings className="w-4 h-4 mr-2" />
-                Settings
-              </TabsTrigger>
-            </TabsList>
+            <div className="overflow-x-auto">
+              <TabsList className="glass-effect bg-card/80 border border-border/20 rounded-3xl p-1.5 gap-1 justify-start">
+                <TabsTrigger 
+                  value="subscribers" 
+                  className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20 rounded-3xl px-4 py-2.5 whitespace-nowrap"
+                >
+                  <Mail className="w-4 h-4 mr-2" />
+                  Newsletter
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="bookings"
+                  className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20 rounded-3xl px-4 py-2.5 whitespace-nowrap"
+                >
+                  <Calendar className="w-4 h-4 mr-2" />
+                  Bookings
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="blog"
+                  className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20 rounded-3xl px-4 py-2.5 whitespace-nowrap"
+                >
+                  <FileText className="w-4 h-4 mr-2" />
+                  Blog Posts
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="testimonials"
+                  className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20 rounded-3xl px-4 py-2.5 whitespace-nowrap"
+                >
+                  <Quote className="w-4 h-4 mr-2" />
+                  Testimonials
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="settings"
+                  className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20 rounded-3xl px-4 py-2.5 whitespace-nowrap"
+                >
+                  <Settings className="w-4 h-4 mr-2" />
+                  Settings
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
             {/* Newsletter Subscribers Tab */}
             <TabsContent value="subscribers" className="space-y-6">
