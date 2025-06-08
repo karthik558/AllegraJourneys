@@ -31,7 +31,9 @@ import {
   CheckCircle,
   Monitor,
   Loader2,
-  LogOut
+  LogOut,
+  Quote,
+  Star
 } from "lucide-react"
 import { supabaseNewsletterService, emailTemplates, type NewsletterEmail } from "@/lib/supabase-newsletter-service"
 import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
@@ -39,6 +41,8 @@ import { supabaseBookingService, type BookingRequest } from "@/lib/supabase-book
 import { authService, type AuthUser } from "@/lib/auth-service"
 import { LoginForm } from "@/components/login-form"
 import { AdminSocialLinks } from "@/components/admin-social-links"
+import { AdminTestimonials } from "@/components/admin-testimonials"
+import { supabaseTestimonialService } from "@/lib/supabase-testimonial-service"
 import dynamic from 'next/dynamic'
 
 // Dynamically import the markdown editor to avoid SSR issues
@@ -71,6 +75,9 @@ interface AdminStats {
   weeklyViews: number
   totalBookings: number
   pendingBookings: number
+  totalTestimonials: number
+  activeTestimonials: number
+  averageRating: number
 }
 
 export default function AdminPage() {
@@ -89,7 +96,10 @@ export default function AdminPage() {
     monthlySubscribers: 0,
     weeklyViews: 1247,
     totalBookings: 0,
-    pendingBookings: 0
+    pendingBookings: 0,
+    totalTestimonials: 0,
+    activeTestimonials: 0,
+    averageRating: 0
   })
 
   // Editor state
@@ -155,6 +165,7 @@ export default function AdminPage() {
       // Update stats with service data
       const blogStats = await supabaseBlogService.getStats()
       const bookingStats = await supabaseBookingService.getStats()
+      const testimonialStats = await supabaseTestimonialService.getStats()
       setStats({
         totalSubscribers: newsletterStats.active,
         totalPosts: blogStats.total,
@@ -163,7 +174,10 @@ export default function AdminPage() {
         monthlySubscribers: newsletterStats.monthlyGrowth,
         weeklyViews: 1247,
         totalBookings: bookingStats.total,
-        pendingBookings: bookingStats.pending
+        pendingBookings: bookingStats.pending,
+        totalTestimonials: testimonialStats.total,
+        activeTestimonials: testimonialStats.active,
+        averageRating: testimonialStats.averageRating
       })
     } catch (error) {
       console.error('Error loading data:', error)
@@ -426,6 +440,21 @@ export default function AdminPage() {
     }
   }
 
+  // Testimonial stats update handler
+  const handleTestimonialStatsUpdate = async () => {
+    try {
+      const testimonialStats = await supabaseTestimonialService.getStats()
+      setStats(prev => ({
+        ...prev,
+        totalTestimonials: testimonialStats.total,
+        activeTestimonials: testimonialStats.active,
+        averageRating: testimonialStats.averageRating
+      }))
+    } catch (error) {
+      console.error('Error updating testimonial stats:', error)
+    }
+  }
+
   const handleToggleSubscriberStatus = async (email: string, currentActive: boolean) => {
     try {
       setLoading(true)
@@ -570,10 +599,22 @@ export default function AdminPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Weekly Views</p>
-                    <p className="text-2xl font-bold text-foreground">{stats.weeklyViews.toLocaleString()}</p>
+                    <p className="text-sm text-muted-foreground">Active Testimonials</p>
+                    <p className="text-2xl font-bold text-foreground">{stats.activeTestimonials}</p>
                   </div>
-                  <Eye className="w-8 h-8 text-accent" />
+                  <Quote className="w-8 h-8 text-accent" />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="glass-effect">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-muted-foreground">Average Rating</p>
+                    <p className="text-2xl font-bold text-foreground">{stats.averageRating.toFixed(1)}★</p>
+                  </div>
+                  <Star className="w-8 h-8 text-accent" />
                 </div>
               </CardContent>
             </Card>
@@ -602,6 +643,13 @@ export default function AdminPage() {
               >
                 <FileText className="w-4 h-4 mr-2" />
                 Blog Posts
+              </TabsTrigger>
+              <TabsTrigger 
+                value="testimonials"
+                className="data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all hover:bg-accent/20"
+              >
+                <Quote className="w-4 h-4 mr-2" />
+                Testimonials
               </TabsTrigger>
               <TabsTrigger 
                 value="settings"
@@ -862,6 +910,19 @@ export default function AdminPage() {
                       </div>
                     )}
                   </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Testimonials Tab */}
+            <TabsContent value="testimonials" className="space-y-6">
+              <Card className="glass-effect">
+                <CardHeader>
+                  <CardTitle className="text-foreground">Testimonials Management</CardTitle>
+                  <CardDescription>Manage client testimonials and reviews displayed on your website</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <AdminTestimonials onStatsUpdate={handleTestimonialStatsUpdate} />
                 </CardContent>
               </Card>
             </TabsContent>

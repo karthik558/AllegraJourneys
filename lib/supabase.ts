@@ -176,6 +176,44 @@ export interface Database {
           updated_at?: string
         }
       }
+      testimonials: {
+        Row: {
+          id: string
+          name: string
+          location: string
+          service: string
+          rating: number
+          quote: string
+          is_active: boolean
+          sort_order: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          location: string
+          service: string
+          rating: number
+          quote: string
+          is_active?: boolean
+          sort_order?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          location?: string
+          service?: string
+          rating?: number
+          quote?: string
+          is_active?: boolean
+          sort_order?: number
+          created_at?: string
+          updated_at?: string
+        }
+      }
     }
   }
 }
@@ -195,3 +233,7 @@ export type BookingRequestUpdate = Database['public']['Tables']['booking_request
 export type SocialLink = Database['public']['Tables']['social_links']['Row']
 export type SocialLinkInsert = Database['public']['Tables']['social_links']['Insert']
 export type SocialLinkUpdate = Database['public']['Tables']['social_links']['Update']
+
+export type Testimonial = Database['public']['Tables']['testimonials']['Row']
+export type TestimonialInsert = Database['public']['Tables']['testimonials']['Insert']
+export type TestimonialUpdate = Database['public']['Tables']['testimonials']['Update']
