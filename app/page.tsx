@@ -3,6 +3,7 @@ export const runtime = 'edge'
 
 import { Metadata } from "next"
 import { Hero } from "@/components/hero"
+import { ImageGallery } from "@/components/image-gallery"
 import { Pillars } from "@/components/pillars"
 import { Features } from "@/components/features"
 import { Testimonials } from "@/components/testimonials"
@@ -20,6 +21,7 @@ export default function HomePage() {
   return (
     <main className="min-h-screen">
       <Hero />
+      <ImageGallery />
       <Pillars />
       <Features />
       <Testimonials />
