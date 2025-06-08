@@ -78,6 +78,7 @@ export default function AdminPage() {
   const [subscriptions, setSubscriptions] = useState<NewsletterSubscription[]>([])
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
   const [bookingRequests, setBookingRequests] = useState<BookingRequest[]>([])
+  const [allBookingRequests, setAllBookingRequests] = useState<BookingRequest[]>([]) // Store original data
   const [loading, setLoading] = useState(false)
   const [stats, setStats] = useState<AdminStats>({
     totalSubscribers: 0,
@@ -147,7 +148,8 @@ export default function AdminPage() {
 
       // Load booking requests using Supabase booking service
       const allBookings = await supabaseBookingService.getAllBookings()
-      setBookingRequests(allBookings)
+      setAllBookingRequests(allBookings) // Store original data
+      setBookingRequests(allBookings) // Set display data
 
       // Update stats with service data
       const blogStats = await supabaseBlogService.getStats()
@@ -329,7 +331,12 @@ export default function AdminPage() {
       const updatedBooking = await supabaseBookingService.updateBookingStatus(bookingId, newStatus)
       
       if (updatedBooking) {
-        // Update the booking in local state
+        // Update both the original data and display data
+        setAllBookingRequests(prev => 
+          prev.map(booking => 
+            booking.id === bookingId ? updatedBooking : booking
+          )
+        )
         setBookingRequests(prev => 
           prev.map(booking => 
             booking.id === bookingId ? updatedBooking : booking
@@ -364,7 +371,8 @@ export default function AdminPage() {
       const success = await supabaseBookingService.deleteBooking(bookingId)
       
       if (success) {
-        // Remove the booking from local state
+        // Remove the booking from both original data and display data
+        setAllBookingRequests(prev => prev.filter(booking => booking.id !== bookingId))
         setBookingRequests(prev => prev.filter(booking => booking.id !== bookingId))
 
         // Refresh stats to update counts
@@ -686,9 +694,9 @@ export default function AdminPage() {
                     <div className="flex gap-2">
                       <Select defaultValue="all" onValueChange={(value) => {
                         if (value === "all") {
-                          setBookingRequests(bookingRequests)
+                          setBookingRequests(allBookingRequests)
                         } else {
-                          setBookingRequests(bookingRequests.filter(booking => booking.status === value))
+                          setBookingRequests(allBookingRequests.filter(booking => booking.status === value))
                         }
                       }}>
                         <SelectTrigger className="w-32">
