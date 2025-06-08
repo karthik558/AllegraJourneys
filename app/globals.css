@@ -1149,3 +1149,54 @@ footer a {
   color: hsl(var(--muted-foreground));
   transition: color 0.2s ease-in-out;
 }
+
+/* Image Gallery Responsive Positioning */
+.gallery-container {
+  /* Ensure proper containment and overflow handling */
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Mobile-first gallery card positioning */
+.gallery-card {
+  /* Mobile-optimized transform origins */
+  transform-origin: center center;
+}
+
+/* Responsive scaling for larger screens */
+@media (min-width: 640px) {
+  .gallery-card {
+    /* Scale up positions for tablet */
+    transform: translate(calc(var(--x, 0px) * 1.8), calc(var(--y, 0px) * 1.8)) rotate(calc(var(--rotation, 0deg) * 1.5)) !important;
+  }
+  
+  .gallery-card.group.gallery-card:hover {
+    transform: translate(calc(var(--x, 0px) * 1.8), calc(var(--y, 0px) * 1.8)) rotate(0deg) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .gallery-card {
+    /* Scale up positions for desktop */
+    transform: translate(calc(var(--x, 0px) * 2.8), calc(var(--y, 0px) * 2.8)) rotate(calc(var(--rotation, 0deg) * 2.5)) !important;
+  }
+  
+  .gallery-card.group.gallery-card:hover {
+    transform: translate(calc(var(--x, 0px) * 2.8), calc(var(--y, 0px) * 2.8)) rotate(0deg) !important;
+  }
+}
+
+/* Enhanced mobile gallery positioning to prevent overflow */
+@media (max-width: 639px) {
+  .gallery-container {
+    padding: 0 2rem;
+    max-width: 100vw;
+  }
+  
+  .gallery-card {
+    /* Ensure cards don't exceed container bounds */
+    max-width: calc(100vw - 4rem);
+  }
+}

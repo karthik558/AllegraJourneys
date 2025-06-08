@@ -87,16 +87,22 @@ const config: Config = {
           "50%": { transform: "rotateY(180deg)" },
           "100%": { transform: "rotateY(360deg)" },
         },
-        "shuffle-glow": {
+        "hover-glow": {
           "0%, 100%": { 
-            opacity: "0.5",
-            transform: "scale(1)",
-            filter: "brightness(1)"
+            boxShadow: "0 0 25px rgba(190, 162, 97, 0.6), 0 0 50px rgba(190, 162, 97, 0.3)",
           },
           "50%": { 
-            opacity: "1",
-            transform: "scale(1.05)",
-            filter: "brightness(1.2)"
+            boxShadow: "0 0 35px rgba(190, 162, 97, 0.8), 0 0 70px rgba(190, 162, 97, 0.4)",
+          },
+        },
+        "lift-hover": {
+          "0%, 100%": { 
+            transform: "translateY(0px)",
+            boxShadow: "0 20px 40px rgba(0, 0, 0, 0.2)",
+          },
+          "50%": { 
+            transform: "translateY(-5px)",
+            boxShadow: "0 25px 50px rgba(0, 0, 0, 0.3)",
           },
         },
       },
@@ -105,7 +111,8 @@ const config: Config = {
         "accordion-up": "accordion-up 0.2s ease-out",
         "float": "float 6s ease-in-out infinite",
         "letter-rotation": "letter-rotation 0.8s ease-in-out",
-        "shuffle-glow": "shuffle-glow 2s ease-in-out infinite",
+        "hover-glow": "hover-glow 2s ease-in-out infinite",
+        "lift-hover": "lift-hover 2.5s ease-in-out infinite",
       },
       fontFamily: {
         playfair: ["var(--font-playfair)", "serif"],

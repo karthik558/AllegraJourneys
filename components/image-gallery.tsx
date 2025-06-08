@@ -35,9 +35,7 @@ const galleryImages = [
 export function ImageGallery() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null)
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [shuffleIndex, setShuffleIndex] = useState(0)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-  const [isHovering, setIsHovering] = useState(false)
 
   const openGallery = (index: number) => {
     setCurrentIndex(index)
@@ -90,17 +88,6 @@ export function ImageGallery() {
     }
   }, [selectedImage, currentIndex])
 
-  // Auto shuffle effect - very slow when not hovering
-  useEffect(() => {
-    const shuffleInterval = setInterval(() => {
-      if (!isHovering) {
-        setShuffleIndex(prev => (prev + 1) % galleryImages.length)
-      }
-    }, 8000) // Very slow shuffle every 8 seconds
-
-    return () => clearInterval(shuffleInterval)
-  }, [isHovering])
-
   return (
     <>
       <section className="py-8 sm:py-12 md:py-16 relative overflow-hidden">
@@ -145,153 +132,122 @@ export function ImageGallery() {
                   <span className="text-sm md:text-base text-muted-foreground">Dedicated yogic path practitioner</span>
                 </div>
               </div>
-            </div>
-
-            {/* Image Gallery - Right Side */}
+            </div>            {/* Image Gallery - Right Side */}
             <div className="relative order-first lg:order-last">
-              <div className="relative w-full max-w-xs sm:max-w-sm md:max-w-md mx-auto lg:mx-0 lg:ml-auto flex justify-center lg:justify-end">
-                {/* Stacked images with portrait orientation */}
-                <div 
-                  className="relative animate-float"
-                  onMouseLeave={() => {
-                    setIsHovering(false)
-                    setHoveredIndex(null)
-                  }}
-                >
+              <div className="relative w-full mx-auto lg:mx-0 lg:ml-auto flex justify-center lg:justify-end px-4 sm:px-0">
+                {/* Arc layout with better hover zones - mobile-optimized */}
+                <div className="gallery-container relative w-full max-w-[320px] sm:max-w-[400px] md:max-w-[500px] h-80 sm:h-96 md:h-[28rem] animate-float overflow-visible">
                   {galleryImages.map((image, index) => {
-                    // Determine which image should be active (hovered takes priority)
-                    const activeIndex = isHovering && hoveredIndex !== null ? hoveredIndex : shuffleIndex
-                    const isActive = index === activeIndex
+                    // Only hover state matters now - no auto-shuffling
                     const isHovered = hoveredIndex === index
                     
-                    // Create very smooth, slow positioning with mobile adjustments
-                    const baseRotation = index * 3 - 4.5
-                    const shuffleVariation = isActive ? Math.sin(activeIndex * 0.5) * 2 : 0
-                    const finalRotation = baseRotation + shuffleVariation
+                    // Arc positioning - mobile-first with careful calculations
+                    const totalCards = galleryImages.length
                     
-                    // Responsive spacing adjustments
-                    const isMobile = typeof window !== 'undefined' && window.innerWidth < 640
-                    const baseY = index * (isMobile ? 6 : 8)
-                    const shuffleY = isActive ? 3 : 0
-                    const finalY = baseY + shuffleY
+                    // Very tight spacing for mobile to ensure all cards fit
+                    const angleStep = 10 // Even tighter for mobile
+                    const startAngle = -((totalCards - 1) * angleStep) / 2
+                    const angle = startAngle + (index * angleStep)
                     
-                    const baseX = index * (isMobile ? 3 : 4)
-                    const shuffleX = isActive ? Math.cos(activeIndex * 0.3) * 2 : 0
-                    const finalX = baseX + shuffleX
+                    // Ultra-conservative mobile positioning
+                    const radius = 20 // Very small radius for mobile
+                    const centerX = 0
+                    const centerY = 8
                     
-                    // Fix z-index to ensure proper hover detection
-                    let zIndex = galleryImages.length - index; // Base z-index
-                    if (isHovered) {
-                      zIndex = galleryImages.length + 10; // Highest priority for hovered
-                    } else if (isActive && !isHovering) {
-                      zIndex = galleryImages.length + 5; // High priority for auto-active
-                    }
+                    // Base positions that will work on mobile
+                    const x = centerX + Math.sin((angle * Math.PI) / 180) * radius
+                    const y = centerY + Math.cos((angle * Math.PI) / 180) * radius * 0.15
+                    
+                    // Minimal rotation for mobile
+                    const rotation = angle * 0.2
+                    
+                    // Z-index for proper layering
+                    const baseZIndex = totalCards + index
+                    const zIndex = isHovered ? baseZIndex + 20 : baseZIndex
                     
                     return (
                       <div
                         key={image.id}
-                        className={`absolute cursor-pointer transition-all ease-in-out group w-64 h-72 sm:w-72 sm:h-80 md:w-80 md:h-96 ${
-                          isActive ? 'shadow-2xl shadow-accent/20' : ''
-                        } ${
-                          isHovering ? 'duration-300' : 'duration-2000'
-                        } ${
-                          isHovered ? 'scale-105 rotate-0' : ''
+                        className={`absolute cursor-pointer transition-all duration-700 ease-out group gallery-card ${
+                          isHovered ? 'scale-105 sm:scale-110 md:scale-125' : 'scale-100'
                         }`}
                         style={{
-                          transform: `rotate(${finalRotation}deg) translateY(${finalY}px) translateX(${finalX}px) ${isActive && !isHovered ? 'scale(1.02)' : 'scale(1)'}`,
+                          transform: `translate(${x}px, ${y}px) rotate(${rotation}deg) ${isHovered ? 'rotate(0deg)' : ''}`,
                           zIndex: zIndex,
-                          animationDelay: `${index * 200}ms`,
-                          // Fixed positioning for better hover detection
-                          top: 0,
-                          left: 0,
-                        }}
+                          transformOrigin: 'center center',
+                          // CSS custom properties for responsive scaling
+                          '--x': `${x}px`,
+                          '--y': `${y}px`,
+                          '--rotation': `${rotation}deg`,
+                        } as React.CSSProperties}
                         onClick={() => openGallery(index)}
-                        onMouseEnter={() => {
-                          setIsHovering(true)
-                          setHoveredIndex(index)
-                        }}
-                        onMouseLeave={() => {
-                          // Simplified mouse leave - just clear the hover
-                          // The parent container will handle global hover state
-                        }}
+                        onMouseEnter={() => setHoveredIndex(index)}
+                        onMouseLeave={() => setHoveredIndex(null)}
                       >
-                        <div className={`relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border-4 transition-all ${
-                          isHovering ? 'duration-300' : 'duration-2000'
-                        } ${
-                          isActive 
-                            ? 'border-accent/70 shadow-accent/30' 
-                            : 'border-white group-hover:border-accent/70 group-hover:shadow-accent/30'
+                        <div className={`relative w-36 h-48 sm:w-44 sm:h-56 md:w-56 md:h-72 lg:w-64 lg:h-80 rounded-2xl overflow-hidden shadow-2xl border-4 transition-all duration-700 ${
+                          isHovered
+                            ? 'border-accent animate-hover-glow animate-lift-hover transform-gpu shadow-accent/60 shadow-2xl'
+                            : 'border-white/80 shadow-lg group-hover:border-accent/50'
                         }`}>
                           <Image
                             src={image.src}
                             alt={image.alt}
                             fill
-                            className={`object-cover transition-transform ${
-                              isHovering ? 'duration-300' : 'duration-1000'
-                            } group-hover:scale-110`}
-                            sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 320px"
+                            className={`object-cover transition-transform duration-700 ${
+                              isHovered ? 'scale-110' : 'scale-100 group-hover:scale-105'
+                            }`}
+                            sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 256px"
                             priority={index === 0}
                           />
                           
-                          {/* Subtle gradient overlay always present */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+                          {/* Base gradient overlay */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
                           
-                          {/* Hover overlay with title - shows immediately on hover */}
-                          <div className={`absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent transition-opacity ${
-                            isHovering && hoveredIndex === index 
-                              ? 'opacity-100 duration-200' 
-                              : 'opacity-0 duration-500 group-hover:opacity-100'
+                          {/* Hover overlay with title */}
+                          <div className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-all duration-500 ${
+                            isHovered ? 'opacity-100' : 'opacity-0'
                           }`}>
                             <div className="absolute bottom-4 left-4 right-4">
-                              <h3 className="text-white font-playfair font-bold text-lg">{image.title}</h3>
-                              <p className="text-white/80 text-sm mt-1">Click to view</p>
+                              <h3 className="text-white font-playfair font-bold text-lg mb-1 transform transition-transform duration-500 ${
+                                isHovered ? 'translate-y-0' : 'translate-y-4'
+                              }">{image.title}</h3>
+                              <p className="text-white/90 text-sm transform transition-transform duration-500 delay-100 ${
+                                isHovered ? 'translate-y-0' : 'translate-y-4'
+                              }">Click to view gallery</p>
                             </div>
                           </div>
 
-                          {/* Click indicator with glow effect */}
-                          <div className={`absolute top-4 right-4 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center shadow-lg transition-all ${
-                            isHovering && hoveredIndex === index 
-                              ? 'opacity-100 duration-200' 
-                              : 'opacity-0 duration-500 group-hover:opacity-100'
+                          {/* Click indicator */}
+                          <div className={`absolute top-4 right-4 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center shadow-lg transition-all duration-500 ${
+                            isHovered ? 'opacity-100 scale-125 rotate-12' : 'opacity-0 scale-90'
                           }`}>
-                            <div className="w-4 h-4 bg-accent rounded-full animate-pulse shadow-glow"></div>
+                            <div className="w-4 h-4 bg-accent rounded-full animate-pulse"></div>
                           </div>
 
-                          {/* Corner accent */}
-                          <div className="absolute top-0 left-0 w-8 h-8 bg-accent/20 rounded-br-2xl opacity-60"></div>
-
-                          {/* Active image glow indicator - subtle when auto-shuffling */}
-                          {isActive && !isHovering && (
-                            <div className="absolute inset-0 border-2 border-accent/30 rounded-2xl bg-accent/3 animate-pulse"></div>
-                          )}
+                          {/* Enhanced corner accent with glow */}
+                          <div className={`absolute top-0 left-0 transition-all duration-500 ${
+                            isHovered 
+                              ? 'w-8 h-8 bg-accent/60 shadow-lg shadow-accent/50' 
+                              : 'w-6 h-6 bg-accent/30'
+                          } rounded-br-xl`}></div>
                           
-                          {/* Stronger glow when hovering */}
-                          {isActive && isHovering && hoveredIndex === index && (
-                            <div className="absolute inset-0 border-2 border-accent/60 rounded-2xl bg-accent/8 animate-pulse"></div>
-                          )}
+                          {/* Additional hover effects - corner sparkles */}
+                          <div className={`absolute top-2 right-2 w-2 h-2 bg-white/80 rounded-full transition-all duration-700 ${
+                            isHovered ? 'opacity-100 scale-150' : 'opacity-0 scale-0'
+                          }`} style={{ animationDelay: '0.2s' }}></div>
+                          <div className={`absolute bottom-2 left-2 w-1.5 h-1.5 bg-accent/80 rounded-full transition-all duration-700 ${
+                            isHovered ? 'opacity-100 scale-150' : 'opacity-0 scale-0'
+                          }`} style={{ animationDelay: '0.4s' }}></div>
                         </div>
                       </div>
                     )
                   })}
                 </div>
-
-                {/* Base spacing for stacked effect */}
-                <div className="w-64 h-72 sm:w-72 sm:h-80 md:w-80 md:h-96 opacity-0"></div>
               </div>
 
-              {/* Enhanced decorative elements with shuffle sync */}
-              <div className="absolute -top-12 -right-12 w-20 h-20 bg-gradient-to-br from-accent/30 to-primary/20 rounded-full blur-2xl animate-pulse"></div>
-              <div className="absolute -bottom-12 -left-12 w-16 h-16 bg-gradient-to-br from-primary/30 to-accent/20 rounded-full blur-2xl animate-pulse" style={{animationDelay: '1s'}}></div>
-              <div 
-                className={`absolute top-1/2 -right-6 w-3 h-3 rounded-full transition-all duration-1000 ${
-                  isHovering 
-                    ? 'bg-accent animate-ping scale-125' 
-                    : (shuffleIndex % 2 === 0 ? 'bg-accent animate-pulse' : 'bg-primary animate-pulse')
-                }`} 
-                style={{animationDelay: '2s'}}
-              ></div>
-              
-
+              {/* Subtle decorative elements */}
+              <div className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-br from-accent/15 to-primary/10 rounded-full blur-xl animate-pulse"></div>
+              <div className="absolute -bottom-6 -left-6 w-10 h-10 bg-gradient-to-br from-primary/15 to-accent/10 rounded-full blur-xl animate-pulse" style={{animationDelay: '2s'}}></div>
             </div>
           </div>
         </div>
