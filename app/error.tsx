@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from "next/link"
-import { AlertTriangle, Home, RefreshCw, Moon, Star } from "lucide-react"
+import { AlertTriangle, Home, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
@@ -28,31 +28,15 @@ export default function Error({
         <div className="absolute top-1/4 left-1/6 w-2 h-2 bg-accent/30 rounded-full animate-pulse"></div>
         <div className="absolute top-3/4 right-1/5 w-1 h-1 bg-primary/40 rounded-full animate-pulse delay-1000"></div>
         <div className="absolute top-1/2 left-4/5 w-1.5 h-1.5 bg-accent/25 rounded-full animate-pulse delay-500"></div>
-        
-        {/* Cosmic symbols */}
-        <div className="absolute top-1/5 left-1/5 text-accent/10 text-3xl animate-spin" style={{animationDuration: "20s"}}>♈</div>
-        <div className="absolute bottom-1/4 right-1/4 text-primary/10 text-4xl animate-spin" style={{animationDuration: "25s", animationDirection: "reverse"}}>♓</div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center max-w-2xl mx-auto">
           <Card className="glass-effect bg-gradient-to-br from-red-800/10 to-orange-700/10 border-accent/20 relative overflow-hidden">
             <CardContent className="p-12 space-y-8">
-              {/* Cosmic Error Symbol */}
-              <div className="relative mx-auto w-24 h-24">
-                <div className="absolute inset-0 rounded-full border-2 border-accent/30 animate-spin" style={{animationDuration: "3s"}}>
-                  <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
-                    <Star className="w-4 h-4 text-accent" />
-                  </div>
-                  <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2">
-                    <Moon className="w-4 h-4 text-primary" />
-                  </div>
-                </div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-red-700/20 to-orange-600/20 flex items-center justify-center border border-accent/20">
-                    <AlertTriangle className="w-6 h-6 text-accent" />
-                  </div>
-                </div>
+              {/* Error Symbol */}
+              <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-red-700/20 to-orange-600/20 flex items-center justify-center border border-accent/20">
+                <AlertTriangle className="w-10 h-10 text-accent" />
               </div>
 
               {/* Error Message */}

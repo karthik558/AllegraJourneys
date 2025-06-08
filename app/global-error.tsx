@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from "next/link"
-import { Star, Home, RefreshCw } from "lucide-react"
+import { AlertTriangle, Home, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
@@ -26,7 +26,7 @@ export default function GlobalError({
           <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.03] via-primary/[0.02] to-secondary/[0.03]"></div>
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(var(--accent-rgb),0.08),transparent_50%)]"></div>
           
-          {/* Floating cosmic elements */}
+          {/* Floating elements */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div className="absolute top-1/4 left-1/6 w-2 h-2 bg-accent/30 rounded-full animate-pulse"></div>
             <div className="absolute top-3/4 right-1/5 w-1 h-1 bg-primary/40 rounded-full animate-pulse delay-1000"></div>
@@ -39,7 +39,7 @@ export default function GlobalError({
                 <CardContent className="p-12 space-y-8">
                   {/* Error Icon */}
                   <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-red-700/20 to-orange-600/20 flex items-center justify-center border border-accent/20">
-                    <Star className="w-10 h-10 text-accent" />
+                    <AlertTriangle className="w-10 h-10 text-accent" />
                   </div>
 
                   {/* Error Message */}

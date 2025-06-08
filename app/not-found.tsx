@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Star, Compass, Home, Search, Moon, Sun, Sparkles } from "lucide-react"
+import { Compass, Home, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
@@ -24,23 +24,6 @@ export default function NotFound() {
         <div className="absolute top-1/6 right-1/3 w-1 h-1 bg-primary/35 rounded-full animate-pulse delay-1500"></div>
         <div className="absolute top-5/6 left-1/3 w-2 h-2 bg-accent/20 rounded-full animate-pulse delay-700"></div>
         <div className="absolute top-1/3 right-1/6 w-1.5 h-1.5 bg-primary/30 rounded-full animate-pulse delay-300"></div>
-        
-        {/* Constellation lines */}
-        <svg className="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 1000 1000">
-          <defs>
-            <linearGradient id="constellation" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.3" />
-              <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.1" />
-            </linearGradient>
-          </defs>
-          <line x1="150" y1="200" x2="250" y2="180" stroke="url(#constellation)" strokeWidth="1" className="animate-pulse" />
-          <line x1="250" y1="180" x2="320" y2="240" stroke="url(#constellation)" strokeWidth="1" className="animate-pulse" style={{animationDelay: "0.5s"}} />
-          <line x1="320" y1="240" x2="400" y2="160" stroke="url(#constellation)" strokeWidth="1" className="animate-pulse" style={{animationDelay: "1s"}} />
-          <line x1="700" y1="300" x2="780" y2="280" stroke="url(#constellation)" strokeWidth="1" className="animate-pulse" style={{animationDelay: "1.5s"}} />
-          <line x1="780" y1="280" x2="850" y2="340" stroke="url(#constellation)" strokeWidth="1" className="animate-pulse" style={{animationDelay: "2s"}} />
-          <line x1="200" y1="700" x2="280" y2="780" stroke="url(#constellation)" strokeWidth="1" className="animate-pulse" style={{animationDelay: "2.5s"}} />
-          <line x1="280" y1="780" x2="380" y2="720" stroke="url(#constellation)" strokeWidth="1" className="animate-pulse" style={{animationDelay: "3s"}} />
-        </svg>
       </div>
 
       <div className="container mx-auto px-4 py-8 relative z-10">
@@ -48,30 +31,9 @@ export default function NotFound() {
           {/* Main 404 Card */}
           <Card className="glass-effect bg-gradient-to-br from-amber-800/10 to-orange-700/10 border-accent/20 hover:border-accent/40 relative overflow-hidden mb-12">
             <CardContent className="p-16 space-y-8">
-              {/* Cosmic 404 Number */}
-              <div className="relative">
-                <div className="text-9xl md:text-[12rem] font-playfair font-bold bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent leading-none mb-4">
-                  404
-                </div>
-                {/* Orbiting elements around 404 */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative w-96 h-96">
-                    <div className="absolute inset-0 rounded-full border border-accent/20 animate-spin" style={{animationDuration: "20s"}}>
-                      <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
-                        <Star className="w-4 h-4 text-accent" />
-                      </div>
-                      <div className="absolute top-1/2 -right-2 transform -translate-y-1/2">
-                        <Moon className="w-4 h-4 text-primary" />
-                      </div>
-                      <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2">
-                        <Sun className="w-4 h-4 text-accent" />
-                      </div>
-                      <div className="absolute top-1/2 -left-2 transform -translate-y-1/2">
-                        <Sparkles className="w-4 h-4 text-primary" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              {/* 404 Number */}
+              <div className="text-9xl md:text-[12rem] font-playfair font-bold bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent leading-none mb-4">
+                404
               </div>
 
               {/* Sacred Message */}
