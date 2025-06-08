@@ -357,46 +357,48 @@ export function AdminTestimonials({ onStatsUpdate }: AdminTestimonialsProps) {
           {testimonials.map((testimonial) => (
             <div 
               key={testimonial.id} 
-              className="flex items-start justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all"
+              className="flex flex-col sm:flex-row sm:items-start gap-4 p-3 sm:p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all"
             >
-              <div className="flex-1 space-y-2">
-                <div className="flex items-center gap-2">
+              <div className="flex-1 min-w-0 space-y-2">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                   <div className="flex items-center gap-2">
-                    <User className="w-4 h-4 text-muted-foreground" />
-                    <span className="font-medium text-foreground">{testimonial.name}</span>
+                    <User className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                    <span className="font-medium text-foreground break-words">{testimonial.name}</span>
                   </div>
-                  <Badge variant={testimonial.is_active ? 'default' : 'secondary'}>
-                    {testimonial.is_active ? 'Active' : 'Inactive'}
-                  </Badge>
-                  <div className="flex items-center gap-1">
-                    {renderStars(testimonial.rating)}
+                  <div className="flex items-center gap-2">
+                    <Badge variant={testimonial.is_active ? 'default' : 'secondary'}>
+                      {testimonial.is_active ? 'Active' : 'Inactive'}
+                    </Badge>
+                    <div className="flex items-center gap-1">
+                      {renderStars(testimonial.rating)}
+                    </div>
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-sm text-muted-foreground">
                   <div className="flex items-center gap-1">
-                    <MapPin className="w-3 h-3" />
-                    {testimonial.location}
+                    <MapPin className="w-3 h-3 flex-shrink-0" />
+                    <span className="break-words">{testimonial.location}</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Briefcase className="w-3 h-3" />
-                    {testimonial.service}
+                    <Briefcase className="w-3 h-3 flex-shrink-0" />
+                    <span className="break-words">{testimonial.service}</span>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-2 text-sm text-foreground">
                   <Quote className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
-                  <p className="italic">{testimonial.quote}</p>
+                  <p className="italic break-words">{testimonial.quote}</p>
                 </div>
                 
-                <div className="text-xs text-muted-foreground">
+                <div className="text-xs text-muted-foreground break-words">
                   Sort Order: {testimonial.sort_order} • 
                   Created: {new Date(testimonial.created_at).toLocaleDateString()} • 
                   Updated: {new Date(testimonial.updated_at).toLocaleDateString()}
                 </div>
               </div>
               
-              <div className="flex items-center gap-2 ml-4">
+              <div className="flex items-center gap-2 flex-shrink-0">
                 <Button
                   variant="ghost"
                   size="sm"

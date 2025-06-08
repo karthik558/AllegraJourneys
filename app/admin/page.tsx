@@ -775,46 +775,51 @@ export default function AdminPage() {
             {/* Modern Navigation */}
             <div className="w-full">
               <div className="border-b border-border/10 bg-card/30 rounded-t-2xl glass-effect">
-                <nav className="flex space-x-2 px-6 py-2" aria-label="Admin Navigation">
-                  <TabsList className="bg-transparent h-auto p-0 gap-2 w-full justify-start">
+                <nav className="px-2 sm:px-6 py-2" aria-label="Admin Navigation">
+                  <TabsList className="bg-transparent h-auto p-0 gap-1 sm:gap-2 w-full justify-start overflow-x-auto">
                     <TabsTrigger 
                       value="subscribers" 
-                      className="group relative flex items-center gap-3 px-6 py-4 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
                     >
-                      <Mail className="w-4 h-4 transition-colors" />
-                      Newsletter
+                      <Mail className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Newsletter</span>
+                      <span className="sm:hidden">Mail</span>
                       <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
                     </TabsTrigger>
                     <TabsTrigger 
                       value="bookings"
-                      className="group relative flex items-center gap-3 px-6 py-4 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
                     >
-                      <Calendar className="w-4 h-4 transition-colors" />
-                      Bookings
+                      <Calendar className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Bookings</span>
+                      <span className="sm:hidden">Book</span>
                       <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
                     </TabsTrigger>
                     <TabsTrigger 
                       value="blog"
-                      className="group relative flex items-center gap-3 px-6 py-4 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
                     >
-                      <FileText className="w-4 h-4 transition-colors" />
-                      Blog Posts
+                      <FileText className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Blog Posts</span>
+                      <span className="sm:hidden">Blog</span>
                       <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
                     </TabsTrigger>
                     <TabsTrigger 
                       value="testimonials"
-                      className="group relative flex items-center gap-3 px-6 py-4 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
                     >
-                      <Quote className="w-4 h-4 transition-colors" />
-                      Testimonials
+                      <Quote className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Testimonials</span>
+                      <span className="sm:hidden">Test</span>
                       <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
                     </TabsTrigger>
                     <TabsTrigger 
                       value="settings"
-                      className="group relative flex items-center gap-3 px-6 py-4 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
                     >
-                      <Settings className="w-4 h-4 transition-colors" />
-                      Settings
+                      <Settings className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Settings</span>
+                      <span className="sm:hidden">Set</span>
                       <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
                     </TabsTrigger>
                   </TabsList>
@@ -824,15 +829,15 @@ export default function AdminPage() {
 
             {/* Newsletter Subscribers Tab */}
             <TabsContent value="subscribers" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
-              <div className="p-6">
+              <div className="p-3 sm:p-6">
                 <Card className="glass-effect border-0 shadow-lg">
                   <CardHeader>
-                    <div className="flex justify-between items-center">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
                       <div>
                         <CardTitle className="text-foreground">Newsletter Subscribers</CardTitle>
                         <CardDescription>Manage your email subscribers and their preferences</CardDescription>
                       </div>
-                      <Button onClick={exportSubscribers} variant="outline" className="glass-effect hover:bg-accent/20">
+                      <Button onClick={exportSubscribers} variant="outline" className="glass-effect hover:bg-accent/20 w-full sm:w-auto">
                         <Download className="w-4 h-4 mr-2" />
                         Export CSV
                       </Button>
@@ -841,13 +846,13 @@ export default function AdminPage() {
                   <CardContent>
                   <div className="space-y-4">
                     {subscriptions.map((subscription, index) => (
-                      <div key={index} className="flex items-center justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all">
-                        <div className="flex-1">
-                          <p className="font-medium text-foreground">{subscription.email}</p>
+                      <div key={index} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all gap-4">
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-foreground break-all">{subscription.email}</p>
                           <p className="text-sm text-muted-foreground">
                             Subscribed: {new Date(subscription.subscribed_at).toLocaleDateString()}
                           </p>
-                          <div className="flex gap-2 mt-2">
+                          <div className="flex flex-wrap gap-2 mt-2">
                             {subscription.preferences.weeklyInsights && (
                               <Badge variant="secondary" className="text-xs">Weekly Insights</Badge>
                             )}
@@ -862,7 +867,7 @@ export default function AdminPage() {
                             )}
                           </div>
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex gap-2 flex-shrink-0">
                           <Button 
                             variant="ghost" 
                             size="sm"
@@ -897,10 +902,10 @@ export default function AdminPage() {
 
             {/* Booking Requests Tab */}
             <TabsContent value="bookings" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
-              <div className="p-6">
+              <div className="p-3 sm:p-6">
                 <Card className="glass-effect border-0 shadow-lg">
                 <CardHeader>
-                  <div className="flex justify-between items-center">
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
                     <div>
                       <CardTitle className="text-foreground">Session Booking Requests</CardTitle>
                       <CardDescription>Manage booking requests from your website</CardDescription>
@@ -913,7 +918,7 @@ export default function AdminPage() {
                           setBookingRequests(allBookingRequests.filter(booking => booking.status === value))
                         }
                       }}>
-                        <SelectTrigger className="w-32">
+                        <SelectTrigger className="w-full sm:w-32">
                           <SelectValue placeholder="Status" />
                         </SelectTrigger>
                         <SelectContent>
@@ -930,40 +935,40 @@ export default function AdminPage() {
                 <CardContent>
                   <div className="space-y-4">
                     {bookingRequests.map((booking) => (
-                      <div key={booking.id} className="flex items-center justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-1">
-                            <p className="font-medium text-foreground">{booking.name}</p>
+                      <div key={booking.id} className="flex flex-col sm:flex-row sm:items-start justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all gap-4">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
+                            <p className="font-medium text-foreground break-all">{booking.name}</p>
                             <Badge variant={
                               booking.status === 'pending' ? 'secondary' :
                               booking.status === 'confirmed' ? 'default' :
                               booking.status === 'completed' ? 'outline' : 'destructive'
-                            }>
+                            } className="w-fit">
                               {booking.status}
                             </Badge>
                           </div>
-                          <p className="text-sm text-muted-foreground">{booking.email}</p>
-                          <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
+                          <p className="text-sm text-muted-foreground break-all">{booking.email}</p>
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-2 text-xs text-muted-foreground">
                             <span>Session: {booking.session_type}</span>
                             {booking.preferred_date && <span>Date: {new Date(booking.preferred_date).toLocaleDateString()}</span>}
                             {booking.preferred_time && <span>Time: {booking.preferred_time}</span>}
                             <span>Requested: {new Date(booking.created_at).toLocaleDateString()}</span>
                           </div>
                           {booking.intention && (
-                            <p className="text-sm text-muted-foreground mt-2 italic">"{booking.intention}"</p>
+                            <p className="text-sm text-muted-foreground mt-2 italic break-words">"{booking.intention}"</p>
                           )}
                           {booking.notes && (
-                            <p className="text-sm text-foreground mt-2 bg-accent/10 p-2 rounded">
+                            <p className="text-sm text-foreground mt-2 bg-accent/10 p-2 rounded break-words">
                               <strong>Admin Notes:</strong> {booking.notes}
                             </p>
                           )}
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex flex-col sm:flex-row gap-2 flex-shrink-0">
                           <Select
                             value={booking.status}
                             onValueChange={(newStatus) => handleUpdateBookingStatus(booking.id, newStatus as any)}
                           >
-                            <SelectTrigger className="w-32">
+                            <SelectTrigger className="w-full sm:w-32">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -977,7 +982,7 @@ export default function AdminPage() {
                             variant="outline"
                             size="sm"
                             onClick={() => handleDeleteBooking(booking.id)}
-                            className="hover:bg-destructive hover:text-destructive-foreground"
+                            className="hover:bg-destructive hover:text-destructive-foreground w-full sm:w-auto"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -999,17 +1004,17 @@ export default function AdminPage() {
 
             {/* Blog Posts Tab */}
             <TabsContent value="blog" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
-              <div className="p-6">
+              <div className="p-3 sm:p-6">
                 <Card className="glass-effect border-0 shadow-lg">
                 <CardHeader>
-                  <div className="flex justify-between items-center">
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
                     <div>
                       <CardTitle className="text-foreground">Blog Posts</CardTitle>
                       <CardDescription>Manage your blog content and create new posts</CardDescription>
                     </div>
                     <Button 
                       onClick={openNewPostEditor}
-                      className="bg-accent hover:bg-accent/90 transition-all"
+                      className="bg-accent hover:bg-accent/90 transition-all w-full sm:w-auto"
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       New Post
@@ -1019,25 +1024,27 @@ export default function AdminPage() {
                 <CardContent>
                   <div className="space-y-4">
                     {blogPosts.map((post) => (
-                      <div key={post.id} className="flex items-center justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-1">
-                            <h3 className="font-medium text-foreground">{post.title}</h3>
-                            <Badge variant={post.status === 'published' ? 'default' : 'secondary'}>
-                              {post.status}
-                            </Badge>
-                            {post.featured && (
-                              <Badge variant="outline" className="border-accent text-accent">Featured</Badge>
-                            )}
+                      <div key={post.id} className="flex flex-col sm:flex-row sm:items-center gap-4 p-3 sm:p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
+                            <h3 className="font-medium text-foreground break-words">{post.title}</h3>
+                            <div className="flex gap-2">
+                              <Badge variant={post.status === 'published' ? 'default' : 'secondary'}>
+                                {post.status}
+                              </Badge>
+                              {post.featured && (
+                                <Badge variant="outline" className="border-accent text-accent">Featured</Badge>
+                              )}
+                            </div>
                           </div>
-                          <p className="text-sm text-muted-foreground mb-2">{post.excerpt}</p>
-                          <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                            <span>{post.category}</span>
+                          <p className="text-sm text-muted-foreground mb-2 break-words">{post.excerpt}</p>
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs text-muted-foreground">
+                            <span className="break-words">{post.category}</span>
                             <span>{post.read_time} min read</span>
-                            <span>{post.published_at ? new Date(post.published_at).toLocaleDateString() : 'Not published'}</span>
+                            <span className="break-words">{post.published_at ? new Date(post.published_at).toLocaleDateString() : 'Not published'}</span>
                           </div>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-shrink-0">
                           <Button 
                             variant="ghost" 
                             size="sm"
@@ -1084,14 +1091,14 @@ export default function AdminPage() {
 
             {/* Testimonials Tab */}
             <TabsContent value="testimonials" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
-              <div className="p-6">
+              <div className="p-3 sm:p-6">
                 <AdminTestimonials onStatsUpdate={handleTestimonialStatsUpdate} />
               </div>
             </TabsContent>
 
             {/* Settings Tab */}
             <TabsContent value="settings" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
-              <div className="p-6">
+              <div className="p-3 sm:p-6">
               <div className="grid gap-6 md:grid-cols-2">
                 <Card className="glass-effect">
                   <CardHeader>
@@ -1123,14 +1130,14 @@ export default function AdminPage() {
 
       {/* Rich Text Editor Modal */}
       {isEditorOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-card rounded-lg shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden glass-effect border border-border/20">
-            <div className="flex items-center justify-between p-6 border-b border-border/20">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
+          <div className="bg-card rounded-lg shadow-2xl w-full max-w-6xl max-h-[95vh] sm:max-h-[90vh] overflow-hidden glass-effect border border-border/20">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-3 sm:p-6 border-b border-border/20">
               <div>
-                <h2 className="text-xl font-playfair font-bold text-foreground">
+                <h2 className="text-lg sm:text-xl font-playfair font-bold text-foreground">
                   {editingPost ? 'Edit Post' : 'Create New Post'}
                 </h2>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   {editingPost ? 'Update your blog post content' : 'Write a new article for your spiritual journey blog'}
                 </p>
               </div>
@@ -1138,15 +1145,15 @@ export default function AdminPage() {
                 variant="ghost" 
                 size="sm" 
                 onClick={() => setIsEditorOpen(false)}
-                className="hover:bg-accent/20"
+                className="hover:bg-accent/20 self-end sm:self-auto"
               >
                 <X className="w-4 h-4" />
               </Button>
             </div>
 
-            <div className="flex flex-col lg:flex-row h-[calc(90vh-8rem)]">
+            <div className="flex flex-col lg:flex-row h-[calc(95vh-6rem)] sm:h-[calc(90vh-8rem)]">
               {/* Left Panel - Post Meta */}
-              <div className="w-full lg:w-80 p-6 border-r border-border/20 overflow-y-auto">
+              <div className="w-full lg:w-80 p-3 sm:p-6 border-b lg:border-b-0 lg:border-r border-border/20 overflow-y-auto max-h-60 lg:max-h-full">
                 <div className="space-y-4">
                   <div>
                     <Label htmlFor="editor-title">Title</Label>
