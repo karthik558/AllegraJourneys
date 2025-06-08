@@ -93,7 +93,17 @@ export function Footer() {
         </div>
 
         <div className="border-t border-border/50 mt-8 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Allegra Journeys. All rights reserved.</p>
+          <p>
+            &copy; 2025. Designed & Developed by{" "}
+            <Link 
+              href="https://karthiklal.in" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="font-medium text-accent hover:text-accent/80 transition-all duration-300 hover:underline underline-offset-4"
+            >
+              KARTHIK LAL
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
