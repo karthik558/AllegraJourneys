@@ -82,7 +82,7 @@ function TestimonialCard({ testimonial, index, className = "" }: TestimonialCard
   
   return (
     <Card
-      className={`h-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${gradient} border-accent/20 hover:border-accent/40 relative overflow-hidden group ${className}`}
+      className={`h-full transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${gradient} border-accent/20 hover:border-accent/40 relative overflow-hidden group hover:z-10 ${className}`}
       style={{
         animationDelay: `${index * 200}ms`
       }}
@@ -269,7 +269,7 @@ export function Testimonials() {
 
         {/* Conditional rendering: Grid for ≤4 testimonials, Swiper for >4 */}
         {shouldUseCarousel ? (
-          <div className="max-w-8xl mx-auto">
+          <div className="max-w-8xl mx-auto px-4">
             <Swiper
               modules={[Navigation, Pagination, Autoplay]}
               spaceBetween={32}
@@ -308,23 +308,29 @@ export function Testimonials() {
               className="testimonials-swiper"
             >
               {testimonials.map((testimonial, index) => (
-                <SwiperSlide key={testimonial.id}>
+                <SwiperSlide key={testimonial.id} className="px-2">
                   <TestimonialCard testimonial={testimonial} index={index} />
                 </SwiperSlide>
               ))}
             </Swiper>
             
             {/* Custom navigation and pagination */}
-            <div className="flex justify-center items-center mt-12 gap-6">
-              <button className="swiper-button-prev !relative !left-auto !right-auto !top-auto !mt-0 !w-12 !h-12 !rounded-full !bg-accent/10 !border !border-accent/20 hover:!bg-accent/20 !transition-all after:!text-accent after:!text-lg after:!font-bold">
+            <div className="flex justify-center items-center mt-16 gap-8">
+              <button className="swiper-button-prev group/btn !relative !left-auto !right-auto !top-auto !mt-0 !w-14 !h-14 !rounded-full !bg-accent/10 !border-2 !border-accent/20 hover:!bg-accent/20 hover:!border-accent/30 !transition-all !duration-300 !flex !items-center !justify-center after:!content-none !shadow-lg hover:!shadow-xl">
+                <svg className="w-5 h-5 text-accent group-hover/btn:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
               </button>
-              <div className="swiper-pagination !relative !bottom-auto !flex !justify-center !gap-2"></div>
-              <button className="swiper-button-next !relative !left-auto !right-auto !top-auto !mt-0 !w-12 !h-12 !rounded-full !bg-accent/10 !border !border-accent/20 hover:!bg-accent/20 !transition-all after:!text-accent after:!text-lg after:!font-bold">
+              <div className="swiper-pagination !relative !bottom-auto !flex !justify-center !gap-3"></div>
+              <button className="swiper-button-next group/btn !relative !left-auto !right-auto !top-auto !mt-0 !w-14 !h-14 !rounded-full !bg-accent/10 !border-2 !border-accent/20 hover:!bg-accent/20 hover:!border-accent/30 !transition-all !duration-300 !flex !items-center !justify-center after:!content-none !shadow-lg hover:!shadow-xl">
+                <svg className="w-5 h-5 text-accent group-hover/btn:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
               </button>
             </div>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 max-w-8xl mx-auto">
+          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 max-w-8xl mx-auto px-4">
             {testimonials.map((testimonial, index) => (
               <TestimonialCard key={testimonial.id} testimonial={testimonial} index={index} />
             ))}
@@ -348,6 +354,19 @@ export function Testimonials() {
 
       {/* Custom Swiper styles */}
       <style jsx global>{`
+        .testimonials-swiper {
+          overflow: visible !important;
+          padding: 0 20px !important;
+        }
+        
+        .testimonials-swiper .swiper-slide {
+          transition: transform 0.3s ease !important;
+        }
+        
+        .testimonials-swiper .swiper-slide:hover {
+          z-index: 10 !important;
+        }
+        
         .testimonials-swiper .swiper-pagination-bullet {
           width: 12px !important;
           height: 12px !important;
@@ -355,17 +374,23 @@ export function Testimonials() {
           opacity: 0.3 !important;
           border-radius: 50% !important;
           transition: all 0.3s ease !important;
+          margin: 0 6px !important;
         }
         
         .testimonials-swiper .swiper-pagination-bullet-active {
           opacity: 1 !important;
-          transform: scale(1.2) !important;
+          transform: scale(1.3) !important;
+          box-shadow: 0 0 20px hsl(var(--accent) / 0.4) !important;
         }
         
         .swiper-button-prev:after,
         .swiper-button-next:after {
-          font-size: 18px !important;
-          font-weight: 600 !important;
+          display: none !important;
+        }
+        
+        .swiper-button-prev:hover,
+        .swiper-button-next:hover {
+          transform: scale(1.05) !important;
         }
       `}</style>
     </section>
