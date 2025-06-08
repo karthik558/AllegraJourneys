@@ -285,14 +285,6 @@ body {
   animation: float 6s ease-in-out infinite;
 }
 
-
-
-
-
-
-
-
-
 /* Enhanced animations for homepage */
 .animate-gradient-shift {
   animation: gradient-shift 4s ease-in-out infinite;
@@ -1044,4 +1036,52 @@ header {
   background: transparent;
   z-index: 1;
   pointer-events: none;
+}
+
+/* Footer link hover fixes for light/dark mode visibility */
+footer a:hover {
+  color: hsl(var(--accent)) !important;
+}
+
+/* Specific footer link class to avoid conflicts with broad CSS rules */
+.footer-link:hover {
+  color: hsl(var(--accent)) !important;
+}
+
+.light .footer-link:hover {
+  color: hsl(var(--accent)) !important;
+}
+
+.dark .footer-link:hover {
+  color: hsl(var(--accent)) !important;
+}
+
+/* Ultra-specific CSS to override the broad .light .hover\:bg-accent:hover rule */
+.light footer .footer-link:hover,
+.light footer a.footer-link:hover,
+.light footer div a.footer-link:hover,
+.light footer .space-y-2 a.footer-link:hover {
+  color: hsl(var(--accent)) !important;
+}
+
+/* Ensure footer links are visible in light mode on hover - override any broad selectors */
+.light footer a:hover {
+  color: hsl(var(--accent)) !important;
+}
+
+/* More specific footer link targeting to override broad CSS rules */
+.light footer div a:hover,
+.light footer .space-y-2 a:hover {
+  color: hsl(var(--accent)) !important;
+}
+
+/* Ensure footer links are visible in dark mode on hover */
+.dark footer a:hover {
+  color: hsl(var(--accent)) !important;
+}
+
+/* Base footer link colors */
+footer a {
+  color: hsl(var(--muted-foreground));
+  transition: color 0.2s ease-in-out;
 }

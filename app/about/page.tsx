@@ -1,4 +1,4 @@
-import { Heart, Star, Flower2, Sun, Moon, Sparkles, TreePine } from "lucide-react"
+import { Heart, Star, Flower2, Sun, Moon, Sparkles, TreePine, Waves, Wind, Compass, Mountain } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 
 // Required for Cloudflare Pages deployment
@@ -6,53 +6,81 @@ export const runtime = 'edge'
 
 const pillars = [
   {
+    number: "1",
     title: "Silence as Source",
     icon: Moon,
     description: "From silence everything rises. Silence is the beginning and the end. The depth of silence inside defines the depth of our presence in life.",
+    fullDescription: "In the silence, the infinite dynamism of creation unifies into the stillness of being. There, everything is complete, clear, and simply is. Through japa, meditation and breath, the mind softens — and in that stillness, it remembers its true nature. Stabilize the peace inside as soon as possible to open your experience of life to new layers of truth — or keep spiraling in the noise and turbulence of the untrained mind. Only in silence can truth be heard.",
     practices: ["Japa", "Meditation", "Breath Work"],
-    gradient: "from-slate-700/20 to-slate-600/20"
+    gradient: "from-slate-200/40 via-slate-100/30 to-slate-200/40 dark:from-slate-700/20 dark:to-slate-600/20",
+    iconBg: "from-slate-300/50 to-slate-200/50 dark:from-slate-700/30 dark:to-slate-600/30",
+    badgeBg: "bg-slate-200/60 dark:bg-slate-700/40 border-slate-300/60 dark:border-slate-600/60"
   },
   {
+    number: "2",
     title: "The Body's Somatic Intelligence",
     icon: Heart,
-    description: "In the body, the supreme intelligence moves. The way back to the body is the way back to our sovereignty, intuition, and freedom.",
+    description: "In the body, the supreme intelligence moves. The way back to the body is the way back to our sovereignty, intuition, and freedom of being in integrity with our uniqueness.",
+    fullDescription: "The body stores energy, emotions, and information that need to move. When they are not allowed to, they become tension, distortion, and disconnection. Trauma stored in the body are black boxes that block our flow and shape how we perceive reality. Life will keep showing us the key to unlock them — and return to energetic freedom. Through somatic awareness, emotional release, and somatic psychology, the body reveals its innate intelligence and becomes a channel for truth. Free your body. Free your energy. Free your life from repeated patterns.",
     practices: ["Somatic Awareness", "Emotional Release", "Somatic Psychology"],
-    gradient: "from-rose-700/20 to-pink-600/20"
+    gradient: "from-rose-200/40 via-pink-100/30 to-rose-200/40 dark:from-rose-700/20 dark:to-pink-600/20",
+    iconBg: "from-rose-300/50 to-pink-200/50 dark:from-rose-700/30 dark:to-pink-600/30",
+    badgeBg: "bg-rose-200/60 dark:bg-rose-700/40 border-rose-300/60 dark:border-rose-600/60"
   },
   {
+    number: "3",
     title: "Astrology & Gene Keys as Soul Guidance",
     icon: Star,
-    description: "The stars don't define you — they remind you. These are not answers — but mirrors of the inner voice that longs to be heard.",
+    description: "Allegra reads the sky not to predict, but to guide, to give voice to your inner knowing, to align and show you the rhythm of your own nature.",
+    fullDescription: "Through Jyotish (Vedic Astrology) and the Gene Keys, she reflects your soul's rhythm, karmic patterns, and portals of evolution. These are not answers — but mirrors of the inner voice that longs to be heard. The stars don't define you — they remind you.",
     practices: ["Jyotish (Vedic Astrology)", "Gene Keys", "Soul Guidance"],
-    gradient: "from-amber-700/20 to-yellow-600/20"
+    gradient: "from-amber-200/40 via-yellow-100/30 to-amber-200/40 dark:from-amber-700/20 dark:to-yellow-600/20",
+    iconBg: "from-amber-300/50 to-yellow-200/50 dark:from-amber-700/30 dark:to-yellow-600/30",
+    badgeBg: "bg-amber-200/60 dark:bg-amber-700/40 border-amber-300/60 dark:border-amber-600/60"
   },
   {
+    number: "4",
     title: "Frequency as Medicine",
     icon: Sparkles,
-    description: "Mantra, kriya, sound, and breath are vibrational medicine. Your resonance reshapes your reality.",
+    description: "Mantra, kriya, sound, and breath are not just practices — they are vibrational medicine.",
+    fullDescription: "They cleanse the subtle body, recalibrate your field, and awaken intuitive intelligence. Your resonance reshapes your reality. Your presence speaks before your story. The future is coming to you, from which state you encounter it change the future itself.",
     practices: ["Mantra", "Kriya", "Sound Healing"],
-    gradient: "from-purple-700/20 to-violet-600/20"
+    gradient: "from-purple-200/40 via-violet-100/30 to-purple-200/40 dark:from-purple-700/20 dark:to-violet-600/20",
+    iconBg: "from-purple-300/50 to-violet-200/50 dark:from-purple-700/30 dark:to-violet-600/30",
+    badgeBg: "bg-purple-200/60 dark:bg-purple-700/40 border-purple-300/60 dark:border-purple-600/60"
   },
   {
+    number: "5",
     title: "Pause, Contemplate, Introspect",
     icon: Flower2,
-    description: "Ritual is an alchemical act — a sacred way to pause and truly listen. Living immersed in Kairos — the time of eternal presence.",
+    description: "Ritual is an alchemical act — a sacred way to pause and truly listen.",
+    fullDescription: "It is presence. It is reverence. It is a way of living immersed in Kairos — the time of eternal presence. To meet each moment as an invitation to listen, to soften, to become intimate with your own life. 'The more still you are, the more love flows into the world through you.' – Richard Rudd. 'If you don't claim your morning you are not in your own story.'",
     practices: ["Sacred Rituals", "Contemplation", "Reverent Living"],
-    gradient: "from-emerald-700/20 to-green-600/20"
+    gradient: "from-emerald-200/40 via-green-100/30 to-emerald-200/40 dark:from-emerald-700/20 dark:to-green-600/20",
+    iconBg: "from-emerald-300/50 to-green-200/50 dark:from-emerald-700/30 dark:to-green-600/30",
+    badgeBg: "bg-emerald-200/60 dark:bg-emerald-700/40 border-emerald-300/60 dark:border-emerald-600/60"
   },
   {
+    number: "6",
     title: "Pilgrimage & Sacred Travel",
     icon: TreePine,
-    description: "The Earth becomes a mirror. Her body speaks to your body. In this communion, remembrance awakens.",
+    description: "Allegra guides transformative journeys through sacred lands — into the soul's true adventure.",
+    fullDescription: "Out of the ordinary, beyond the repetitive, into a nonlinear realm of synchronicity and vibrant being. The Earth becomes a mirror. Her body speaks to your body. In this communion, remembrance awakens. We walk upon a miraculous, watery sphere of beauty — one that calls for reverence, preservation, and presence. Pilgrimage is a return to nature, to ancestral traditions, and to the sacred hidden within the primordial body of the Earth. It is a way home. 'As you start to walk on the way, the way appears.' – Rumi",
     practices: ["Sacred Journeys", "Earth Connection", "Transformative Travel"],
-    gradient: "from-stone-700/20 to-stone-600/20"
+    gradient: "from-stone-200/40 via-stone-100/30 to-stone-200/40 dark:from-stone-700/20 dark:to-stone-600/20",
+    iconBg: "from-stone-300/50 to-stone-200/50 dark:from-stone-700/30 dark:to-stone-600/30",
+    badgeBg: "bg-stone-200/60 dark:bg-stone-700/40 border-stone-300/60 dark:border-stone-600/60"
   },
   {
-    title: "The Mother and the Mystery",
+    number: "7",
+    title: "The Divine Feminine & Sacred Returning",
     icon: Sun,
     description: "All is held in the womb of the Divine Feminine — the cosmic intelligence behind every transformation. There is no becoming. Only returning.",
+    fullDescription: "The Divine Feminine is the cosmic womb from which all life emerges and to which all life returns. She is the intelligence that orchestrates every birth, every death, every transformation. In Her embrace, we remember that we are not broken beings seeking wholeness — we are whole beings remembering our completeness. The journey is not about becoming someone new, but about returning to who we have always been. 'You are not just the drop in the ocean, but the entire ocean in each drop.' – Rumi",
     practices: ["Divine Feminine", "Cosmic Intelligence", "Sacred Returning"],
-    gradient: "from-orange-700/20 to-amber-600/20"
+    gradient: "from-orange-200/40 via-amber-100/30 to-orange-200/40 dark:from-orange-700/20 dark:to-amber-600/20",
+    iconBg: "from-orange-300/50 to-amber-200/50 dark:from-orange-700/30 dark:to-amber-600/30",
+    badgeBg: "bg-orange-200/60 dark:bg-orange-700/40 border-orange-300/60 dark:border-orange-600/60"
   }
 ]
 
@@ -193,13 +221,14 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {pillars.map((pillar, index) => {
+          {/* First 6 pillars in grid */}
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8 max-w-7xl mx-auto mb-8">
+            {pillars.slice(0, 6).map((pillar, index) => {
               const IconComponent = pillar.icon;
               return (
                 <Card
                   key={pillar.title}
-                  className={`h-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${pillar.gradient} border-accent/20 hover:border-accent/40 relative overflow-hidden group`}
+                  className={`h-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${pillar.gradient} border-accent/30 hover:border-accent/50 relative overflow-hidden group`}
                   style={{
                     animationDelay: `${index * 100}ms`
                   }}
@@ -207,13 +236,13 @@ export default function AboutPage() {
                   <CardContent className="p-8 space-y-6 relative z-10">
                     {/* Icon */}
                     <div className="mb-6">
-                      <div className={`mx-auto w-16 h-16 rounded-3xl bg-gradient-to-br ${pillar.gradient} flex items-center justify-center group-hover:scale-110 transition-transform border border-accent/20`}>
+                      <div className={`mx-auto w-16 h-16 rounded-3xl bg-gradient-to-br ${pillar.iconBg} flex items-center justify-center group-hover:scale-110 transition-transform border border-accent/30`}>
                         <IconComponent className="w-8 h-8 text-accent" />
                       </div>
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-xl font-playfair font-bold text-center mb-4">{pillar.title}</h3>
+                    <h3 className="text-xl font-playfair font-bold text-center mb-4 text-foreground">{pillar.title}</h3>
 
                     {/* Description */}
                     <p className="text-sm text-muted-foreground leading-relaxed text-center mb-6">
@@ -224,7 +253,7 @@ export default function AboutPage() {
                     <div className="space-y-2">
                       {pillar.practices.map((practice, practiceIndex) => (
                         <div key={practiceIndex} className="flex justify-center">
-                          <span className={`inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r ${pillar.gradient} border border-accent/20 text-xs font-medium text-accent backdrop-blur-sm`}>
+                          <span className={`inline-flex items-center px-3 py-1 rounded-full ${pillar.badgeBg} text-xs font-medium text-accent backdrop-blur-sm`}>
                             {practice}
                           </span>
                         </div>
@@ -241,6 +270,59 @@ export default function AboutPage() {
                 </Card>
               );
             })}
+          </div>
+
+          {/* 7th pillar centered */}
+          <div className="flex justify-center max-w-7xl mx-auto">
+            <div className="w-full max-w-md">
+              {(() => {
+                const pillar = pillars[6]; // 7th pillar
+                const IconComponent = pillar.icon;
+                return (
+                  <Card
+                    className={`h-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${pillar.gradient} border-accent/30 hover:border-accent/50 relative overflow-hidden group`}
+                    style={{
+                      animationDelay: '600ms'
+                    }}
+                  >
+                    <CardContent className="p-8 space-y-6 relative z-10">
+                      {/* Icon */}
+                      <div className="mb-6">
+                        <div className={`mx-auto w-16 h-16 rounded-3xl bg-gradient-to-br ${pillar.iconBg} flex items-center justify-center group-hover:scale-110 transition-transform border border-accent/30`}>
+                          <IconComponent className="w-8 h-8 text-accent" />
+                        </div>
+                      </div>
+
+                      {/* Title */}
+                      <h3 className="text-xl font-playfair font-bold text-center mb-4 text-foreground">{pillar.title}</h3>
+
+                      {/* Description */}
+                      <p className="text-sm text-muted-foreground leading-relaxed text-center mb-6">
+                        {pillar.description}
+                      </p>
+
+                      {/* Practices */}
+                      <div className="space-y-2">
+                        {pillar.practices.map((practice, practiceIndex) => (
+                          <div key={practiceIndex} className="flex justify-center">
+                            <span className={`inline-flex items-center px-3 py-1 rounded-full ${pillar.badgeBg} text-xs font-medium text-accent backdrop-blur-sm`}>
+                              {practice}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Decorative element */}
+                      <div className="flex justify-center space-x-2 opacity-50 group-hover:opacity-100 transition-opacity pt-4">
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })()}
+            </div>
           </div>
         </div>
 
@@ -339,7 +421,7 @@ export default function AboutPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a 
                 href="/#offerings" 
-                className="inline-flex items-center px-8 py-3 rounded-full bg-gradient-to-r from-accent to-primary text-white font-medium hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-accent/25"
+                className="inline-flex items-center px-8 py-3 rounded-full bg-gradient-to-r from-accent to-primary text-white dark:text-white hover:text-white font-medium hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-accent/25 [&:hover]:text-white"
               >
                 Explore Sacred Offerings
               </a>
