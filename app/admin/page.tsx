@@ -35,7 +35,9 @@ import {
   Quote,
   Star,
   Activity,
-  PieChart
+  PieChart,
+  CalendarDays,
+  Filter
 } from "lucide-react"
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart as RechartsPieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts'
 import { supabaseNewsletterService, emailTemplates, type NewsletterEmail } from "@/lib/supabase-newsletter-service"
@@ -123,6 +125,14 @@ export default function AdminPage() {
     subject: "",
     content: "",
     type: "weekly-insights" as NewsletterEmail['type']
+  })
+
+  // Date filter state for bookings
+  const [dateFilter, setDateFilter] = useState({
+    startDate: "",
+    endDate: "",
+    selectedDate: "",
+    showOlder: false
   })
 
   useEffect(() => {
@@ -456,6 +466,92 @@ export default function AdminPage() {
     } catch (error) {
       console.error('Error updating testimonial stats:', error)
     }
+  }
+
+  // Date filtering functions for bookings
+  const [currentStatusFilter, setCurrentStatusFilter] = useState('all')
+  
+  const filterBookingsByDate = (bookings: BookingRequest[]) => {
+    let filtered = [...bookings]
+
+    // Apply date range filter
+    if (dateFilter.startDate && dateFilter.endDate) {
+      const startDate = new Date(dateFilter.startDate)
+      const endDate = new Date(dateFilter.endDate)
+      endDate.setHours(23, 59, 59, 999) // Include the entire end date
+      
+      filtered = filtered.filter(booking => {
+        const bookingDate = new Date(booking.created_at)
+        return bookingDate >= startDate && bookingDate <= endDate
+      })
+    }
+
+    // Apply specific date filter
+    if (dateFilter.selectedDate) {
+      const selectedDate = new Date(dateFilter.selectedDate)
+      filtered = filtered.filter(booking => {
+        const bookingDate = new Date(booking.created_at)
+        return bookingDate.toDateString() === selectedDate.toDateString()
+      })
+    }
+
+    // Apply "show older" filter (older than 30 days)
+    if (dateFilter.showOlder) {
+      const thirtyDaysAgo = new Date()
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
+      
+      filtered = filtered.filter(booking => {
+        const bookingDate = new Date(booking.created_at)
+        return bookingDate < thirtyDaysAgo
+      })
+    }
+
+    return filtered
+  }
+
+  const handleDateFilterChange = (field: keyof typeof dateFilter, value: string | boolean) => {
+    const newFilter = { ...dateFilter, [field]: value }
+    
+    // Clear conflicting filters
+    if (field === 'selectedDate' && value) {
+      newFilter.startDate = ""
+      newFilter.endDate = ""
+      newFilter.showOlder = false
+    } else if ((field === 'startDate' || field === 'endDate') && value) {
+      newFilter.selectedDate = ""
+      newFilter.showOlder = false
+    } else if (field === 'showOlder' && value) {
+      newFilter.startDate = ""
+      newFilter.endDate = ""
+      newFilter.selectedDate = ""
+    }
+    
+    setDateFilter(newFilter)
+  }
+
+  const clearDateFilters = () => {
+    setDateFilter({
+      startDate: "",
+      endDate: "",
+      selectedDate: "",
+      showOlder: false
+    })
+    setCurrentStatusFilter('all')
+  }
+
+  // Get filtered bookings
+  const getFilteredBookings = () => {
+    let filtered = [...allBookingRequests]
+    
+    // Apply status filter first
+    if (currentStatusFilter !== 'all') {
+      filtered = filtered.filter(booking => booking.status === currentStatusFilter)
+    }
+    
+    // Apply date filters
+    filtered = filterBookingsByDate(filtered)
+    
+    return filtered
   }
 
   const handleToggleSubscriberStatus = async (email: string, currentActive: boolean) => {
@@ -905,36 +1001,158 @@ export default function AdminPage() {
               <div className="p-3 sm:p-6">
                 <Card className="glass-effect border-0 shadow-lg">
                 <CardHeader>
-                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-                    <div>
-                      <CardTitle className="text-foreground">Session Booking Requests</CardTitle>
-                      <CardDescription>Manage booking requests from your website</CardDescription>
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                      <div>
+                        <CardTitle className="text-foreground">Session Booking Requests</CardTitle>
+                        <CardDescription>Manage booking requests from your website</CardDescription>
+                      </div>
                     </div>
-                    <div className="flex gap-2">
-                      <Select defaultValue="all" onValueChange={(value) => {
-                        if (value === "all") {
-                          setBookingRequests(allBookingRequests)
-                        } else {
-                          setBookingRequests(allBookingRequests.filter(booking => booking.status === value))
-                        }
-                      }}>
-                        <SelectTrigger className="w-full sm:w-32">
-                          <SelectValue placeholder="Status" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">All Status</SelectItem>
-                          <SelectItem value="pending">Pending</SelectItem>
-                          <SelectItem value="confirmed">Confirmed</SelectItem>
-                          <SelectItem value="completed">Completed</SelectItem>
-                          <SelectItem value="cancelled">Cancelled</SelectItem>
-                        </SelectContent>
-                      </Select>
+                    
+                    {/* Filters Section */}
+                    <div className="flex flex-col lg:flex-row gap-4 p-4 bg-accent/5 rounded-lg border border-border/10">
+                      <div className="flex flex-col sm:flex-row gap-3 flex-1">
+                        {/* Status Filter */}
+                        <div className="flex flex-col gap-1">
+                          <Label className="text-xs text-muted-foreground">Status</Label>
+                          <Select value={currentStatusFilter} onValueChange={(value) => {
+                            setCurrentStatusFilter(value)
+                          }}>
+                            <SelectTrigger className="w-full sm:w-32">
+                              <SelectValue placeholder="Status" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="all">All Status</SelectItem>
+                              <SelectItem value="pending">Pending</SelectItem>
+                              <SelectItem value="confirmed">Confirmed</SelectItem>
+                              <SelectItem value="completed">Completed</SelectItem>
+                              <SelectItem value="cancelled">Cancelled</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        {/* Date Range Filter */}
+                        <div className="flex flex-col gap-1">
+                          <Label className="text-xs text-muted-foreground">From Date</Label>
+                          <Input
+                            type="date"
+                            value={dateFilter.startDate}
+                            onChange={(e) => handleDateFilterChange('startDate', e.target.value)}
+                            className="w-full sm:w-40"
+                          />
+                        </div>
+                        
+                        <div className="flex flex-col gap-1">
+                          <Label className="text-xs text-muted-foreground">To Date</Label>
+                          <Input
+                            type="date"
+                            value={dateFilter.endDate}
+                            onChange={(e) => handleDateFilterChange('endDate', e.target.value)}
+                            className="w-full sm:w-40"
+                          />
+                        </div>
+
+                        {/* Specific Date Filter */}
+                        <div className="flex flex-col gap-1">
+                          <Label className="text-xs text-muted-foreground">Specific Date</Label>
+                          <Input
+                            type="date"
+                            value={dateFilter.selectedDate}
+                            onChange={(e) => handleDateFilterChange('selectedDate', e.target.value)}
+                            className="w-full sm:w-40"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Quick Filter Buttons */}
+                      <div className="flex flex-col gap-2">
+                        <div className="flex flex-wrap gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              const today = new Date().toISOString().split('T')[0]
+                              handleDateFilterChange('selectedDate', today)
+                            }}
+                            className="text-xs"
+                          >
+                            Today
+                          </Button>
+                          
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              const yesterday = new Date()
+                              yesterday.setDate(yesterday.getDate() - 1)
+                              const yesterdayStr = yesterday.toISOString().split('T')[0]
+                              handleDateFilterChange('selectedDate', yesterdayStr)
+                            }}
+                            className="text-xs"
+                          >
+                            Yesterday
+                          </Button>
+                          
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              const today = new Date()
+                              const weekAgo = new Date()
+                              weekAgo.setDate(today.getDate() - 7)
+                              handleDateFilterChange('startDate', weekAgo.toISOString().split('T')[0])
+                              handleDateFilterChange('endDate', today.toISOString().split('T')[0])
+                            }}
+                            className="text-xs"
+                          >
+                            Last 7 Days
+                          </Button>
+                          
+                          <Button
+                            variant={dateFilter.showOlder ? "default" : "outline"}
+                            size="sm"
+                            onClick={() => handleDateFilterChange('showOlder', !dateFilter.showOlder)}
+                            className="text-xs"
+                          >
+                            <CalendarDays className="w-3 h-3 mr-1" />
+                            Older (30d+)
+                          </Button>
+                        </div>
+                        
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={clearDateFilters}
+                          className="text-xs"
+                        >
+                          <X className="w-3 h-3 mr-1" />
+                          Clear All Filters
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    {/* Filter Results Summary */}
+                    <div className="flex justify-between items-center text-sm text-muted-foreground">
+                      <span>
+                        Showing {getFilteredBookings().length} of {allBookingRequests.length} bookings
+                        {(dateFilter.startDate || dateFilter.endDate || dateFilter.selectedDate || dateFilter.showOlder || currentStatusFilter !== 'all') && (
+                          <span className="ml-2 text-accent">
+                            (filtered)
+                          </span>
+                        )}
+                      </span>
+                      {(dateFilter.startDate || dateFilter.endDate || dateFilter.selectedDate || dateFilter.showOlder || currentStatusFilter !== 'all') && (
+                        <span className="flex items-center gap-1">
+                          <Filter className="w-3 h-3" />
+                          Active filters applied
+                        </span>
+                      )}
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {bookingRequests.map((booking) => (
+                    {getFilteredBookings().map((booking) => (
                       <div key={booking.id} className="flex flex-col sm:flex-row sm:items-start justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all gap-4">
                         <div className="flex-1 min-w-0">
                           <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
@@ -989,11 +1207,27 @@ export default function AdminPage() {
                         </div>
                       </div>
                     ))}
-                    {bookingRequests.length === 0 && (
+                    {getFilteredBookings().length === 0 && (
                       <div className="text-center py-8 text-muted-foreground">
                         <Calendar className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                        <p>No booking requests yet</p>
-                        <p className="text-sm">Requests will appear here when users submit the booking form</p>
+                        <p>No booking requests found</p>
+                        <p className="text-sm">
+                          {(dateFilter.startDate || dateFilter.endDate || dateFilter.selectedDate || dateFilter.showOlder || currentStatusFilter !== 'all') 
+                            ? "Try adjusting your filters to see more results"
+                            : "Requests will appear here when users submit the booking form"
+                          }
+                        </p>
+                        {(dateFilter.startDate || dateFilter.endDate || dateFilter.selectedDate || dateFilter.showOlder || currentStatusFilter !== 'all') && (
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            onClick={clearDateFilters}
+                            className="mt-3"
+                          >
+                            <X className="w-3 h-3 mr-1" />
+                            Clear All Filters
+                          </Button>
+                        )}
                       </div>
                     )}
                   </div>
