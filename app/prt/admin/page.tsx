@@ -1,0 +1,1502 @@
+"use client"
+
+import { useState, useEffect } from "react"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { Badge } from "@/components/ui/badge"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Separator } from "@/components/ui/separator"
+import { Switch } from "@/components/ui/switch"
+import { 
+  Users, 
+  Mail, 
+  FileText, 
+  Settings, 
+  Plus, 
+  Edit, 
+  Trash2, 
+  Eye, 
+  Download,
+  TrendingUp,
+  Calendar,
+  Send,
+  BarChart3,
+  Save,
+  X,
+  CheckCircle,
+  Monitor,
+  Loader2,
+  LogOut,
+  Quote,
+  Star,
+  Activity,
+  PieChart,
+  CalendarDays,
+  Filter
+} from "lucide-react"
+import { LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart as RechartsPieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts'
+import { supabaseNewsletterService, emailTemplates, type NewsletterEmail } from "@/lib/supabase-newsletter-service"
+import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
+import { supabaseBookingService, type BookingRequest } from "@/lib/supabase-booking-service"
+import { authService, type AuthUser } from "@/lib/auth-service"
+import { LoginForm } from "@/components/login-form"
+import { AdminSocialLinks } from "@/components/admin-social-links"
+import { AdminTestimonials } from "@/components/admin-testimonials"
+import { supabaseTestimonialService } from "@/lib/supabase-testimonial-service"
+import dynamic from 'next/dynamic'
+
+// Dynamically import the markdown editor to avoid SSR issues
+const MDEditor = dynamic(
+  () => import('@uiw/react-md-editor').then((mod) => mod.default),
+  { ssr: false }
+)
+
+interface NewsletterSubscription {
+  id: string
+  email: string
+  preferences: {
+    weeklyInsights: boolean
+    monthlyHoroscope: boolean
+    eventUpdates: boolean
+    blogUpdates: boolean
+  }
+  subscribed_at: string
+  active: boolean
+  created_at: string
+  updated_at: string
+}
+
+interface AdminStats {
+  totalSubscribers: number
+  totalPosts: number
+  publishedPosts: number
+  draftPosts: number
+  monthlySubscribers: number
+  weeklyViews: number
+  totalBookings: number
+  pendingBookings: number
+  totalTestimonials: number
+  activeTestimonials: number
+  averageRating: number
+}
+
+export default function AdminPage() {
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const [subscriptions, setSubscriptions] = useState<NewsletterSubscription[]>([])
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
+  const [bookingRequests, setBookingRequests] = useState<BookingRequest[]>([])
+  const [allBookingRequests, setAllBookingRequests] = useState<BookingRequest[]>([]) // Store original data
+  const [loading, setLoading] = useState(false)
+  const [stats, setStats] = useState<AdminStats>({
+    totalSubscribers: 0,
+    totalPosts: 0,
+    publishedPosts: 0,
+    draftPosts: 0,
+    monthlySubscribers: 0,
+    weeklyViews: 1247,
+    totalBookings: 0,
+    pendingBookings: 0,
+    totalTestimonials: 0,
+    activeTestimonials: 0,
+    averageRating: 0
+  })
+
+  // Editor state
+  const [isEditorOpen, setIsEditorOpen] = useState(false)
+  const [editingPost, setEditingPost] = useState<BlogPost | null>(null)
+  const [editorData, setEditorData] = useState({
+    title: "",
+    excerpt: "",
+    content: "",
+    category: "",
+    tags: "",
+    featured: false,
+    status: "draft" as 'draft' | 'published'
+  })
+
+  // Newsletter email state
+  const [emailForm, setEmailForm] = useState({
+    subject: "",
+    content: "",
+    type: "weekly-insights" as NewsletterEmail['type']
+  })
+
+  // Date filter state for bookings
+  const [dateFilter, setDateFilter] = useState({
+    startDate: "",
+    endDate: "",
+    selectedDate: "",
+    showOlder: false
+  })
+
+  useEffect(() => {
+    checkAuthState()
+  }, [])
+
+  useEffect(() => {
+    if (user) {
+      loadData()
+    }
+  }, [user])
+
+  const checkAuthState = async () => {
+    setIsLoading(true)
+    try {
+      const currentUser = await authService.getCurrentUser()
+      setUser(currentUser)
+    } catch (error) {
+      console.error('Error checking auth state:', error)
+      setUser(null)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const loadData = async () => {
+    setLoading(true)
+    try {
+      // Load newsletter subscriptions using Supabase service
+      const newsletterStats = await supabaseNewsletterService.getStats()
+      const allSubscriptions = await supabaseNewsletterService.getAllSubscriptions()
+      setSubscriptions(allSubscriptions)
+
+      // Load blog posts using Supabase blog service
+      const allPosts = await supabaseBlogService.getAllPosts()
+      setBlogPosts(allPosts)
+
+      // Load booking requests using Supabase booking service
+      const allBookings = await supabaseBookingService.getAllBookings()
+      setAllBookingRequests(allBookings) // Store original data
+      setBookingRequests(allBookings) // Set display data
+
+      // Update stats with service data
+      const blogStats = await supabaseBlogService.getStats()
+      const bookingStats = await supabaseBookingService.getStats()
+      const testimonialStats = await supabaseTestimonialService.getStats()
+      setStats({
+        totalSubscribers: newsletterStats.active,
+        totalPosts: blogStats.total,
+        publishedPosts: blogStats.published,
+        draftPosts: blogStats.drafts,
+        monthlySubscribers: newsletterStats.monthlyGrowth,
+        weeklyViews: 1247,
+        totalBookings: bookingStats.total,
+        pendingBookings: bookingStats.pending,
+        totalTestimonials: testimonialStats.total,
+        activeTestimonials: testimonialStats.active,
+        averageRating: testimonialStats.averageRating
+      })
+    } catch (error) {
+      console.error('Error loading data:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleLogin = (loggedInUser: AuthUser) => {
+    setUser(loggedInUser)
+  }
+
+  const handleLoginError = (error: string) => {
+    console.error('Login error:', error)
+  }
+
+  const handleLogout = async () => {
+    try {
+      await authService.signOut()
+      setUser(null)
+    } catch (error) {
+      console.error('Logout error:', error)
+    }
+  }
+
+  const openNewPostEditor = () => {
+    setEditingPost(null)
+    setEditorData({
+      title: "",
+      excerpt: "",
+      content: "",
+      category: "",
+      tags: "",
+      featured: false,
+      status: "draft"
+    })
+    setIsEditorOpen(true)
+  }
+
+  const handleEditPost = (post: BlogPost) => {
+    setEditingPost(post)
+    setEditorData({
+      title: post.title,
+      excerpt: post.excerpt,
+      content: post.content,
+      category: post.category,
+      tags: post.tags.join(', '),
+      featured: post.featured,
+      status: post.status
+    })
+    setIsEditorOpen(true)
+  }
+
+  const handleViewPost = (post: BlogPost) => {
+    // Open blog post in new tab
+    window.open(`/blog/${post.id}`, '_blank')
+  }
+
+  const handleDeletePost = async (postId: string) => {
+    if (!confirm('Are you sure you want to delete this post?')) return
+
+    setLoading(true)
+    try {
+      const success = await supabaseBlogService.deletePost(postId)
+      if (success) {
+        setBlogPosts(prev => prev.filter(post => post.id !== postId))
+        await loadData() // Refresh stats
+      }
+    } catch (error) {
+      console.error('Error deleting post:', error)
+      alert('Error deleting post. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleSavePost = async () => {
+    if (!editorData.title || !editorData.content || !editorData.category) {
+      alert("Please fill in all required fields (Title, Content, Category)")
+      return
+    }
+
+    setLoading(true)
+    try {
+      const postData = {
+        title: editorData.title,
+        excerpt: editorData.excerpt,
+        content: editorData.content,
+        category: editorData.category,
+        tags: editorData.tags.split(',').map(tag => tag.trim()).filter(Boolean),
+        featured: editorData.featured,
+        status: editorData.status,
+        author: 'Allegra',
+        read_time: supabaseBlogService.calculateReadTime(editorData.content)
+      }
+
+      let result: BlogPost | null = null
+      if (editingPost) {
+        // Update existing post
+        result = await supabaseBlogService.updatePost(editingPost.id, postData)
+        if (result) {
+          setBlogPosts(prev => prev.map(post => post.id === editingPost.id ? result! : post))
+          console.log('Post updated successfully:', result)
+        }
+      } else {
+        // Create new post with custom slug
+        const slug = supabaseBlogService.generateSlug(editorData.title)
+        result = await supabaseBlogService.createPost({
+          ...postData,
+          id: slug
+        })
+        if (result) {
+          setBlogPosts(prev => [result!, ...prev])
+          console.log('Post created successfully:', result)
+        }
+      }
+
+      if (result) {
+        setIsEditorOpen(false)
+        setEditingPost(null)
+        setEditorData({
+          title: "",
+          excerpt: "",
+          content: "",
+          category: "",
+          tags: "",
+          featured: false,
+          status: "draft"
+        })
+        
+        // Refresh stats
+        await loadData()
+        alert(`Post ${editingPost ? 'updated' : 'created'} successfully!`)
+      } else {
+        throw new Error('No result returned from save operation')
+      }
+    } catch (error) {
+      console.error('Error saving post:', error)
+      alert(`Error saving post: ${error instanceof Error ? error.message : 'Unknown error'}. Please check the console for details.`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const exportSubscribers = () => {
+    const csvContent = [
+      "Email,Weekly Insights,Monthly Horoscope,Event Updates,Blog Updates,Subscribed At",
+      ...subscriptions.map(sub => 
+        `${sub.email},${sub.preferences.weeklyInsights},${sub.preferences.monthlyHoroscope},${sub.preferences.eventUpdates},${sub.preferences.blogUpdates},${sub.subscribed_at}`
+      )
+    ].join('\n')
+
+    const blob = new Blob([csvContent], { type: 'text/csv' })
+    const url = window.URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'newsletter-subscribers.csv'
+    a.click()
+    window.URL.revokeObjectURL(url)
+  }
+
+  // Booking management functions
+  const handleUpdateBookingStatus = async (bookingId: string, newStatus: BookingRequest['status']) => {
+    try {
+      setLoading(true)
+      const updatedBooking = await supabaseBookingService.updateBookingStatus(bookingId, newStatus)
+      
+      if (updatedBooking) {
+        // Update both the original data and display data
+        setAllBookingRequests(prev => 
+          prev.map(booking => 
+            booking.id === bookingId ? updatedBooking : booking
+          )
+        )
+        setBookingRequests(prev => 
+          prev.map(booking => 
+            booking.id === bookingId ? updatedBooking : booking
+          )
+        )
+
+        // Refresh stats to update counts
+        const bookingStats = await supabaseBookingService.getStats()
+        setStats(prev => ({
+          ...prev,
+          totalBookings: bookingStats.total,
+          pendingBookings: bookingStats.pending
+        }))
+
+        console.log('Booking status updated successfully:', updatedBooking)
+      }
+    } catch (error) {
+      console.error('Error updating booking status:', error)
+      alert(`Error updating booking status: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleDeleteBooking = async (bookingId: string) => {
+    if (!confirm('Are you sure you want to delete this booking request? This action cannot be undone.')) {
+      return
+    }
+
+    try {
+      setLoading(true)
+      const success = await supabaseBookingService.deleteBooking(bookingId)
+      
+      if (success) {
+        // Remove the booking from both original data and display data
+        setAllBookingRequests(prev => prev.filter(booking => booking.id !== bookingId))
+        setBookingRequests(prev => prev.filter(booking => booking.id !== bookingId))
+
+        // Refresh stats to update counts
+        const bookingStats = await supabaseBookingService.getStats()
+        setStats(prev => ({
+          ...prev,
+          totalBookings: bookingStats.total,
+          pendingBookings: bookingStats.pending
+        }))
+
+        console.log('Booking deleted successfully')
+      }
+    } catch (error) {
+      console.error('Error deleting booking:', error)
+      alert(`Error deleting booking: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Newsletter subscriber management functions
+  const handleDeleteSubscriber = async (email: string) => {
+    if (!confirm('Are you sure you want to delete this subscriber? This action cannot be undone.')) {
+      return
+    }
+
+    try {
+      setLoading(true)
+      const success = await supabaseNewsletterService.deleteSubscriber(email)
+      
+      if (success) {
+        // Remove the subscriber from local state
+        setSubscriptions(prev => prev.filter(sub => sub.email !== email))
+
+        // Refresh stats to update counts
+        const newsletterStats = await supabaseNewsletterService.getStats()
+        setStats(prev => ({
+          ...prev,
+          totalSubscribers: newsletterStats.active,
+          monthlySubscribers: newsletterStats.monthlyGrowth
+        }))
+
+        console.log('Subscriber deleted successfully')
+      }
+    } catch (error) {
+      console.error('Error deleting subscriber:', error)
+      alert(`Error deleting subscriber: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Testimonial stats update handler
+  const handleTestimonialStatsUpdate = async () => {
+    try {
+      const testimonialStats = await supabaseTestimonialService.getStats()
+      setStats(prev => ({
+        ...prev,
+        totalTestimonials: testimonialStats.total,
+        activeTestimonials: testimonialStats.active,
+        averageRating: testimonialStats.averageRating
+      }))
+    } catch (error) {
+      console.error('Error updating testimonial stats:', error)
+    }
+  }
+
+  // Date filtering functions for bookings
+  const [currentStatusFilter, setCurrentStatusFilter] = useState('all')
+  
+  const filterBookingsByDate = (bookings: BookingRequest[]) => {
+    let filtered = [...bookings]
+
+    // Apply date range filter
+    if (dateFilter.startDate && dateFilter.endDate) {
+      const startDate = new Date(dateFilter.startDate)
+      const endDate = new Date(dateFilter.endDate)
+      endDate.setHours(23, 59, 59, 999) // Include the entire end date
+      
+      filtered = filtered.filter(booking => {
+        const bookingDate = new Date(booking.created_at)
+        return bookingDate >= startDate && bookingDate <= endDate
+      })
+    }
+
+    // Apply specific date filter
+    if (dateFilter.selectedDate) {
+      const selectedDate = new Date(dateFilter.selectedDate)
+      filtered = filtered.filter(booking => {
+        const bookingDate = new Date(booking.created_at)
+        return bookingDate.toDateString() === selectedDate.toDateString()
+      })
+    }
+
+    // Apply "show older" filter (older than 30 days)
+    if (dateFilter.showOlder) {
+      const thirtyDaysAgo = new Date()
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
+      
+      filtered = filtered.filter(booking => {
+        const bookingDate = new Date(booking.created_at)
+        return bookingDate < thirtyDaysAgo
+      })
+    }
+
+    return filtered
+  }
+
+  const handleDateFilterChange = (field: keyof typeof dateFilter, value: string | boolean) => {
+    const newFilter = { ...dateFilter, [field]: value }
+    
+    // Clear conflicting filters
+    if (field === 'selectedDate' && value) {
+      newFilter.startDate = ""
+      newFilter.endDate = ""
+      newFilter.showOlder = false
+    } else if ((field === 'startDate' || field === 'endDate') && value) {
+      newFilter.selectedDate = ""
+      newFilter.showOlder = false
+    } else if (field === 'showOlder' && value) {
+      newFilter.startDate = ""
+      newFilter.endDate = ""
+      newFilter.selectedDate = ""
+    }
+    
+    setDateFilter(newFilter)
+  }
+
+  const clearDateFilters = () => {
+    setDateFilter({
+      startDate: "",
+      endDate: "",
+      selectedDate: "",
+      showOlder: false
+    })
+    setCurrentStatusFilter('all')
+  }
+
+  // Get filtered bookings
+  const getFilteredBookings = () => {
+    let filtered = [...allBookingRequests]
+    
+    // Apply status filter first
+    if (currentStatusFilter !== 'all') {
+      filtered = filtered.filter(booking => booking.status === currentStatusFilter)
+    }
+    
+    // Apply date filters
+    filtered = filterBookingsByDate(filtered)
+    
+    return filtered
+  }
+
+  const handleToggleSubscriberStatus = async (email: string, currentActive: boolean) => {
+    try {
+      setLoading(true)
+      
+      let updatedSubscriber = null
+      if (currentActive) {
+        updatedSubscriber = await supabaseNewsletterService.deactivateSubscriber(email)
+      } else {
+        updatedSubscriber = await supabaseNewsletterService.reactivateSubscriber(email)
+      }
+      
+      if (updatedSubscriber) {
+        // Update the subscriber in local state
+        setSubscriptions(prev => 
+          prev.map(sub => 
+            sub.email === email ? updatedSubscriber! : sub
+          )
+        )
+
+        // Refresh stats
+        const newsletterStats = await supabaseNewsletterService.getStats()
+        setStats(prev => ({
+          ...prev,
+          totalSubscribers: newsletterStats.active,
+          monthlySubscribers: newsletterStats.monthlyGrowth
+        }))
+
+        console.log(`Subscriber ${currentActive ? 'deactivated' : 'reactivated'} successfully`)
+      }
+    } catch (error) {
+      console.error('Error toggling subscriber status:', error)
+      alert(`Error updating subscriber: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Show loading while checking authentication
+  if (isLoading) {
+    return (
+      <div className="min-h-screen glass-effect flex items-center justify-center">
+        <Card className="w-full max-w-md glass-effect">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-center space-x-2">
+              <Loader2 className="w-6 h-6 animate-spin" />
+              <span>Loading...</span>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    )
+  }
+
+  // Show login form if not authenticated
+  if (!user) {
+    return <LoginForm onLogin={handleLogin} onError={handleLoginError} />
+  }
+
+  return (
+    <>
+      <div className="min-h-screen glass-effect">
+        <div className="container mx-auto px-4 py-12 relative z-10">
+          {/* Header */}
+          <div className="flex justify-between items-center mb-8">
+            <div>
+              <h1 className="text-3xl font-playfair font-bold text-foreground">Admin Dashboard</h1>
+              <p className="text-muted-foreground">Welcome back, {user.email}</p>
+            </div>
+            <Button 
+              onClick={handleLogout} 
+              variant="outline"
+              className="glass-effect"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Logout
+            </Button>
+          </div>
+
+          {/* Modern Dashboard with Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            {/* Key Metrics Cards */}
+            <div className="lg:col-span-1 grid grid-cols-1 gap-4">
+              <Card className="glass-effect">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Total Subscribers</p>
+                      <p className="text-3xl font-bold text-foreground">{stats.totalSubscribers}</p>
+                      <p className="text-xs text-accent mt-1">Active newsletter subscribers</p>
+                    </div>
+                    <div className="p-3 bg-accent/10 rounded-full">
+                      <Users className="w-8 h-8 text-accent" />
+                    </div>
+                  </div>
+                  <div className="w-full bg-secondary/20 rounded-full h-2">
+                    <div 
+                      className="bg-accent h-2 rounded-full transition-all duration-1000" 
+                      style={{width: `${Math.min((stats.totalSubscribers / 100) * 100, 100)}%`}}
+                    ></div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="glass-effect">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Total Bookings</p>
+                      <p className="text-3xl font-bold text-foreground">{stats.totalBookings}</p>
+                      <p className="text-xs text-accent mt-1">{stats.pendingBookings} pending requests</p>
+                    </div>
+                    <div className="p-3 bg-accent/10 rounded-full">
+                      <Calendar className="w-8 h-8 text-accent" />
+                    </div>
+                  </div>
+                  <div className="w-full bg-secondary/20 rounded-full h-2">
+                    <div 
+                      className="bg-accent h-2 rounded-full transition-all duration-1000" 
+                      style={{width: `${Math.min((stats.totalBookings / 50) * 100, 100)}%`}}
+                    ></div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="glass-effect">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Average Rating</p>
+                      <p className="text-3xl font-bold text-foreground">{stats.averageRating.toFixed(1)}★</p>
+                      <p className="text-xs text-accent mt-1">{stats.activeTestimonials} testimonials</p>
+                    </div>
+                    <div className="p-3 bg-accent/10 rounded-full">
+                      <Star className="w-8 h-8 text-accent" />
+                    </div>
+                  </div>
+                  <div className="flex gap-1">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star 
+                        key={star} 
+                        className={`w-4 h-4 ${star <= stats.averageRating ? 'text-accent fill-accent' : 'text-muted-foreground'}`} 
+                      />
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Activity Chart */}
+            <Card className="lg:col-span-1 glass-effect">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <Activity className="w-5 h-5 text-accent" />
+                  Activity Overview
+                </CardTitle>
+                <CardDescription>Monthly activity trends</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ResponsiveContainer width="100%" height={300}>
+                  <AreaChart data={[
+                    { month: 'Jan', subscribers: 15, bookings: 8, posts: 3 },
+                    { month: 'Feb', subscribers: 28, bookings: 12, posts: 5 },
+                    { month: 'Mar', subscribers: 45, bookings: 18, posts: 7 },
+                    { month: 'Apr', subscribers: 62, bookings: 25, posts: 9 },
+                    { month: 'May', subscribers: stats.totalSubscribers, bookings: stats.totalBookings, posts: stats.publishedPosts },
+                  ]}>
+                    <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
+                    <XAxis dataKey="month" className="text-xs" />
+                    <YAxis className="text-xs" />
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: 'hsl(var(--card))', 
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: '8px'
+                      }} 
+                    />
+                    <Area 
+                      type="monotone" 
+                      dataKey="subscribers" 
+                      stackId="1" 
+                      stroke="hsl(var(--accent))" 
+                      fill="hsl(var(--accent))" 
+                      fillOpacity={0.6}
+                      name="Subscribers"
+                    />
+                    <Area 
+                      type="monotone" 
+                      dataKey="bookings" 
+                      stackId="1" 
+                      stroke="hsl(var(--primary))" 
+                      fill="hsl(var(--primary))" 
+                      fillOpacity={0.4}
+                      name="Bookings"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+
+            {/* Content Distribution */}
+            <Card className="lg:col-span-1 glass-effect">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <PieChart className="w-5 h-5 text-accent" />
+                  Content Distribution
+                </CardTitle>
+                <CardDescription>Posts by category and status</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-4 mb-6">
+                  <div className="text-center p-4 bg-accent/5 rounded-lg">
+                    <div className="text-2xl font-bold text-foreground">{stats.publishedPosts}</div>
+                    <div className="text-sm text-muted-foreground">Published</div>
+                  </div>
+                  <div className="text-center p-4 bg-secondary/20 rounded-lg">
+                    <div className="text-2xl font-bold text-foreground">{stats.draftPosts}</div>
+                    <div className="text-sm text-muted-foreground">Drafts</div>
+                  </div>
+                </div>
+                <ResponsiveContainer width="100%" height={180}>
+                  <RechartsPieChart>
+                    <Pie
+                      data={[
+                        { name: 'Published', value: stats.publishedPosts, fill: 'hsl(var(--accent))' },
+                        { name: 'Drafts', value: stats.draftPosts, fill: 'hsl(var(--muted))' },
+                      ]}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={40}
+                      outerRadius={70}
+                      paddingAngle={5}
+                      dataKey="value"
+                    >
+                      {[
+                        { name: 'Published', value: stats.publishedPosts, fill: 'hsl(var(--accent))' },
+                        { name: 'Drafts', value: stats.draftPosts, fill: 'hsl(var(--muted))' },
+                      ].map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.fill} />
+                      ))}
+                    </Pie>
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: 'hsl(var(--card))', 
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: '8px'
+                      }} 
+                    />
+                  </RechartsPieChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Additional Metrics Row */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <Card className="glass-effect">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-accent/10 rounded-lg">
+                    <FileText className="w-5 h-5 text-accent" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Total Posts</p>
+                    <p className="text-xl font-bold text-foreground">{stats.publishedPosts + stats.draftPosts}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="glass-effect">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-accent/10 rounded-lg">
+                    <Quote className="w-5 h-5 text-accent" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Testimonials</p>
+                    <p className="text-xl font-bold text-foreground">{stats.activeTestimonials}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="glass-effect">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-accent/10 rounded-lg">
+                    <Monitor className="w-5 h-5 text-accent" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Pending</p>
+                    <p className="text-xl font-bold text-foreground">{stats.pendingBookings}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="glass-effect">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-accent/10 rounded-lg">
+                    <BarChart3 className="w-5 h-5 text-accent" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">This Month</p>
+                    <p className="text-xl font-bold text-foreground">+{Math.floor(stats.totalSubscribers * 0.15)}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Main Content Tabs */}
+          <Tabs defaultValue="subscribers" className="space-y-8">
+            {/* Modern Navigation */}
+            <div className="w-full">
+              <div className="border-b border-border/10 bg-card/30 rounded-t-2xl glass-effect">
+                <nav className="px-2 sm:px-6 py-2" aria-label="Admin Navigation">
+                  <TabsList className="bg-transparent h-auto p-0 gap-1 sm:gap-2 w-full justify-start overflow-x-auto">
+                    <TabsTrigger 
+                      value="subscribers" 
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
+                    >
+                      <Mail className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Newsletter</span>
+                      <span className="sm:hidden">Mail</span>
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="bookings"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
+                    >
+                      <Calendar className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Bookings</span>
+                      <span className="sm:hidden">Book</span>
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="blog"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
+                    >
+                      <FileText className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Blog Posts</span>
+                      <span className="sm:hidden">Blog</span>
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="testimonials"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
+                    >
+                      <Quote className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Testimonials</span>
+                      <span className="sm:hidden">Test</span>
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="settings"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
+                    >
+                      <Settings className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Settings</span>
+                      <span className="sm:hidden">Set</span>
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                  </TabsList>
+                </nav>
+              </div>
+            </div>
+
+            {/* Newsletter Subscribers Tab */}
+            <TabsContent value="subscribers" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-3 sm:p-6">
+                <Card className="glass-effect border-0 shadow-lg">
+                  <CardHeader>
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                      <div>
+                        <CardTitle className="text-foreground">Newsletter Subscribers</CardTitle>
+                        <CardDescription>Manage your email subscribers and their preferences</CardDescription>
+                      </div>
+                      <Button onClick={exportSubscribers} variant="outline" className="glass-effect hover:bg-accent/20 w-full sm:w-auto">
+                        <Download className="w-4 h-4 mr-2" />
+                        Export CSV
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                  <div className="space-y-4">
+                    {subscriptions.map((subscription, index) => (
+                      <div key={index} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all gap-4">
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-foreground break-all">{subscription.email}</p>
+                          <p className="text-sm text-muted-foreground">
+                            Subscribed: {new Date(subscription.subscribed_at).toLocaleDateString()}
+                          </p>
+                          <div className="flex flex-wrap gap-2 mt-2">
+                            {subscription.preferences.weeklyInsights && (
+                              <Badge variant="secondary" className="text-xs">Weekly Insights</Badge>
+                            )}
+                            {subscription.preferences.monthlyHoroscope && (
+                              <Badge variant="secondary" className="text-xs">Monthly Horoscope</Badge>
+                            )}
+                            {subscription.preferences.blogUpdates && (
+                              <Badge variant="secondary" className="text-xs">Blog Updates</Badge>
+                            )}
+                            {subscription.preferences.eventUpdates && (
+                              <Badge variant="secondary" className="text-xs">Event Updates</Badge>
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex gap-2 flex-shrink-0">
+                          <Button 
+                            variant="ghost" 
+                            size="sm"
+                            onClick={() => handleToggleSubscriberStatus(subscription.email, subscription.active)}
+                            className={`transition-all ${subscription.active ? 'text-destructive hover:text-destructive' : 'text-accent hover:text-accent'}`}
+                            title={subscription.active ? "Deactivate subscriber" : "Reactivate subscriber"}
+                          >
+                            {subscription.active ? <X className="w-4 h-4" /> : <CheckCircle className="w-4 h-4" />}
+                          </Button>
+                          <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive hover:bg-destructive/20 transition-all"
+                            onClick={() => handleDeleteSubscriber(subscription.email)}
+                            title="Delete subscriber"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                    
+                    {subscriptions.length === 0 && (
+                      <div className="text-center py-12 text-muted-foreground">
+                        <Mail className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                        <p className="text-lg font-medium mb-2">No subscribers yet</p>
+                        <p className="text-sm">Newsletter signup is available on the blog page</p>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+              </div>
+            </TabsContent>
+
+            {/* Booking Requests Tab */}
+            <TabsContent value="bookings" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-3 sm:p-6">
+                <Card className="glass-effect border-0 shadow-lg">
+                <CardHeader>
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                      <div>
+                        <CardTitle className="text-foreground">Session Booking Requests</CardTitle>
+                        <CardDescription>Manage booking requests from your website</CardDescription>
+                      </div>
+                    </div>
+                    
+                    {/* Filters Section */}
+                    <div className="flex flex-col lg:flex-row gap-4 p-4 bg-accent/5 rounded-lg border border-border/10">
+                      <div className="flex flex-col sm:flex-row gap-3 flex-1">
+                        {/* Status Filter */}
+                        <div className="flex flex-col gap-1">
+                          <Label className="text-xs text-muted-foreground">Status</Label>
+                          <Select value={currentStatusFilter} onValueChange={(value) => {
+                            setCurrentStatusFilter(value)
+                          }}>
+                            <SelectTrigger className="w-full sm:w-32">
+                              <SelectValue placeholder="Status" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="all">All Status</SelectItem>
+                              <SelectItem value="pending">Pending</SelectItem>
+                              <SelectItem value="confirmed">Confirmed</SelectItem>
+                              <SelectItem value="completed">Completed</SelectItem>
+                              <SelectItem value="cancelled">Cancelled</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        {/* Date Range Filter */}
+                        <div className="flex flex-col gap-1">
+                          <Label className="text-xs text-muted-foreground">From Date</Label>
+                          <Input
+                            type="date"
+                            value={dateFilter.startDate}
+                            onChange={(e) => handleDateFilterChange('startDate', e.target.value)}
+                            className="w-full sm:w-40"
+                          />
+                        </div>
+                        
+                        <div className="flex flex-col gap-1">
+                          <Label className="text-xs text-muted-foreground">To Date</Label>
+                          <Input
+                            type="date"
+                            value={dateFilter.endDate}
+                            onChange={(e) => handleDateFilterChange('endDate', e.target.value)}
+                            className="w-full sm:w-40"
+                          />
+                        </div>
+
+                        {/* Specific Date Filter */}
+                        <div className="flex flex-col gap-1">
+                          <Label className="text-xs text-muted-foreground">Specific Date</Label>
+                          <Input
+                            type="date"
+                            value={dateFilter.selectedDate}
+                            onChange={(e) => handleDateFilterChange('selectedDate', e.target.value)}
+                            className="w-full sm:w-40"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Quick Filter Buttons */}
+                      <div className="flex flex-col gap-2">
+                        <div className="flex flex-wrap gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              const today = new Date().toISOString().split('T')[0]
+                              handleDateFilterChange('selectedDate', today)
+                            }}
+                            className="text-xs"
+                          >
+                            Today
+                          </Button>
+                          
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              const yesterday = new Date()
+                              yesterday.setDate(yesterday.getDate() - 1)
+                              const yesterdayStr = yesterday.toISOString().split('T')[0]
+                              handleDateFilterChange('selectedDate', yesterdayStr)
+                            }}
+                            className="text-xs"
+                          >
+                            Yesterday
+                          </Button>
+                          
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              const today = new Date()
+                              const weekAgo = new Date()
+                              weekAgo.setDate(today.getDate() - 7)
+                              handleDateFilterChange('startDate', weekAgo.toISOString().split('T')[0])
+                              handleDateFilterChange('endDate', today.toISOString().split('T')[0])
+                            }}
+                            className="text-xs"
+                          >
+                            Last 7 Days
+                          </Button>
+                          
+                          <Button
+                            variant={dateFilter.showOlder ? "default" : "outline"}
+                            size="sm"
+                            onClick={() => handleDateFilterChange('showOlder', !dateFilter.showOlder)}
+                            className="text-xs"
+                          >
+                            <CalendarDays className="w-3 h-3 mr-1" />
+                            Older (30d+)
+                          </Button>
+                        </div>
+                        
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={clearDateFilters}
+                          className="text-xs"
+                        >
+                          <X className="w-3 h-3 mr-1" />
+                          Clear All Filters
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    {/* Filter Results Summary */}
+                    <div className="flex justify-between items-center text-sm text-muted-foreground">
+                      <span>
+                        Showing {getFilteredBookings().length} of {allBookingRequests.length} bookings
+                        {(dateFilter.startDate || dateFilter.endDate || dateFilter.selectedDate || dateFilter.showOlder || currentStatusFilter !== 'all') && (
+                          <span className="ml-2 text-accent">
+                            (filtered)
+                          </span>
+                        )}
+                      </span>
+                      {(dateFilter.startDate || dateFilter.endDate || dateFilter.selectedDate || dateFilter.showOlder || currentStatusFilter !== 'all') && (
+                        <span className="flex items-center gap-1">
+                          <Filter className="w-3 h-3" />
+                          Active filters applied
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {getFilteredBookings().map((booking) => (
+                      <div key={booking.id} className="flex flex-col sm:flex-row sm:items-start justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all gap-4">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
+                            <p className="font-medium text-foreground break-all">{booking.name}</p>
+                            <Badge variant={
+                              booking.status === 'pending' ? 'secondary' :
+                              booking.status === 'confirmed' ? 'default' :
+                              booking.status === 'completed' ? 'outline' : 'destructive'
+                            } className="w-fit">
+                              {booking.status}
+                            </Badge>
+                          </div>
+                          <p className="text-sm text-muted-foreground break-all">{booking.email}</p>
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-2 text-xs text-muted-foreground">
+                            <span>Session: {booking.session_type}</span>
+                            {booking.preferred_date && <span>Date: {new Date(booking.preferred_date).toLocaleDateString()}</span>}
+                            {booking.preferred_time && <span>Time: {booking.preferred_time}</span>}
+                            <span>Requested: {new Date(booking.created_at).toLocaleDateString()}</span>
+                          </div>
+                          {booking.intention && (
+                            <p className="text-sm text-muted-foreground mt-2 italic break-words">"{booking.intention}"</p>
+                          )}
+                          {booking.notes && (
+                            <p className="text-sm text-foreground mt-2 bg-accent/10 p-2 rounded break-words">
+                              <strong>Admin Notes:</strong> {booking.notes}
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex flex-col sm:flex-row gap-2 flex-shrink-0">
+                          <Select
+                            value={booking.status}
+                            onValueChange={(newStatus) => handleUpdateBookingStatus(booking.id, newStatus as any)}
+                          >
+                            <SelectTrigger className="w-full sm:w-32">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="pending">Pending</SelectItem>
+                              <SelectItem value="confirmed">Confirmed</SelectItem>
+                              <SelectItem value="completed">Completed</SelectItem>
+                              <SelectItem value="cancelled">Cancelled</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleDeleteBooking(booking.id)}
+                            className="hover:bg-destructive hover:text-destructive-foreground w-full sm:w-auto"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                    {getFilteredBookings().length === 0 && (
+                      <div className="text-center py-8 text-muted-foreground">
+                        <Calendar className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                        <p>No booking requests found</p>
+                        <p className="text-sm">
+                          {(dateFilter.startDate || dateFilter.endDate || dateFilter.selectedDate || dateFilter.showOlder || currentStatusFilter !== 'all') 
+                            ? "Try adjusting your filters to see more results"
+                            : "Requests will appear here when users submit the booking form"
+                          }
+                        </p>
+                        {(dateFilter.startDate || dateFilter.endDate || dateFilter.selectedDate || dateFilter.showOlder || currentStatusFilter !== 'all') && (
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            onClick={clearDateFilters}
+                            className="mt-3"
+                          >
+                            <X className="w-3 h-3 mr-1" />
+                            Clear All Filters
+                          </Button>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+              </div>
+            </TabsContent>
+
+            {/* Blog Posts Tab */}
+            <TabsContent value="blog" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-3 sm:p-6">
+                <Card className="glass-effect border-0 shadow-lg">
+                <CardHeader>
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                    <div>
+                      <CardTitle className="text-foreground">Blog Posts</CardTitle>
+                      <CardDescription>Manage your blog content and create new posts</CardDescription>
+                    </div>
+                    <Button 
+                      onClick={openNewPostEditor}
+                      className="bg-accent hover:bg-accent/90 transition-all w-full sm:w-auto"
+                    >
+                      <Plus className="w-4 h-4 mr-2" />
+                      New Post
+                    </Button>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {blogPosts.map((post) => (
+                      <div key={post.id} className="flex flex-col sm:flex-row sm:items-center gap-4 p-3 sm:p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
+                            <h3 className="font-medium text-foreground break-words">{post.title}</h3>
+                            <div className="flex gap-2">
+                              <Badge variant={post.status === 'published' ? 'default' : 'secondary'}>
+                                {post.status}
+                              </Badge>
+                              {post.featured && (
+                                <Badge variant="outline" className="border-accent text-accent">Featured</Badge>
+                              )}
+                            </div>
+                          </div>
+                          <p className="text-sm text-muted-foreground mb-2 break-words">{post.excerpt}</p>
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs text-muted-foreground">
+                            <span className="break-words">{post.category}</span>
+                            <span>{post.read_time} min read</span>
+                            <span className="break-words">{post.published_at ? new Date(post.published_at).toLocaleDateString() : 'Not published'}</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 flex-shrink-0">
+                          <Button 
+                            variant="ghost" 
+                            size="sm"
+                            onClick={() => handleEditPost(post)}
+                            className="hover:bg-accent/20 hover:text-accent transition-all"
+                            title="Edit post"
+                          >
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                          <Button 
+                            variant="ghost" 
+                            size="sm"
+                            onClick={() => handleViewPost(post)}
+                            className="hover:bg-accent/20 hover:text-accent transition-all"
+                            title="View post"
+                          >
+                            <Eye className="w-4 h-4" />
+                          </Button>
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            onClick={() => handleDeletePost(post.id)}
+                            className="text-destructive hover:text-destructive hover:bg-destructive/20 transition-all"
+                            title="Delete post"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+
+                    {blogPosts.length === 0 && (
+                      <div className="text-center py-12 text-muted-foreground">
+                        <FileText className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                        <p className="text-lg font-medium mb-2">No blog posts yet</p>
+                        <p className="text-sm">Create your first post to get started</p>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+              </div>
+            </TabsContent>
+
+            {/* Testimonials Tab */}
+            <TabsContent value="testimonials" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-3 sm:p-6">
+                <AdminTestimonials onStatsUpdate={handleTestimonialStatsUpdate} />
+              </div>
+            </TabsContent>
+
+            {/* Settings Tab */}
+            <TabsContent value="settings" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-3 sm:p-6">
+              <div className="grid gap-6 md:grid-cols-2">
+                <Card className="glass-effect">
+                  <CardHeader>
+                    <CardTitle className="text-foreground">Email Settings</CardTitle>
+                    <CardDescription>Configure newsletter and contact email settings</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label htmlFor="sender-email">Sender Email</Label>
+                      <Input id="sender-email" defaultValue="hello@allegrajourneys.com" className="glass-effect" />
+                    </div>
+                    <div>
+                      <Label htmlFor="reply-email">Reply-To Email</Label>
+                      <Input id="reply-email" defaultValue="hello@allegrajourneys.com" className="glass-effect" />
+                    </div>
+                    <Button className="bg-accent hover:bg-accent/90">
+                      Save Email Settings
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                <AdminSocialLinks />
+              </div>
+              </div>
+            </TabsContent>
+          </Tabs>
+        </div>
+      </div>
+
+      {/* Rich Text Editor Modal */}
+      {isEditorOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
+          <div className="bg-card rounded-lg shadow-2xl w-full max-w-6xl max-h-[95vh] sm:max-h-[90vh] overflow-hidden glass-effect border border-border/20">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-3 sm:p-6 border-b border-border/20">
+              <div>
+                <h2 className="text-lg sm:text-xl font-playfair font-bold text-foreground">
+                  {editingPost ? 'Edit Post' : 'Create New Post'}
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  {editingPost ? 'Update your blog post content' : 'Write a new article for your spiritual journey blog'}
+                </p>
+              </div>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setIsEditorOpen(false)}
+                className="hover:bg-accent/20 self-end sm:self-auto"
+              >
+                <X className="w-4 h-4" />
+              </Button>
+            </div>
+
+            <div className="flex flex-col lg:flex-row h-[calc(95vh-6rem)] sm:h-[calc(90vh-8rem)]">
+              {/* Left Panel - Post Meta */}
+              <div className="w-full lg:w-80 p-3 sm:p-6 border-b lg:border-b-0 lg:border-r border-border/20 overflow-y-auto max-h-60 lg:max-h-full">
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="editor-title">Title</Label>
+                    <Input
+                      id="editor-title"
+                      value={editorData.title}
+                      onChange={(e) => setEditorData({...editorData, title: e.target.value})}
+                      placeholder="Enter post title"
+                      className="glass-effect"
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="editor-excerpt">Excerpt</Label>
+                    <Textarea
+                      id="editor-excerpt"
+                      value={editorData.excerpt}
+                      onChange={(e) => setEditorData({...editorData, excerpt: e.target.value})}
+                      placeholder="Brief description of the post"
+                      className="glass-effect"
+                      rows={3}
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="editor-category">Category</Label>
+                    <Select value={editorData.category} onValueChange={(value) => setEditorData({...editorData, category: value})}>
+                      <SelectTrigger className="glass-effect">
+                        <SelectValue placeholder="Select category" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Jyotish">Jyotish</SelectItem>
+                        <SelectItem value="Somatic">Somatic</SelectItem>
+                        <SelectItem value="Yogic Path">Yogic Path</SelectItem>
+                        <SelectItem value="Astrology">Astrology</SelectItem>
+                        <SelectItem value="Spirituality">Spirituality</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="editor-tags">Tags (comma-separated)</Label>
+                    <Input
+                      id="editor-tags"
+                      value={editorData.tags}
+                      onChange={(e) => setEditorData({...editorData, tags: e.target.value})}
+                      placeholder="Astrology, Healing, Spirituality"
+                      className="glass-effect"
+                    />
+                  </div>
+
+                  <div className="flex items-center space-x-2">
+                    <Switch 
+                      id="editor-featured"
+                      checked={editorData.featured}
+                      onCheckedChange={(checked) => setEditorData({...editorData, featured: checked})}
+                    />
+                    <Label htmlFor="editor-featured">Featured Post</Label>
+                  </div>
+
+                  <div>
+                    <Label>Status</Label>
+                    <Select value={editorData.status} onValueChange={(value: 'draft' | 'published') => setEditorData({...editorData, status: value})}>
+                      <SelectTrigger className="glass-effect">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="draft">Draft</SelectItem>
+                        <SelectItem value="published">Published</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="flex flex-col gap-2 pt-4">
+                    <Button 
+                      onClick={handleSavePost} 
+                      className="bg-accent hover:bg-accent/90"
+                      disabled={loading}
+                    >
+                      {loading ? (
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      ) : (
+                        <Save className="w-4 h-4 mr-2" />
+                      )}
+                      {editingPost ? 'Update Post' : 'Create Post'}
+                    </Button>
+                    <Button variant="outline" onClick={() => setIsEditorOpen(false)} disabled={loading}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Panel - Rich Text Editor */}
+              <div className="flex-1 overflow-hidden">
+                <div className="h-full">
+                  <MDEditor
+                    value={editorData.content}
+                    onChange={(val) => setEditorData({...editorData, content: val || ''})}
+                    height="100%"
+                    preview="edit"
+                    hideToolbar={false}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  )
+}

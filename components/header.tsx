@@ -2,19 +2,49 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Moon, Sun, Menu, X } from "lucide-react"
+import { Moon, Sun, Menu, X, User, LogOut } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { useState, useEffect } from "react"
+import { authService, type AuthUser } from "@/lib/auth-service"
 
 export function Header() {
   const { theme, setTheme, systemTheme } = useTheme()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const [user, setUser] = useState<AuthUser | null>(null)
 
   useEffect(() => {
     setMounted(true)
+    checkAuthState()
+    
+    // Listen for auth state changes
+    const { data: { subscription } } = authService.onAuthStateChange((user) => {
+      setUser(user)
+    })
+
+    return () => {
+      subscription?.unsubscribe()
+    }
   }, [])
+
+  const checkAuthState = async () => {
+    const currentUser = await authService.getCurrentUser()
+    setUser(currentUser)
+  }
+
+  const handleSignOut = async () => {
+    await authService.signOut()
+    setUser(null)
+    // Redirect to home page after logout
+    window.location.href = '/'
+  }
 
   // Show header immediately, avoid flash
   const currentTheme = theme === 'system' ? systemTheme : theme
@@ -69,7 +99,46 @@ export function Header() {
             </Button>
           </nav>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2">
+            {/* Account icon - only show when logged in */}
+            {mounted && user && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="text-foreground hover:bg-accent/20 hover:text-accent transition-colors"
+                  >
+                    <User className="h-5 w-5" />
+                    <span className="sr-only">Account menu</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuItem className="flex items-center space-x-2 text-sm">
+                    <User className="h-4 w-4" />
+                    <div className="flex flex-col">
+                      <span className="font-medium">{user.email}</span>
+                      <span className="text-xs text-muted-foreground capitalize">{user.role}</span>
+                    </div>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/prt/admin" className="flex items-center space-x-2 text-sm">
+                      <User className="h-4 w-4" />
+                      <span>Admin Dashboard</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem 
+                    onClick={handleSignOut}
+                    className="flex items-center space-x-2 text-sm text-destructive focus:text-destructive"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>Sign Out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
+
+            {/* Theme switcher */}
             <Button 
               variant="ghost" 
               size="icon" 
@@ -82,6 +151,7 @@ export function Header() {
               <span className="sr-only">Toggle theme</span>
             </Button>
 
+            {/* Mobile menu button */}
             <Button 
               variant="ghost" 
               size="icon" 
