@@ -74,8 +74,8 @@ export function BookingSection({ title, description, sessionType }: BookingSecti
 
   return (
     <section className="py-12 relative">
-      {/* Blurred background overlay */}
-      <div className="absolute inset-0 glass-effect opacity-50"></div>
+      {/* Subtle background overlay without glass effect */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.02] via-primary/[0.01] to-secondary/[0.02] opacity-50"></div>
       <Card className="max-w-2xl mx-auto relative z-10 glass-effect">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-playfair">{title}</CardTitle>
