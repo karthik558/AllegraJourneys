@@ -1150,53 +1150,90 @@ footer a {
   transition: color 0.2s ease-in-out;
 }
 
-/* Image Gallery Responsive Positioning */
+/* Image Gallery - Ultra-Stable Arc Layout */
 .gallery-container {
-  /* Ensure proper containment and overflow handling */
+  /* Perfect containment for the arc layout */
   overflow: visible;
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
+  /* Prevent layout shifts */
+  contain: layout style;
 }
 
-/* Mobile-first gallery card positioning */
+/* Gallery cards with anti-shiver optimizations */
 .gallery-card {
-  /* Mobile-optimized transform origins */
+  /* Ultra-stable transform properties */
   transform-origin: center center;
-}
-
-/* Responsive scaling for larger screens */
-@media (min-width: 640px) {
-  .gallery-card {
-    /* Scale up positions for tablet */
-    transform: translate(calc(var(--x, 0px) * 1.8), calc(var(--y, 0px) * 1.8)) rotate(calc(var(--rotation, 0deg) * 1.5)) !important;
-  }
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
   
-  .gallery-card.group.gallery-card:hover {
-    transform: translate(calc(var(--x, 0px) * 1.8), calc(var(--y, 0px) * 1.8)) rotate(0deg) !important;
-  }
-}
-
-@media (min-width: 768px) {
-  .gallery-card {
-    /* Scale up positions for desktop */
-    transform: translate(calc(var(--x, 0px) * 2.8), calc(var(--y, 0px) * 2.8)) rotate(calc(var(--rotation, 0deg) * 2.5)) !important;
-  }
+  /* Anti-shiver techniques */
+  transform-style: preserve-3d;
+  contain: layout style paint;
   
-  .gallery-card.group.gallery-card:hover {
-    transform: translate(calc(var(--x, 0px) * 2.8), calc(var(--y, 0px) * 2.8)) rotate(0deg) !important;
-  }
+  /* Butter-smooth transitions with anti-jank */
+  transition: 
+    transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    z-index 0s; /* Instant z-index changes to prevent flicker */
 }
 
-/* Enhanced mobile gallery positioning to prevent overflow */
+/* Hover state isolation to prevent conflicts */
+.gallery-card:hover {
+  /* Ensure hover doesn't interfere with other cards */
+  isolation: isolate;
+}
+
+/* Enhanced mobile responsiveness with stable positioning */
 @media (max-width: 639px) {
   .gallery-container {
-    padding: 0 2rem;
+    padding: 0 1rem;
     max-width: 100vw;
+    margin: 0 auto;
+    /* Prevent horizontal scroll on mobile */
+    contain: layout;
   }
   
   .gallery-card {
-    /* Ensure cards don't exceed container bounds */
-    max-width: calc(100vw - 4rem);
+    /* Ensure perfect mobile display without overflow */
+    max-width: calc(100vw - 2rem);
+    /* Reduce scale effects on mobile for stability */
+    transition-duration: 0.5s;
   }
+}
+
+/* Tablet optimizations */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .gallery-container {
+    padding: 0 1.5rem;
+  }
+  
+  .gallery-card {
+    /* Slightly faster transitions for tablet */
+    transition-duration: 0.6s;
+  }
+}
+
+/* Desktop ultra-smooth experience */
+@media (min-width: 1024px) {
+  .gallery-container {
+    padding: 0;
+  }
+  
+  .gallery-card {
+    /* Premium desktop animations */
+    transition: 
+      transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+      z-index 0s;
+  }
+}
+
+/* Force hardware acceleration and prevent subpixel rendering issues */
+.gallery-card * {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
 }

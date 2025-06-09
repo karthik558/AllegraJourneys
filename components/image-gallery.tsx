@@ -134,110 +134,117 @@ export function ImageGallery() {
               </div>
             </div>            {/* Image Gallery - Right Side */}
             <div className="relative order-first lg:order-last">
-              <div className="relative w-full mx-auto lg:mx-0 lg:ml-auto flex justify-center lg:justify-end px-4 sm:px-0">
-                {/* Arc layout with better hover zones - mobile-optimized */}
-                <div className="gallery-container relative w-full max-w-[320px] sm:max-w-[400px] md:max-w-[500px] h-80 sm:h-96 md:h-[28rem] animate-float overflow-visible">
+              <div className="relative w-full mx-auto lg:mx-0 lg:ml-auto flex justify-center lg:justify-end px-4 sm:px-6 md:px-4 lg:px-0">
+                {/* Beautiful Arc Gallery Layout */}
+                <div className="gallery-container relative w-full max-w-[350px] sm:max-w-[450px] md:max-w-[550px] lg:max-w-[600px] h-80 sm:h-96 md:h-[28rem] lg:h-[32rem] overflow-visible">
                   {galleryImages.map((image, index) => {
-                    // Only hover state matters now - no auto-shuffling
                     const isHovered = hoveredIndex === index
                     
-                    // Arc positioning - mobile-first with careful calculations
+                    // Perfect arc positioning with anti-overlap
                     const totalCards = galleryImages.length
-                    
-                    // Very tight spacing for mobile to ensure all cards fit
-                    const angleStep = 10 // Even tighter for mobile
+                    const angleStep = 18 // Increased spacing to prevent overlap
                     const startAngle = -((totalCards - 1) * angleStep) / 2
                     const angle = startAngle + (index * angleStep)
                     
-                    // Ultra-conservative mobile positioning
-                    const radius = 20 // Very small radius for mobile
+                    // Arc radius - larger to prevent overlap
+                    const radius = 50 // Increased radius for better spacing
                     const centerX = 0
-                    const centerY = 8
+                    const centerY = 18 // Slightly lower center point
                     
-                    // Base positions that will work on mobile
+                    // Calculate perfect arc positions with more spacing
                     const x = centerX + Math.sin((angle * Math.PI) / 180) * radius
-                    const y = centerY + Math.cos((angle * Math.PI) / 180) * radius * 0.15
+                    const y = centerY + Math.cos((angle * Math.PI) / 180) * radius * 0.25 // Reduced vertical compression
                     
-                    // Minimal rotation for mobile
-                    const rotation = angle * 0.2
+                    // Gentler rotation that follows the arc
+                    const rotation = angle * 0.6 // Reduced rotation for stability
                     
-                    // Z-index for proper layering
-                    const baseZIndex = totalCards + index
+                    // Stable z-index system
+                    const baseZIndex = 10 + index
                     const zIndex = isHovered ? baseZIndex + 20 : baseZIndex
                     
                     return (
                       <div
                         key={image.id}
-                        className={`absolute cursor-pointer transition-all duration-700 ease-out group gallery-card ${
-                          isHovered ? 'scale-105 sm:scale-110 md:scale-125' : 'scale-100'
+                        className={`absolute cursor-pointer group gallery-card transition-all duration-700 ease-out will-change-transform ${
+                          isHovered 
+                            ? 'scale-110 sm:scale-115 md:scale-125 lg:scale-130' 
+                            : 'scale-100 hover:scale-105'
                         }`}
                         style={{
-                          transform: `translate(${x}px, ${y}px) rotate(${rotation}deg) ${isHovered ? 'rotate(0deg)' : ''}`,
-                          zIndex: zIndex,
+                          transform: `translate3d(${x}px, ${y}px, 0) rotate(${isHovered ? 0 : rotation}deg)`,
+                          zIndex: isHovered ? 50 : baseZIndex, // Much higher z-index to prevent overlap
                           transformOrigin: 'center center',
-                          // CSS custom properties for responsive scaling
-                          '--x': `${x}px`,
-                          '--y': `${y}px`,
-                          '--rotation': `${rotation}deg`,
-                        } as React.CSSProperties}
+                          backfaceVisibility: 'hidden',
+                          perspective: '1000px',
+                          animationDelay: `${index * 200}ms`,
+                        }}
                         onClick={() => openGallery(index)}
                         onMouseEnter={() => setHoveredIndex(index)}
                         onMouseLeave={() => setHoveredIndex(null)}
                       >
-                        <div className={`relative w-36 h-48 sm:w-44 sm:h-56 md:w-56 md:h-72 lg:w-64 lg:h-80 rounded-2xl overflow-hidden shadow-2xl border-4 transition-all duration-700 ${
+                        {/* Card Container with Fixed Overflow and Rounded Corners */}
+                        <div className={`relative w-44 h-56 sm:w-52 sm:h-64 md:w-60 md:h-72 lg:w-64 lg:h-80 rounded-3xl overflow-hidden transition-all duration-700 ease-out ${
                           isHovered
-                            ? 'border-accent animate-hover-glow animate-lift-hover transform-gpu shadow-accent/60 shadow-2xl'
-                            : 'border-white/80 shadow-lg group-hover:border-accent/50'
+                            ? 'shadow-2xl shadow-accent/50 border-4 border-accent/90'
+                            : 'shadow-xl shadow-black/30 border-4 border-white/90 hover:border-accent/60'
                         }`}>
+                          
+                          {/* Main Image with Proper Clipping */}
                           <Image
                             src={image.src}
                             alt={image.alt}
                             fill
-                            className={`object-cover transition-transform duration-700 ${
-                              isHovered ? 'scale-110' : 'scale-100 group-hover:scale-105'
+                            className={`object-cover transition-all duration-700 ease-out ${
+                              isHovered ? 'scale-110 brightness-110' : 'scale-100 brightness-100'
                             }`}
-                            sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 256px"
+                            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 320px"
                             priority={index === 0}
+                            style={{ borderRadius: 'inherit' }} // Inherit the container's border radius
                           />
                           
-                          {/* Base gradient overlay */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+                          {/* Elegant Base Overlay */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 rounded-3xl"></div>
                           
-                          {/* Hover overlay with title */}
-                          <div className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-all duration-500 ${
-                            isHovered ? 'opacity-100' : 'opacity-0'
+                          {/* Magical Hover Overlay with Proper Clipping */}
+                          <div className={`absolute inset-0 bg-gradient-to-t from-accent/90 via-accent/30 to-transparent transition-all duration-700 ease-out rounded-3xl ${
+                            isHovered ? 'opacity-85' : 'opacity-0'
                           }`}>
-                            <div className="absolute bottom-4 left-4 right-4">
-                              <h3 className="text-white font-playfair font-bold text-lg mb-1 transform transition-transform duration-500 ${
-                                isHovered ? 'translate-y-0' : 'translate-y-4'
-                              }">{image.title}</h3>
-                              <p className="text-white/90 text-sm transform transition-transform duration-500 delay-100 ${
-                                isHovered ? 'translate-y-0' : 'translate-y-4'
-                              }">Click to view gallery</p>
+                            
+                            {/* Floating Title Animation */}
+                            <div className="absolute bottom-4 left-4 right-4 transform transition-all duration-700 ease-out">
+                              <h3 className={`text-white font-playfair font-bold text-lg sm:text-xl mb-2 transition-all duration-700 ease-out ${
+                                isHovered 
+                                  ? 'translate-y-0 opacity-100 scale-100' 
+                                  : 'translate-y-6 opacity-0 scale-95'
+                              }`}>
+                                {image.title}
+                              </h3>
+                              <p className={`text-white/90 text-sm transition-all duration-700 ease-out delay-100 ${
+                                isHovered 
+                                  ? 'translate-y-0 opacity-100 scale-100' 
+                                  : 'translate-y-6 opacity-0 scale-95'
+                              }`}>
+                                Click to open gallery
+                              </p>
                             </div>
                           </div>
 
-                          {/* Click indicator */}
-                          <div className={`absolute top-4 right-4 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center shadow-lg transition-all duration-500 ${
-                            isHovered ? 'opacity-100 scale-125 rotate-12' : 'opacity-0 scale-90'
+                          {/* Magical Click Indicator */}
+                          <div className={`absolute top-4 right-4 w-10 h-10 bg-white/95 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl transition-all duration-700 ease-out ${
+                            isHovered 
+                              ? 'opacity-100 scale-110 rotate-90' 
+                              : 'opacity-0 scale-75 rotate-0'
                           }`}>
                             <div className="w-4 h-4 bg-accent rounded-full animate-pulse"></div>
                           </div>
 
-                          {/* Enhanced corner accent with glow */}
-                          <div className={`absolute top-0 left-0 transition-all duration-500 ${
-                            isHovered 
-                              ? 'w-8 h-8 bg-accent/60 shadow-lg shadow-accent/50' 
-                              : 'w-6 h-6 bg-accent/30'
-                          } rounded-br-xl`}></div>
-                          
-                          {/* Additional hover effects - corner sparkles */}
-                          <div className={`absolute top-2 right-2 w-2 h-2 bg-white/80 rounded-full transition-all duration-700 ${
+                          {/* Sparkle Effects Only */}
+                          <div className={`absolute top-4 right-4 w-2 h-2 bg-white rounded-full transition-all duration-700 ease-out delay-200 ${
                             isHovered ? 'opacity-100 scale-150' : 'opacity-0 scale-0'
-                          }`} style={{ animationDelay: '0.2s' }}></div>
-                          <div className={`absolute bottom-2 left-2 w-1.5 h-1.5 bg-accent/80 rounded-full transition-all duration-700 ${
+                          }`}></div>
+                          <div className={`absolute bottom-4 left-4 w-1.5 h-1.5 bg-accent rounded-full transition-all duration-700 ease-out delay-300 ${
                             isHovered ? 'opacity-100 scale-150' : 'opacity-0 scale-0'
-                          }`} style={{ animationDelay: '0.4s' }}></div>
+                          }`}></div>
                         </div>
                       </div>
                     )
@@ -245,85 +252,87 @@ export function ImageGallery() {
                 </div>
               </div>
 
-              {/* Subtle decorative elements */}
-              <div className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-br from-accent/15 to-primary/10 rounded-full blur-xl animate-pulse"></div>
-              <div className="absolute -bottom-6 -left-6 w-10 h-10 bg-gradient-to-br from-primary/15 to-accent/10 rounded-full blur-xl animate-pulse" style={{animationDelay: '2s'}}></div>
+              {/* Enhanced decorative elements with better positioning */}
+              <div className="absolute -top-8 -right-8 w-16 h-16 bg-gradient-to-br from-accent/20 to-primary/15 rounded-full blur-2xl animate-pulse"></div>
+              <div className="absolute -bottom-8 -left-8 w-12 h-12 bg-gradient-to-br from-primary/20 to-accent/15 rounded-full blur-2xl animate-pulse" style={{animationDelay: '3s'}}></div>
+              <div className="absolute top-1/2 -right-4 w-6 h-6 bg-gradient-to-br from-accent/10 to-primary/10 rounded-full blur-xl animate-pulse" style={{animationDelay: '1.5s'}}></div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Full-screen gallery modal */}
+      {/* Butter-smooth Full-screen Gallery Modal */}
       {selectedImage && (
-        <div className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center animate-in fade-in duration-500 backdrop-blur-sm">
-          <div className="relative w-full h-full flex items-center justify-center p-4">
-            {/* Close button */}
+        <div className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center backdrop-blur-md animate-in fade-in duration-700 ease-out">
+          <div className="relative w-full h-full flex items-center justify-center p-4 animate-in zoom-in duration-700 ease-out">
+            
+            {/* Elegant Close Button */}
             <Button
               variant="ghost"
               size="icon"
-              className="absolute top-6 right-6 z-10 text-white hover:bg-white/20 w-12 h-12 backdrop-blur-sm border border-white/20"
+              className="absolute top-6 right-6 z-10 text-white hover:bg-white/20 w-14 h-14 backdrop-blur-md border-2 border-white/30 rounded-full transition-all duration-300 hover:scale-110 hover:rotate-90"
               onClick={closeGallery}
             >
               <X className="h-6 w-6" />
             </Button>
 
-            {/* Navigation buttons */}
+            {/* Smooth Navigation Buttons */}
             <Button
               variant="ghost"
               size="icon"
-              className="absolute left-6 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20 w-12 h-12 backdrop-blur-sm border border-white/20"
+              className="absolute left-6 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20 w-14 h-14 backdrop-blur-md border-2 border-white/30 rounded-full transition-all duration-300 hover:scale-110 hover:-translate-x-1"
               onClick={prevImage}
             >
-              <ChevronLeft className="h-6 w-6" />
+              <ChevronLeft className="h-7 w-7" />
             </Button>
 
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-6 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20 w-12 h-12 backdrop-blur-sm border border-white/20"
+              className="absolute right-6 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20 w-14 h-14 backdrop-blur-md border-2 border-white/30 rounded-full transition-all duration-300 hover:scale-110 hover:translate-x-1"
               onClick={nextImage}
             >
-              <ChevronRight className="h-6 w-6" />
+              <ChevronRight className="h-7 w-7" />
             </Button>
 
-            {/* Main image */}
-            <div className="relative w-full max-w-5xl h-full max-h-[90vh] animate-in zoom-in duration-700">
+            {/* Main Image with Magical Appearance */}
+            <div className="relative w-full max-w-6xl h-full max-h-[90vh] animate-in slide-in-from-bottom-4 duration-1000 ease-out">
               <Image
                 src={galleryImages[currentIndex].src}
                 alt={galleryImages[currentIndex].alt}
                 fill
-                className="object-contain drop-shadow-2xl"
+                className="object-contain drop-shadow-2xl transition-all duration-700 ease-out"
                 priority
                 sizes="100vw"
               />
               
-              {/* Image title */}
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-8">
-                <h3 className="text-white text-3xl font-playfair font-bold mb-2">
+              {/* Beautiful Title Overlay */}
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-8 animate-in slide-in-from-bottom-4 duration-1000 ease-out delay-300">
+                <h3 className="text-white text-4xl font-playfair font-bold mb-3 animate-in slide-in-from-bottom-2 duration-700 ease-out delay-500">
                   {galleryImages[currentIndex].title}
                 </h3>
-                <p className="text-white/80 text-lg">
+                <p className="text-white/90 text-xl animate-in slide-in-from-bottom-2 duration-700 ease-out delay-700">
                   {galleryImages[currentIndex].alt}
                 </p>
               </div>
             </div>
 
-            {/* Image counter */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 border border-white/20">
-              <span className="text-white text-sm font-medium">
+            {/* Elegant Image Counter */}
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/25 backdrop-blur-md rounded-full px-8 py-4 border-2 border-white/30 animate-in slide-in-from-bottom-2 duration-700 ease-out delay-500">
+              <span className="text-white text-lg font-medium">
                 {currentIndex + 1} / {galleryImages.length}
               </span>
             </div>
 
-            {/* Thumbnail navigation */}
-            <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex gap-3">
+            {/* Beautiful Thumbnail Navigation */}
+            <div className="absolute bottom-24 left-1/2 -translate-x-1/2 flex gap-4 animate-in slide-in-from-bottom-2 duration-700 ease-out delay-700">
               {galleryImages.map((_, index) => (
                 <button
                   key={index}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  className={`w-4 h-4 rounded-full transition-all duration-500 ease-out ${
                     index === currentIndex 
-                      ? 'bg-white scale-125' 
-                      : 'bg-white/50 hover:bg-white/80'
+                      ? 'bg-accent scale-150 shadow-lg shadow-accent/50' 
+                      : 'bg-white/60 hover:bg-white/90 hover:scale-125'
                   }`}
                   onClick={() => {
                     setCurrentIndex(index)

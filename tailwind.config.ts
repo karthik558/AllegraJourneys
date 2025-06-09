@@ -89,20 +89,76 @@ const config: Config = {
         },
         "hover-glow": {
           "0%, 100%": { 
-            boxShadow: "0 0 25px rgba(190, 162, 97, 0.6), 0 0 50px rgba(190, 162, 97, 0.3)",
+            boxShadow: "0 0 20px rgba(190, 162, 97, 0.4), 0 0 40px rgba(190, 162, 97, 0.2)",
           },
           "50%": { 
-            boxShadow: "0 0 35px rgba(190, 162, 97, 0.8), 0 0 70px rgba(190, 162, 97, 0.4)",
+            boxShadow: "0 0 30px rgba(190, 162, 97, 0.6), 0 0 60px rgba(190, 162, 97, 0.3)",
           },
         },
         "lift-hover": {
           "0%, 100%": { 
             transform: "translateY(0px)",
-            boxShadow: "0 20px 40px rgba(0, 0, 0, 0.2)",
+            boxShadow: "0 15px 35px rgba(0, 0, 0, 0.15)",
           },
           "50%": { 
-            transform: "translateY(-5px)",
-            boxShadow: "0 25px 50px rgba(0, 0, 0, 0.3)",
+            transform: "translateY(-3px)",
+            boxShadow: "0 20px 45px rgba(0, 0, 0, 0.25)",
+          },
+        },
+        "gallery-float": {
+          "0%, 100%": { 
+            transform: "translateY(0px) scale(1)",
+          },
+          "50%": { 
+            transform: "translateY(-8px) scale(1.01)",
+          },
+        },
+        "stagger-in": {
+          "0%": { 
+            opacity: "0",
+            transform: "translateY(20px) scale(0.9)",
+          },
+          "100%": { 
+            opacity: "1",
+            transform: "translateY(0px) scale(1)",
+          },
+        },
+        "slide-in-from-bottom-4": {
+          "0%": { 
+            opacity: "0",
+            transform: "translateY(16px)",
+          },
+          "100%": { 
+            opacity: "1",
+            transform: "translateY(0px)",
+          },
+        },
+        "slide-in-from-bottom-2": {
+          "0%": { 
+            opacity: "0",
+            transform: "translateY(8px)",
+          },
+          "100%": { 
+            opacity: "1",
+            transform: "translateY(0px)",
+          },
+        },
+        "zoom-in": {
+          "0%": { 
+            opacity: "0",
+            transform: "scale(0.95)",
+          },
+          "100%": { 
+            opacity: "1",
+            transform: "scale(1)",
+          },
+        },
+        "fade-in": {
+          "0%": { 
+            opacity: "0",
+          },
+          "100%": { 
+            opacity: "1",
           },
         },
       },
@@ -113,6 +169,12 @@ const config: Config = {
         "letter-rotation": "letter-rotation 0.8s ease-in-out",
         "hover-glow": "hover-glow 2s ease-in-out infinite",
         "lift-hover": "lift-hover 2.5s ease-in-out infinite",
+        "gallery-float": "gallery-float 8s ease-in-out infinite",
+        "stagger-in": "stagger-in 0.8s ease-out forwards",
+        "slide-in-from-bottom-4": "slide-in-from-bottom-4 0.7s ease-out forwards",
+        "slide-in-from-bottom-2": "slide-in-from-bottom-2 0.6s ease-out forwards",
+        "zoom-in": "zoom-in 0.7s ease-out forwards",
+        "fade-in": "fade-in 0.7s ease-out forwards",
       },
       fontFamily: {
         playfair: ["var(--font-playfair)", "serif"],
