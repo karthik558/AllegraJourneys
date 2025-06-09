@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { AstrologyBackground } from "@/components/astrology-background"
+import { EarthScrollToTop } from "@/components/earth-scroll-to-top"
 
 import { CookieConsent } from "@/components/cookie-consent"
 import { Toaster } from "@/components/ui/toaster"
@@ -48,6 +49,7 @@ export default function RootLayout({
             <Header />
             {children}
             <Footer />
+            <EarthScrollToTop />
             <CookieConsent />
           </div>
           <Toaster />
