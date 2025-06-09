@@ -31,14 +31,14 @@ export default function SomaticPage() {
               <span className="text-sm font-medium text-rose-700 dark:text-rose-300">Body Wisdom Healing</span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 leading-tight flex items-center justify-center gap-4">
-              <Brain className="h-12 w-12 md:h-16 md:w-16 text-rose-600" />
-              <div>
+            <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 leading-tight flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+              <Brain className="h-12 w-12 md:h-16 md:w-16 text-rose-600 flex-shrink-0" />
+              <div className="text-center md:text-left">
                 <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 bg-clip-text text-transparent">
-                  Somatic-Emotional
+                  Somatic
                 </span>
-                <span className="block text-3xl md:text-4xl font-normal text-foreground/80 mt-2">
-                  Release
+                <span className="block text-3xl md:text-4xl font-normal text-foreground/80 mt-1">
+                  Emotional Release
                 </span>
               </div>
             </h1>

@@ -31,13 +31,13 @@ export default function YogicPathPage() {
               <span className="text-sm font-medium text-emerald-700 dark:text-emerald-300">Ancient Wisdom</span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 leading-tight flex items-center justify-center gap-4">
-              <Mountain className="h-12 w-12 md:h-16 md:w-16 text-emerald-600" />
-              <div>
+            <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 leading-tight flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+              <Mountain className="h-12 w-12 md:h-16 md:w-16 text-emerald-600 flex-shrink-0" />
+              <div className="text-center md:text-left">
                 <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 bg-clip-text text-transparent">
                   The Yogic
                 </span>
-                <span className="block text-3xl md:text-4xl font-normal text-foreground/80 mt-2">
+                <span className="block text-3xl md:text-4xl font-normal text-foreground/80 mt-1">
                   Path
                 </span>
               </div>

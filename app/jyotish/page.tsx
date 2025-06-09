@@ -31,13 +31,13 @@ export default function JyotishPage() {
               <span className="text-sm font-medium text-amber-700 dark:text-amber-300">Sacred Astrology</span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 leading-tight flex items-center justify-center gap-4">
-              <Target className="h-12 w-12 md:h-16 md:w-16 text-amber-600" />
-              <div>
+            <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 leading-tight flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+              <Target className="h-12 w-12 md:h-16 md:w-16 text-amber-600 flex-shrink-0" />
+              <div className="text-center md:text-left">
                 <span className="bg-gradient-to-r from-amber-600 via-orange-600 to-yellow-600 bg-clip-text text-transparent">
                   Jyotish
                 </span>
-                <span className="block text-3xl md:text-4xl font-normal text-foreground/80 mt-2">
+                <span className="block text-3xl md:text-4xl font-normal text-foreground/80 mt-1">
                   Vedic Astrology
                 </span>
               </div>
