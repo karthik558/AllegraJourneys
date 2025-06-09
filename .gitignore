@@ -32,3 +32,6 @@ SUPABASE_SETUP.md
 
 # Ignore all .sql files
 *.sql
+
+# Mac system files
+.DS_Store

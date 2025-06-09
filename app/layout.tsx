@@ -5,9 +5,8 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { NaturalEnvironment } from "@/components/natural-environment"
-import { EarthScrollToTop } from "@/components/earth-scroll-to-top"
-import { EarthScrollProgress } from "@/components/earth-scroll-progress"
+import { AstrologyBackground } from "@/components/astrology-background"
+
 import { CookieConsent } from "@/components/cookie-consent"
 import { Toaster } from "@/components/ui/toaster"
 
@@ -44,14 +43,12 @@ export default function RootLayout({
           storageKey="allegra-theme"
           themes={['light', 'dark', 'system']}
         >
-          <EarthScrollProgress />
           <div className="relative min-h-screen bg-gradient-to-br from-background via-background/95 to-primary/10">
-            <NaturalEnvironment />
+            <AstrologyBackground />
             <Header />
             {children}
             <Footer />
             <CookieConsent />
-            <EarthScrollToTop />
           </div>
           <Toaster />
         </ThemeProvider>

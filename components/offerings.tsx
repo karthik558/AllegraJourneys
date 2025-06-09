@@ -46,15 +46,19 @@ const offerings = [
 
 export function Offerings() {
   return (
-    <section id="offerings" className="py-16 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section id="offerings" className="py-16 relative">
+      {/* Enhanced background for better visibility */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-accent/5"></div>
+      <div className="absolute inset-0 bg-muted/20"></div>
+      
+      <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 border border-accent/30 mb-6 backdrop-blur-sm">
             <Sparkles className="h-4 w-4 text-accent" />
             <span className="text-sm font-medium text-accent">Sacred Offerings</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6">Explore All Offerings</h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-foreground">Explore All Offerings</h2>
+          <p className="text-xl text-foreground/80 max-w-2xl mx-auto">
             Choose from a range of healing modalities designed to support your unique journey.
           </p>
         </div>
@@ -63,30 +67,30 @@ export function Offerings() {
           {offerings.map((offering, index) => (
             <Card 
               key={offering.title} 
-              className={`h-full hover:shadow-lg transition-all duration-300 ${offering.gradient} border-muted-foreground/20 hover:border-accent/40 flex flex-col hover:shadow-xl`}
+              className={`h-full hover:shadow-lg transition-all duration-300 ${offering.gradient} border-accent/30 hover:border-accent/50 flex flex-col hover:shadow-xl backdrop-blur-sm bg-background/80`}
             >
               <CardHeader>
-                <CardTitle className="font-playfair text-xl">{offering.title}</CardTitle>
+                <CardTitle className="font-playfair text-xl text-foreground">{offering.title}</CardTitle>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col space-y-4">
-                <div className="space-y-2 text-sm text-muted-foreground">
+                <div className="space-y-2 text-sm text-foreground/70">
                   <div className="flex items-center gap-2">
                     <Clock className="h-4 w-4 text-accent" />
-                    {offering.duration}
+                    <span className="text-foreground/80">{offering.duration}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 text-accent" />
-                    {offering.type}
+                    <span className="text-foreground/80">{offering.type}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Video className="h-4 w-4 text-accent" />
-                    {offering.format}
+                    <span className="text-foreground/80">{offering.format}</span>
                   </div>
                 </div>
 
-                <p className="text-sm leading-relaxed flex-1">{offering.description}</p>
+                <p className="text-sm leading-relaxed flex-1 text-foreground/80">{offering.description}</p>
 
-                <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground mt-auto">
+                <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground mt-auto shadow-lg">
                   <Link href={offering.href}>Book Session</Link>
                 </Button>
               </CardContent>

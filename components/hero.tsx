@@ -3,36 +3,31 @@
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { ArrowDown, Sparkles, ArrowRight, Calendar } from "lucide-react"
-import { useEffect, useState } from "react"
 
 export function Hero() {
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const [isAnimating, setIsAnimating] = useState(false)
-  
   const text = "Allegra Journey"
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrolled = window.scrollY
-      const maxScroll = window.innerHeight * 0.8 // Trigger when 80% scrolled through hero
-      const progress = Math.min(scrolled / maxScroll, 1)
-      setScrollProgress(progress)
-      
-      // Trigger animation when scroll progress reaches 50%
-      if (progress >= 0.5 && !isAnimating) {
-        setIsAnimating(true)
-      } else if (progress < 0.2) {
-        setIsAnimating(false)
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [isAnimating])
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Subtle decorative gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/10 opacity-50" />
+      {/* Nebula background */}
+      <div className="absolute inset-0">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: 'url(/img/astro/bg_main-nebula.jpg)',
+            opacity: 0.4
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/60 to-background/80" />
+      </div>
+      
+      {/* Cosmic stars overlay */}
+      <div 
+        className="absolute inset-0 bg-repeat opacity-[0.08]"
+        style={{
+          backgroundImage: 'url(/img/astro/bg-star.png)',
+          backgroundSize: '200px 200px'
+        }}
+      />
       
       <div className="container mx-auto px-4 text-center z-10">
         <div className="max-w-4xl mx-auto space-y-8 animate-float">
@@ -45,24 +40,10 @@ export function Hero() {
 
           <h1 className="text-5xl md:text-7xl font-playfair font-bold leading-tight pb-4">
             Welcome to Your
-            <span className="block font-extrabold leading-relaxed py-2 perspective-1000">
-              {text.split('').map((char, index) => (
-                <span
-                  key={index}
-                  className={`inline-block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent transition-all duration-300 ${
-                    isAnimating ? 'animate-letter-rotation' : ''
-                  }`}
-                  style={{
-                    transform: `rotate(${scrollProgress * (60 + index * 5)}deg) translateY(${scrollProgress * (index * 2)}px)`,
-                    opacity: Math.max(0.3, 1 - scrollProgress * 0.4),
-                    animationDelay: `${index * 50}ms`,
-                    display: char === ' ' ? 'inline' : 'inline-block',
-                    marginRight: char === ' ' ? '0.5rem' : '0'
-                  }}
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </span>
-              ))}
+            <span className="block font-extrabold leading-relaxed py-2">
+              <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
+                {text}
+              </span>
             </span>
           </h1>
 

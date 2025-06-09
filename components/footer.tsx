@@ -17,8 +17,12 @@ export function Footer() {
 
   const currentTheme = theme === 'system' ? systemTheme : theme
   return (
-    <footer className="border-t border-border/50 py-12">
-      <div className="container mx-auto px-4">
+    <footer className="relative border-t border-border/50 py-12">
+      {/* Enhanced background for better visibility */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background/98 via-background/95 to-accent/8"></div>
+      <div className="absolute inset-0 bg-muted/30"></div>
+      
+      <div className="container mx-auto px-4 relative z-10">
         <div className="grid md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <Link href="/" className="block">
@@ -40,7 +44,7 @@ export function Footer() {
                 />
               )}
             </Link>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-foreground/80">
               Guiding souls toward healing, wisdom, and spiritual awakening through ancient practices and modern
               understanding.
             </p>
@@ -49,13 +53,13 @@ export function Footer() {
           <div className="space-y-4">
             <h4 className="font-semibold text-foreground">Pillars</h4>
             <div className="space-y-2 text-sm">
-              <Link href="/jyotish" className="block hover:text-accent transition-colors">
+              <Link href="/jyotish" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
                 Jyotish
               </Link>
-              <Link href="/somatic" className="block hover:text-accent transition-colors">
+              <Link href="/somatic" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
                 Somatic-Emotional Release
               </Link>
-              <Link href="/yogic-path" className="block hover:text-accent transition-colors">
+              <Link href="/yogic-path" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
                 Yogic Path
               </Link>
             </div>
@@ -64,13 +68,13 @@ export function Footer() {
           <div className="space-y-4">
             <h4 className="font-semibold text-foreground">Connect</h4>
             <div className="space-y-2 text-sm">
-              <Link href="/contact" className="block hover:text-accent transition-colors">
+              <Link href="/contact" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
                 Contact
               </Link>
-              <Link href="/about" className="block hover:text-accent transition-colors">
+              <Link href="/about" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
                 About
               </Link>
-              <Link href="/testimonials" className="block hover:text-accent transition-colors">
+              <Link href="/testimonials" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
                 Testimonials
               </Link>
             </div>
@@ -79,20 +83,20 @@ export function Footer() {
           <div className="space-y-4">
             <h4 className="font-semibold text-foreground">Legal</h4>
             <div className="space-y-2 text-sm">
-              <Link href="/privacy" className="block hover:text-accent transition-colors">
+              <Link href="/privacy" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
                 Privacy Policy
               </Link>
-              <Link href="/terms" className="block hover:text-accent transition-colors">
+              <Link href="/terms" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
                 Terms of Service
               </Link>
-              <Link href="/privacy-settings" className="block hover:text-accent transition-colors">
+              <Link href="/privacy-settings" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
                 Cookie Settings
               </Link>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-border/50 mt-8 pt-8 text-center text-sm text-muted-foreground">
+        <div className="border-t border-border/50 mt-8 pt-8 text-center text-sm text-foreground/80">
           <p>
             &copy; 2025. Designed & Developed by{" "}
             <Link 

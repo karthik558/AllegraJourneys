@@ -1,9 +1,23 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Stars, Heart, NotebookIcon as Lotus, ArrowRight, Sparkles } from "lucide-react"
+
+// Zodiac sign mappings for each pillar
+const zodiacImages: { [key: string]: string } = {
+  "♈": "/img/astro/signs/element-aries.png",
+  "♉": "/img/astro/signs/element-taurus.png", 
+  "♊": "/img/astro/signs/element-gemini.png",
+  "♋": "/img/astro/signs/element-cancer.png",
+  "♌": "/img/astro/signs/element-leo.png",
+  "♍": "/img/astro/signs/element-virgo.png",
+  "♎": "/img/astro/signs/element-libra.png",
+  "♏": "/img/astro/signs/element-scorpio.png",
+  "♐": "/img/astro/signs/element-sagittarius.png",
+}
 
 const pillars = [
   {
@@ -122,6 +136,21 @@ export function Pillars() {
                     <p className="text-muted-foreground leading-relaxed text-sm mb-4">
                       {pillar.description}
                     </p>
+                  </div>
+
+                  {/* Zodiac Signs */}
+                  <div className="flex justify-center gap-2 mb-4">
+                    {pillar.zodiac.split(" ").map((sign) => (
+                      <div key={sign} className="w-8 h-8">
+                        <Image 
+                          src={zodiacImages[sign]} 
+                          alt={sign} 
+                          width={32} 
+                          height={32} 
+                          className="object-contain"
+                        />
+                      </div>
+                    ))}
                   </div>
 
                   {/* Call to Action */}

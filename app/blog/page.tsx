@@ -68,8 +68,19 @@ export default function BlogPage() {
   const regularPosts = filteredPosts.filter(post => !post.featured)
 
   return (
-    <div className="min-h-screen pt-24 blog-page">
-      <div className="container mx-auto px-4 py-8 relative z-10">
+    <main className="min-h-screen pt-20 relative">
+      {/* Subtle astrology background */}
+      <div className="absolute inset-0">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10"
+          style={{
+            backgroundImage: 'url(/img/astro/bg-star.png)',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-primary/5" />
+      </div>
+
+      <div className="container mx-auto px-4 py-12 relative z-10">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4 gradient-text leading-tight pb-2">
@@ -248,6 +259,6 @@ export default function BlogPage() {
           <Newsletter />
         </div>
       </div>
-    </div>
+    </main>
   )
 }

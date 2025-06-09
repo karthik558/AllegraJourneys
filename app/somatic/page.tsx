@@ -2,6 +2,7 @@ import { BookingSection } from "@/components/booking-section"
 import { Heart, Clock, MapPin, Sparkles, Shield, Waves, Brain, Leaf } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
+import { FloatingZodiacSigns } from "@/components/astrology-signs"
 
 // Required for Cloudflare Pages deployment
 export const runtime = 'edge'
@@ -9,7 +10,21 @@ export const runtime = 'edge'
 export default function SomaticPage() {
   return (
     <main className="min-h-screen pt-20 relative overflow-hidden">
-      {/* Enhanced Background */}
+      {/* Astrology Background with Stars */}
+      <div className="absolute inset-0">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
+          style={{
+            backgroundImage: 'url(/img/astro/bg-star.png)',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/80 to-rose-500/20" />
+      </div>
+      
+      {/* Floating Zodiac Signs */}
+      <FloatingZodiacSigns />
+
+      {/* Enhanced Background gradients */}
       <div className="absolute inset-0 bg-gradient-to-br from-rose-50/30 via-background to-pink-50/20 dark:from-rose-950/10 dark:via-background dark:to-pink-950/5"></div>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(244,63,94,0.1),transparent_50%)]"></div>
       <div className="absolute inset-0 bg-[conic-gradient(from_0deg_at_70%_30%,transparent_0deg,rgba(244,63,94,0.05)_60deg,transparent_120deg)]"></div>

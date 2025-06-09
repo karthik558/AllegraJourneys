@@ -1,4 +1,5 @@
 import { BookingSection } from "@/components/booking-section"
+import { FloatingZodiacSigns } from "@/components/astrology-signs"
 import { Stars, Clock, Users, Sparkles, Moon, Sun, Target, Heart } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
@@ -9,18 +10,13 @@ export const runtime = 'edge'
 export default function JyotishPage() {
   return (
     <main className="min-h-screen pt-20 relative overflow-hidden">
-      {/* Enhanced Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-amber-50/30 via-background to-orange-50/20 dark:from-amber-950/10 dark:via-background dark:to-orange-950/5"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(251,191,36,0.1),transparent_50%)]"></div>
-      <div className="absolute inset-0 bg-[conic-gradient(from_0deg_at_30%_70%,transparent_0deg,rgba(251,191,36,0.05)_60deg,transparent_120deg)]"></div>
-      
-      {/* Subtle floating elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/6 w-2 h-2 bg-amber-400/10 rounded-full animate-pulse"></div>
-        <div className="absolute top-3/4 right-1/5 w-1.5 h-1.5 bg-orange-400/15 rounded-full animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-4/5 w-2 h-2 bg-yellow-400/10 rounded-full animate-pulse delay-500"></div>
-        <div className="absolute top-1/6 right-1/3 w-1.5 h-1.5 bg-amber-400/12 rounded-full animate-pulse delay-1500"></div>
+      {/* Background without nebula */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-primary/10" />
       </div>
+      
+      {/* Floating Zodiac Signs */}
+      <FloatingZodiacSigns />
 
       <div className="container mx-auto px-4 py-12 relative z-10">
         <div className="max-w-5xl mx-auto">
@@ -210,6 +206,8 @@ export default function JyotishPage() {
               </Card>
             </div>
           </div>
+
+
 
           <BookingSection
             title="Book Your Jyotish Reading"
