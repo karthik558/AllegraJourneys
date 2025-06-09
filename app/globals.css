@@ -181,7 +181,7 @@ body {
 }
 
 .animate-gradient-x {
-  animation: gradient-x 4s ease-in-out infinite;
+  animation: gradient-x 4s linear infinite;
 }
 
 .animate-slice-rotate {
@@ -316,6 +316,30 @@ body {
   100% {
     stroke-dasharray: 1000 0;
     stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes gradient-x {
+  0% {
+    background-position: -100% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
 

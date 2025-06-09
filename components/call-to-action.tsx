@@ -12,9 +12,26 @@ export function CallToAction() {
       <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-primary/5 to-accent/10"></div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <Card className="max-w-4xl mx-auto glass-effect border-accent/30 relative overflow-hidden">
-          {/* Glowing border effect */}
-          <div className="absolute inset-0 bg-gradient-to-r from-accent/20 via-transparent to-accent/20 animate-gradient-x"></div>
+        <Card className="max-w-4xl mx-auto glass-effect border-accent/30 relative overflow-hidden bg-background/80 dark:bg-background/20">
+          {/* Smooth flowing wave with gentle opacity transitions */}
+          <div 
+            className="absolute inset-0 animate-gradient-x opacity-70" 
+            style={{
+              background: 'linear-gradient(90deg, transparent 0%, rgba(var(--accent-rgb), 0.15) 20%, rgba(var(--accent-rgb), 0.35) 40%, rgba(var(--accent-rgb), 0.25) 60%, rgba(var(--accent-rgb), 0.15) 80%, transparent 100%)',
+              backgroundSize: '200% 100%'
+            }}
+          ></div>
+          
+          {/* Secondary gentle shimmer */}
+          <div 
+            className="absolute inset-0 animate-gradient-x opacity-50" 
+            style={{
+              background: 'linear-gradient(120deg, transparent 0%, transparent 30%, rgba(var(--accent-rgb), 0.2) 50%, transparent 70%, transparent 100%)',
+              backgroundSize: '300% 100%',
+              animationDelay: '1s',
+              animationDirection: 'reverse'
+            }}
+          ></div>
           
           <CardContent className="p-12 text-center space-y-8 relative z-10">
             {/* Elegant header */}
