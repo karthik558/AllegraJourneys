@@ -145,13 +145,26 @@ export function Header() {
             <Button 
               variant="ghost" 
               size="icon" 
-              onClick={() => setTheme(currentTheme === "dark" ? "light" : "dark")}
-              className="text-foreground hover:bg-accent/20 hover:text-accent transition-colors"
+              onClick={() => {
+                if (theme === "system") {
+                  setTheme("light")
+                } else if (theme === "light") {
+                  setTheme("dark")
+                } else {
+                  setTheme("system")
+                }
+              }}
+              className={`text-foreground hover:bg-accent/20 hover:text-accent transition-colors relative ${theme === "system" ? "ring-2 ring-accent/30" : ""}`}
               disabled={!mounted}
+              title={`Current: ${theme === "system" ? `System (${systemTheme})` : theme}. Click to cycle.`}
             >
               <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
               <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              <span className="sr-only">Toggle theme</span>
+              {theme === "system" && (
+                <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-accent rounded-full animate-pulse" 
+                     title="Using system preference" />
+              )}
+              <span className="sr-only">Toggle theme (System → Light → Dark)</span>
             </Button>
 
             {/* Mobile menu button */}
