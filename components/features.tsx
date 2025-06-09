@@ -70,11 +70,9 @@ const features = [
 export function Features() {
   return (
     <section className="py-16 relative overflow-hidden">
-      {/* Gentle background elements */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-accent/10 to-primary/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 bg-gradient-to-r from-secondary/10 to-accent/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      </div>
+      {/* Standardized background to match other sections */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.02] via-primary/[0.01] to-secondary/[0.02]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_top,rgba(var(--accent-rgb),0.06),transparent_50%)]"></div>
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}

@@ -62,7 +62,10 @@ export function Newsletter() {
   }
 
   return (
-    <section className="py-20">
+    <section className="py-20 relative overflow-hidden">
+      {/* Standardized background to match other sections */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.02] via-primary/[0.01] to-secondary/[0.02]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_top,rgba(var(--accent-rgb),0.06),transparent_50%)]"></div>
       <div className="container mx-auto px-4">
         <Card className="max-w-2xl mx-auto glass-effect border-accent/20 bg-card/90 dark:bg-card/50 border-border/80 dark:border-accent/20 relative overflow-hidden">
           {/* Natural background elements */}

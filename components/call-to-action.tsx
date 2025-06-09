@@ -8,8 +8,9 @@ import { ArrowRight, Calendar, Heart, Sparkles } from "lucide-react"
 export function CallToAction() {
   return (
     <section className="py-20 relative overflow-hidden">
-      {/* Nebula background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-secondary/5 to-primary/10"></div>
+      {/* Standardized background to match other sections */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.02] via-primary/[0.01] to-secondary/[0.02]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_top,rgba(var(--accent-rgb),0.06),transparent_50%)]"></div>
 
       <div className="container mx-auto px-4 relative z-10">
         <Card className="max-w-4xl mx-auto glass-effect border-accent/30 relative overflow-hidden bg-background/80 dark:bg-background/20">

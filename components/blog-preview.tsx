@@ -45,7 +45,10 @@ export function BlogPreview() {
     })
   }
   return (
-    <section className="py-16 bg-muted/30 relative overflow-hidden">
+    <section className="py-16 relative overflow-hidden">
+      {/* Standardized background to match other sections */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.02] via-primary/[0.01] to-secondary/[0.02]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_top,rgba(var(--accent-rgb),0.06),transparent_50%)]"></div>
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
