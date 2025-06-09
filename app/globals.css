@@ -369,8 +369,9 @@ body {
 
 /* Enhanced header glass effect for better visibility */
 header.glass-effect {
-  background: rgba(249, 249, 249, 0.95) !important; /* More opaque for header */
-  backdrop-filter: blur(16px) saturate(180%);
+  background: rgba(249, 249, 249, 0.90) !important; /* More opaque for header */
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid rgba(209, 96, 48, 0.2);
   box-shadow: 0 4px 16px rgba(124, 47, 30, 0.1);
 }
@@ -382,8 +383,9 @@ header.glass-effect {
 }
 
 .dark header.glass-effect {
-  background: rgba(10, 6, 5, 0.95) !important; /* More opaque for dark header */
-  backdrop-filter: blur(16px) saturate(180%);
+  background: rgba(10, 6, 5, 0.90) !important; /* More opaque for dark header */
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid rgba(209, 96, 48, 0.3);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }

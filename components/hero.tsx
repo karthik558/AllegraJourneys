@@ -11,13 +11,14 @@ export function Hero() {
       {/* Nebula background */}
       <div className="absolute inset-0">
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          className="absolute inset-0 bg-cover bg-no-repeat"
           style={{
             backgroundImage: 'url(/img/astro/bg_main-nebula.jpg)',
-            opacity: 0.4
+            backgroundPosition: 'left bottom',
+            opacity: 0.5
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/60 to-background/80" />
+        <div className="absolute inset-0 bg-gradient-to-br from-background/75 via-background/60 to-background/75" />
       </div>
       
       {/* Cosmic stars overlay */}
