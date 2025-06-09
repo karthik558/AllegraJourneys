@@ -106,7 +106,7 @@ export function ImageGallery() {
               
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-playfair font-bold leading-tight">
                 Your Guide on This
-                <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-2">
+                <span className="block text-accent mt-2">
                   Sacred Journey
                 </span>
               </h2>

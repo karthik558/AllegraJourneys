@@ -56,11 +56,15 @@ export function BlogPreview() {
             <span className="text-sm font-medium text-accent">Sacred Wisdom</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 leading-tight">
-            Wisdom from the{" "}
-            <span className="text-accent">Sacred Blog</span>
+            Spiritual Insights
+            <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-2">
+              & Wisdom
+            </span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Explore deep insights on healing, spirituality, and ancient wisdom for modern life.
+          
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Explore deep insights on healing, spirituality, and ancient wisdom 
+            <span className="block mt-2 text-accent font-medium">for modern life</span>
           </p>
         </div>
 
