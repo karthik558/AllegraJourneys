@@ -162,7 +162,7 @@ export function AstrologySigns({ variant = 'grid', showDetails = false, maxSigns
                   alt={sign.name}
                   width={48}
                   height={48}
-                  className="opacity-80 hover:opacity-100 transition-opacity"
+                  className="zodiac-icon opacity-80 hover:opacity-100 transition-opacity"
                 />
                 {hoveredSign === sign.name && (
                   <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-background/95 backdrop-blur-sm border border-accent/20 rounded-lg shadow-lg text-xs whitespace-nowrap z-10">
@@ -182,7 +182,7 @@ export function AstrologySigns({ variant = 'grid', showDetails = false, maxSigns
             alt="Zodiac Wheel"
             width={160}
             height={160}
-            className="opacity-30"
+            className="zodiac-icon opacity-30"
           />
         </div>
       </div>
@@ -208,6 +208,7 @@ export function AstrologySigns({ variant = 'grid', showDetails = false, maxSigns
               alt={sign.name}
               width={32}
               height={32}
+              className="zodiac-icon"
             />
           </div>
         ))}
@@ -231,7 +232,7 @@ export function AstrologySigns({ variant = 'grid', showDetails = false, maxSigns
               alt={sign.name}
               width={60}
               height={60}
-              className="group-hover:scale-110 transition-transform duration-300"
+              className="zodiac-icon group-hover:scale-110 transition-transform duration-300"
             />
           </div>
           

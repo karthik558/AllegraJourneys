@@ -147,7 +147,7 @@ export function Pillars() {
                           alt={sign} 
                           width={32} 
                           height={32} 
-                          className="object-contain"
+                          className="zodiac-icon object-contain"
                         />
                       </div>
                     ))}

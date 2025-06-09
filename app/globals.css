@@ -3,50 +3,50 @@
 @tailwind utilities;
 
 :root {
-  --background: 90 15% 98%; /* Very light warm cream */
-  --foreground: 40 25% 15%; /* Deep forest brown */
-  --card: 85 20% 95%; /* Light sand beige */
-  --card-foreground: 40 25% 15%; /* Deep forest brown */
-  --popover: 85 20% 95%; /* Light sand beige */
-  --popover-foreground: 40 25% 15%; /* Deep forest brown */
-  --primary: 45 50% 56%; /* Golden sand #BEA261 - Main Primary */
-  --primary-foreground: 40 25% 15%; /* Deep forest brown */
-  --secondary: 45 18% 28%; /* Forest green-brown #746C45 - Main Secondary */
-  --secondary-foreground: 90 15% 98%; /* Very light warm cream */
-  --muted: 80 15% 85%; /* Light stone */
-  --muted-foreground: 45 18% 28%; /* Forest green-brown */
-  --accent: 45 50% 56%; /* Golden sand #BEA261 */
-  --accent-foreground: 40 25% 15%; /* Deep forest brown */
-  --accent-rgb: 190, 162, 97; /* Golden sand RGB */
-  --destructive: 8 70% 50%; /* Rich terracotta red #B25344 */
-  --destructive-foreground: 90 15% 98%; /* Very light warm cream */
-  --border: 75 15% 75%; /* Light earth border */
-  --input: 85 15% 90%; /* Very light input */
-  --ring: 45 50% 56%; /* Golden sand ring */
+  --background: 0 0% 98%; /* Distant Star White #F9F9F9 */
+  --foreground: 15 45% 11%; /* Warm Dust Brown #5A2B1A */
+  --card: 0 0% 96%; /* Slightly off-white */
+  --card-foreground: 15 45% 11%; /* Warm Dust Brown */
+  --popover: 0 0% 96%; /* Slightly off-white */
+  --popover-foreground: 15 45% 11%; /* Warm Dust Brown */
+  --primary: 15 64% 49%; /* Fiery Orange Glow #D16030 - Main Primary */
+  --primary-foreground: 0 0% 98%; /* Distant Star White */
+  --secondary: 149 25% 34%; /* Greenish Nebula Gas #3B715A - Client Required */
+  --secondary-foreground: 0 0% 98%; /* Distant Star White */
+  --muted: 20 15% 77%; /* Dim Star Glow #C2B6B0 */
+  --muted-foreground: 15 45% 11%; /* Warm Dust Brown */
+  --accent: 15 64% 49%; /* Fiery Orange Glow #D16030 */
+  --accent-foreground: 0 0% 98%; /* Distant Star White */
+  --accent-rgb: 209, 96, 48; /* Fiery Orange Glow RGB */
+  --destructive: 12 58% 31%; /* Deep Rust Red #7C2F1E */
+  --destructive-foreground: 0 0% 98%; /* Distant Star White */
+  --border: 20 15% 77%; /* Dim Star Glow */
+  --input: 0 0% 94%; /* Very light input */
+  --ring: 15 64% 49%; /* Fiery Orange Glow ring */
   --radius: 0.5rem;
 }
 
 .dark {
-  --background: 40 25% 8%; /* Deep forest floor */
-  --foreground: 85 20% 92%; /* Light sand */
-  --card: 40 25% 12%; /* Dark earth */
-  --card-foreground: 85 20% 92%; /* Light sand */
-  --popover: 40 25% 12%; /* Dark earth */
-  --popover-foreground: 85 20% 92%; /* Light sand */
-  --primary: 45 50% 56%; /* Golden sand #BEA261 - Main Primary */
-  --primary-foreground: 40 25% 8%; /* Deep forest floor */
-  --secondary: 45 18% 35%; /* Lighter forest green-brown for dark mode */
-  --secondary-foreground: 85 20% 92%; /* Light sand */
-  --muted: 40 15% 20%; /* Dark muted earth */
-  --muted-foreground: 75 15% 65%; /* Medium sand */
-  --accent: 45 50% 56%; /* Golden sand #BEA261 */
-  --accent-foreground: 40 25% 8%; /* Deep forest floor */
-  --accent-rgb: 190, 162, 97; /* Golden sand RGB */
-  --destructive: 8 65% 55%; /* Lighter terracotta red for dark mode */
-  --destructive-foreground: 85 20% 92%; /* Light sand */
-  --border: 40 15% 25%; /* Dark earth border */
-  --input: 40 15% 20%; /* Dark earth input */
-  --ring: 45 50% 56%; /* Golden sand ring */
+  --background: 30 25% 6%; /* Lighter Cosmic Black - softer dark */
+  --foreground: 0 0% 98%; /* Distant Star White #F9F9F9 */
+  --card: 30 20% 10%; /* Lighter cosmic cards */
+  --card-foreground: 0 0% 98%; /* Distant Star White */
+  --popover: 30 20% 10%; /* Lighter cosmic popover */
+  --popover-foreground: 0 0% 98%; /* Distant Star White */
+  --primary: 15 64% 49%; /* Fiery Orange Glow #D16030 - Main Primary */
+  --primary-foreground: 30 50% 2%; /* Deep Cosmic Black */
+  --secondary: 149 25% 34%; /* Greenish Nebula Gas #3B715A */
+  --secondary-foreground: 0 0% 98%; /* Distant Star White */
+  --muted: 18 50% 45%; /* Lighter Burnt Amber for better contrast */
+  --muted-foreground: 0 0% 85%; /* Brighter muted text for better readability */
+  --accent: 15 64% 49%; /* Fiery Orange Glow #D16030 */
+  --accent-foreground: 30 50% 2%; /* Deep Cosmic Black */
+  --accent-rgb: 209, 96, 48; /* Fiery Orange Glow RGB */
+  --destructive: 12 58% 31%; /* Deep Rust Red #7C2F1E */
+  --destructive-foreground: 0 0% 98%; /* Distant Star White */
+  --border: 18 40% 45%; /* Lighter Burnt Amber border */
+  --input: 30 25% 12%; /* Lighter cosmic input */
+  --ring: 15 64% 49%; /* Fiery Orange Glow ring */
 }
 
 /* Enhanced smooth scrolling and visual improvements */
@@ -360,69 +360,69 @@ body {
   background: radial-gradient(circle, var(--tw-gradient-stops));
 }
 
-/* Glass effect for cards - Earth tone version */
+/* Glass effect for cards - Nebula tone version */
 .glass-effect {
-  background: rgba(184, 115, 51, 0.05); /* Warm terracotta tint */
+  background: rgba(209, 96, 48, 0.05); /* Fiery Orange Glow tint */
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(184, 115, 51, 0.15); /* Terracotta border */
+  border: 1px solid rgba(209, 96, 48, 0.15); /* Fiery Orange border */
 }
 
 /* Enhanced header glass effect for better visibility */
 header.glass-effect {
-  background: rgba(245, 240, 230, 0.95) !important; /* More opaque for header */
+  background: rgba(249, 249, 249, 0.95) !important; /* More opaque for header */
   backdrop-filter: blur(16px) saturate(180%);
-  border-bottom: 1px solid rgba(184, 115, 51, 0.2);
-  box-shadow: 0 4px 16px rgba(120, 85, 60, 0.1);
+  border-bottom: 1px solid rgba(209, 96, 48, 0.2);
+  box-shadow: 0 4px 16px rgba(124, 47, 30, 0.1);
 }
 
 .dark .glass-effect {
-  background: rgba(25, 15, 8, 0.6); /* Dark earth background */
+  background: rgba(10, 6, 5, 0.6); /* Deep Cosmic Black background */
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(184, 115, 51, 0.2); /* Subtle terracotta border */
+  border: 1px solid rgba(209, 96, 48, 0.2); /* Subtle Fiery Orange border */
 }
 
 .dark header.glass-effect {
-  background: rgba(25, 15, 8, 0.95) !important; /* More opaque for dark header */
+  background: rgba(10, 6, 5, 0.95) !important; /* More opaque for dark header */
   backdrop-filter: blur(16px) saturate(180%);
-  border-bottom: 1px solid rgba(184, 115, 51, 0.3);
+  border-bottom: 1px solid rgba(209, 96, 48, 0.3);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
-/* Blog page light mode improvements - Earth tone version */
+/* Blog page light mode improvements - Nebula tone version */
 .light .glass-effect {
-  background: rgba(245, 240, 230, 0.95) !important; /* Warm cream background */
-  border: 1px solid rgba(120, 85, 60, 0.15) !important; /* Brown border */
+  background: rgba(249, 249, 249, 0.95) !important; /* Distant Star White background */
+  border: 1px solid rgba(194, 182, 176, 0.15) !important; /* Dim Star Glow border */
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px rgba(120, 85, 60, 0.08); /* Soft brown shadow */
+  box-shadow: 0 4px 12px rgba(124, 47, 30, 0.08); /* Deep Rust Red shadow */
 }
 
 .light .glass-effect:hover {
-  background: rgba(245, 240, 230, 0.98) !important; /* Lighter cream on hover */
-  border: 1px solid rgba(184, 115, 51, 0.25) !important; /* Terracotta border on hover */
-  box-shadow: 0 8px 24px rgba(120, 85, 60, 0.12); /* Enhanced brown shadow */
+  background: rgba(249, 249, 249, 0.98) !important; /* Brighter white on hover */
+  border: 1px solid rgba(209, 96, 48, 0.25) !important; /* Fiery Orange border on hover */
+  box-shadow: 0 8px 24px rgba(124, 47, 30, 0.12); /* Enhanced rust shadow */
 }
 
-/* Improved card contrast in light mode - Earth tone version */
+/* Improved card contrast in light mode - Nebula tone version */
 .light .bg-card\/90 {
-  background-color: rgba(245, 240, 230, 0.98) !important; /* Warm cream */
-  border: 1px solid rgba(120, 85, 60, 0.18) !important; /* Brown border */
+  background-color: rgba(249, 249, 249, 0.98) !important; /* Distant Star White */
+  border: 1px solid rgba(194, 182, 176, 0.18) !important; /* Dim Star Glow border */
 }
 
-/* Input field improvements for light mode - Earth tone version */
+/* Input field improvements for light mode - Nebula tone version */
 .light .bg-background\/80 {
-  background-color: rgba(240, 235, 225, 0.95) !important; /* Light earth tone */
-  border: 1px solid rgba(120, 85, 60, 0.2) !important; /* Brown border */
+  background-color: rgba(249, 249, 249, 0.95) !important; /* Distant Star White */
+  border: 1px solid rgba(194, 182, 176, 0.2) !important; /* Dim Star Glow border */
 }
 
-/* Filter button improvements - Earth tone version */
+/* Filter button improvements - Nebula tone version */
 .light button.glass-effect {
-  background: rgba(240, 235, 225, 0.9) !important; /* Light earth background */
-  border: 1px solid rgba(120, 85, 60, 0.18) !important; /* Brown border */
+  background: rgba(249, 249, 249, 0.9) !important; /* Distant Star White background */
+  border: 1px solid rgba(194, 182, 176, 0.18) !important; /* Dim Star Glow border */
   color: hsl(var(--foreground)) !important;
 }
 
 .light button.glass-effect:hover {
-  background: hsl(var(--accent)) !important; /* Terracotta background */
+  background: hsl(var(--accent)) !important; /* Fiery Orange background */
   color: hsl(var(--accent-foreground)) !important;
   border: 1px solid hsl(var(--accent)) !important;
 }
@@ -516,9 +516,9 @@ header.glass-effect {
   color: hsl(var(--foreground));
 }
 
-/* Gradient text effect for special headings - Earth tone version */
+/* Gradient text effect for special headings - Nebula tone version */
 .gradient-text {
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--secondary)));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -529,7 +529,7 @@ header.glass-effect {
 }
 
 .light .gradient-text {
-  background: linear-gradient(135deg, hsl(25 45% 25%), hsl(35 60% 40%));
+  background: linear-gradient(135deg, #D16030, #3B715A); /* Fiery Orange to Green Nebula */
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -540,7 +540,7 @@ header.glass-effect {
 }
 
 .dark .gradient-text {
-  background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+  background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--secondary)));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1193,4 +1193,155 @@ footer a {
 
 .animate-zodiacSpin {
   animation: zodiacSpin 30s linear infinite;
+}
+
+/* Dark mode zodiac sign icon visibility fixes */
+.dark .zodiac-icon {
+  filter: invert(1) brightness(1.2) contrast(1.1);
+}
+
+.light .zodiac-icon {
+  filter: none;
+}
+
+/* Additional astrology icon fixes for dark mode */
+.dark img[src*="/img/astro/signs/"] {
+  filter: invert(1) brightness(1.2) contrast(1.1);
+}
+
+.dark img[src*="/img/astro/zodiac-wheel"] {
+  filter: invert(1) brightness(0.8) contrast(1.1);
+}
+
+.light img[src*="/img/astro/signs/"],
+.light img[src*="/img/astro/zodiac-wheel"] {
+  filter: none;
+}
+
+/* Contact page specific enhancements for better visibility */
+.contact-description {
+  color: hsl(var(--foreground)) !important;
+  font-weight: 600 !important;
+  z-index: 100 !important;
+  position: relative !important;
+}
+
+.light .contact-description {
+  color: hsl(15 45% 11%) !important; /* Warm Dust Brown */
+}
+
+.dark .contact-description {
+  color: hsl(0 0% 98%) !important; /* Distant Star White */
+}
+
+.ready-book-card {
+  background: linear-gradient(135deg, hsl(var(--accent) / 0.4), hsl(var(--secondary) / 0.3)) !important;
+  border: 2px solid hsl(var(--accent) / 0.5) !important;
+  box-shadow: 0 8px 32px hsl(var(--accent) / 0.2) !important;
+  z-index: 100 !important;
+  position: relative !important;
+}
+
+.ready-book-text {
+  color: hsl(var(--foreground)) !important;
+  font-weight: 600 !important;
+  z-index: 101 !important;
+  position: relative !important;
+}
+
+.light .ready-book-text {
+  color: hsl(15 45% 11%) !important; /* Warm Dust Brown */
+}
+
+.dark .ready-book-text {
+  color: hsl(0 0% 98%) !important; /* Distant Star White */
+}
+
+/* Ensure contact page main content is above all backgrounds */
+main[class*="pt-24"] {
+  z-index: 10 !important;
+  position: relative !important;
+}
+
+/* Contact page specific container fixes */
+.container.mx-auto {
+  z-index: 20 !important;
+  position: relative !important;
+}
+
+/* Disable backdrop filters for contact elements that might be causing fading */
+.contact-description {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.ready-book-card {
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+/* Ensure text is never affected by backdrop filters */
+.ready-book-text, .contact-description {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  isolation: isolate !important;
+}
+
+/* Contact page button hover fixes */
+
+/* Back to Home ghost button - ensure white text on hover in dark mode */
+.dark button[variant="ghost"]:hover,
+.dark .hover\:bg-accent\/10:hover {
+  color: white !important;
+}
+
+.dark button[variant="ghost"]:hover *,
+.dark .hover\:bg-accent\/10:hover * {
+  color: white !important;
+}
+
+/* More specific targeting for the Back to Home button in dark mode */
+.dark .mb-4.relative.z-50 button:hover,
+.dark .mb-4.relative.z-50 a:hover {
+  color: white !important;
+}
+
+.dark .mb-4.relative.z-50 button:hover *,
+.dark .mb-4.relative.z-50 a:hover * {
+  color: white !important;
+}
+
+/* Contact page Book Your Session button - ensure proper styling in both modes */
+.contact-book-button {
+  background-color: hsl(var(--accent)) !important;
+  color: white !important;
+  transition: all 0.2s ease !important;
+}
+
+.contact-book-button:hover {
+  background-color: hsl(var(--accent) / 0.9) !important;
+  color: white !important;
+}
+
+.contact-back-button {
+  transition: all 0.2s ease !important;
+}
+
+.light .contact-back-button:hover {
+  color: hsl(var(--accent)) !important;
+  background-color: hsl(var(--accent) / 0.1) !important;
+}
+
+/* Keep arrow black in light mode, only change text color */
+.light .contact-back-button:hover .lucide {
+  color: black !important;
+}
+
+.dark .contact-back-button:hover {
+  color: white !important;
+  background-color: hsl(var(--accent) / 0.1) !important;
+}
+
+.dark .contact-back-button:hover .lucide {
+  color: white !important;
 }

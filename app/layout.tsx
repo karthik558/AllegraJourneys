@@ -44,7 +44,7 @@ export default function RootLayout({
           storageKey="allegra-theme"
           themes={['light', 'dark', 'system']}
         >
-          <div className="relative min-h-screen bg-gradient-to-br from-background via-background/95 to-primary/10">
+          <div className="relative min-h-screen bg-gradient-to-br from-background via-background/95 to-accent/5">
             <AstrologyBackground />
             <Header />
             {children}

@@ -8,8 +8,8 @@ import { ArrowRight, Calendar, Heart, Sparkles } from "lucide-react"
 export function CallToAction() {
   return (
     <section className="py-20 relative overflow-hidden">
-      {/* Elegant background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-primary/5 to-accent/10"></div>
+      {/* Nebula background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-secondary/5 to-primary/10"></div>
 
       <div className="container mx-auto px-4 relative z-10">
         <Card className="max-w-4xl mx-auto glass-effect border-accent/30 relative overflow-hidden bg-background/80 dark:bg-background/20">
@@ -43,7 +43,7 @@ export function CallToAction() {
 
             <h2 className="text-4xl md:text-6xl font-playfair font-bold leading-tight">
               Your Transformation
-              <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-accent via-secondary to-primary bg-clip-text text-transparent">
                 Awaits
               </span>
             </h2>

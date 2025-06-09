@@ -85,7 +85,7 @@ export function AstrologyBackground() {
               alt=""
               width={element.size * 1.5}
               height={element.size * 1.5}
-              className="opacity-15 hover:opacity-30 transition-opacity duration-500"
+              className="zodiac-icon opacity-15 hover:opacity-30 transition-opacity duration-500"
             />
           </div>
         )
@@ -188,7 +188,7 @@ export function AstrologyBackground() {
           alt=""
           width={120}
           height={120}
-          className="animate-orbit"
+          className="zodiac-icon animate-orbit"
         />
       </div>
     </div>
