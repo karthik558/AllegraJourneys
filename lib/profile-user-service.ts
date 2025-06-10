@@ -112,19 +112,35 @@ class ProfileUserService {
   // Get all users from user_profiles table
   async getAllUsers(): Promise<AppUser[]> {
     try {
+      console.log('Getting current user first...')
+      const currentUser = await this.getCurrentUser()
+      console.log('Current user:', currentUser)
+      
+      console.log('Fetching all user profiles...')
       const { data: profiles, error } = await supabase
         .from('user_profiles')
         .select('*')
         .order('created_at', { ascending: false })
 
+      console.log('Raw query result:', { profiles, error })
+
       if (error) {
         console.error('Error fetching user profiles:', error)
+        console.error('Error details:', {
+          code: error.code,
+          message: error.message,
+          details: error.details,
+          hint: error.hint
+        })
         return []
       }
 
       if (!profiles) {
+        console.log('No profiles returned from query')
         return []
       }
+
+      console.log(`Found ${profiles.length} profiles:`, profiles)
 
       return profiles.map(profile => ({
         id: profile.id,
@@ -139,7 +155,7 @@ class ProfileUserService {
           location: profile.location,
         },
         metadata: {
-          lastLogin: null, // Would need to join with auth.users for this
+          lastLogin: undefined, // Would need to join with auth.users for this
           isActive: profile.is_active,
           emailVerified: true, // Assume verified if they have a profile
           createdAt: profile.created_at,
@@ -180,7 +196,7 @@ class ProfileUserService {
           location: profile.location,
         },
         metadata: {
-          lastLogin: null,
+          lastLogin: undefined,
           isActive: profile.is_active,
           emailVerified: true,
           createdAt: profile.created_at,
@@ -206,6 +222,7 @@ class ProfileUserService {
             role: userInsert.role || 'user',
             firstName: userInsert.profile?.firstName,
             lastName: userInsert.profile?.lastName,
+            permissions: userInsert.permissions || [],
           }
         }
       })
@@ -219,7 +236,10 @@ class ProfileUserService {
         throw new Error('No user returned from signup')
       }
 
-      // The trigger should automatically create the profile, but let's verify/update it
+      // Wait a moment for the trigger to complete
+      await new Promise(resolve => setTimeout(resolve, 1000))
+
+      // Update the profile with all the details (trigger might not have all data)
       const { data: profile, error: profileError } = await supabase
         .from('user_profiles')
         .upsert({
@@ -240,10 +260,14 @@ class ProfileUserService {
 
       if (profileError) {
         console.error('Error creating user profile:', profileError)
-        // Don't throw here, as the auth user was created successfully
+        // Still return the user even if profile update failed
       }
 
-      return {
+      console.log('Profile upsert result:', profile)
+      console.log('Permissions set:', userInsert.permissions)
+
+      // Return the created user data
+      const createdUser: AppUser = {
         id: authData.user.id,
         email: authData.user.email || '',
         role: (userInsert.role as 'admin' | 'user' | 'moderator') || 'user',
@@ -260,10 +284,13 @@ class ProfileUserService {
           isActive: true,
           emailVerified: !!authData.user.email_confirmed_at,
           createdAt: authData.user.created_at,
-          updatedAt: authData.user.updated_at || authData.user.created_at,
+          updatedAt: profile?.updated_at || authData.user.updated_at || authData.user.created_at,
         },
         permissions: userInsert.permissions || [],
       }
+
+      console.log('User created successfully:', createdUser)
+      return createdUser
     } catch (error) {
       console.error('Error in createUser:', error)
       throw error
@@ -273,36 +300,51 @@ class ProfileUserService {
   // Update user profile
   async updateUser(id: string, userUpdate: UserUpdate): Promise<AppUser | null> {
     try {
+      console.log('Updating user profile for ID:', id, 'with data:', userUpdate)
+      console.log('Permissions being set:', userUpdate.permissions)
+      
+      // Build the update object
+      const updateData: any = {
+        role: userUpdate.role,
+        first_name: userUpdate.profile?.firstName,
+        last_name: userUpdate.profile?.lastName,
+        avatar_url: userUpdate.profile?.avatar,
+        bio: userUpdate.profile?.bio,
+        phone: userUpdate.profile?.phone,
+        location: userUpdate.profile?.location,
+        permissions: userUpdate.permissions || [],
+      }
+
+      // Only update email if it's provided and different
+      if (userUpdate.email) {
+        updateData.email = userUpdate.email
+      }
+
       // Update the profile in user_profiles table
       const { data: profile, error: profileError } = await supabase
         .from('user_profiles')
-        .update({
-          role: userUpdate.role,
-          first_name: userUpdate.profile?.firstName,
-          last_name: userUpdate.profile?.lastName,
-          avatar_url: userUpdate.profile?.avatar,
-          bio: userUpdate.profile?.bio,
-          phone: userUpdate.profile?.phone,
-          location: userUpdate.profile?.location,
-          permissions: userUpdate.permissions,
-        })
+        .update(updateData)
         .eq('id', id)
         .select()
         .single()
 
       if (profileError) {
         console.error('Error updating user profile:', profileError)
-        return null
+        throw new Error(`Failed to update user profile: ${profileError.message}`)
       }
+
+      console.log('Profile updated successfully:', profile)
 
       // If updating email, also update auth user (only if current user)
       const currentUser = await this.getCurrentUser()
       if (userUpdate.email && currentUser && currentUser.id === id) {
+        console.log('Updating auth user email...')
         const { error: authError } = await supabase.auth.updateUser({
           email: userUpdate.email
         })
         if (authError) {
           console.error('Error updating auth email:', authError)
+          // Don't throw here, profile update was successful
         }
       }
 
@@ -319,7 +361,7 @@ class ProfileUserService {
           location: profile.location,
         },
         metadata: {
-          lastLogin: null,
+          lastLogin: undefined,
           isActive: profile.is_active,
           emailVerified: true,
           createdAt: profile.created_at,
@@ -329,7 +371,7 @@ class ProfileUserService {
       }
     } catch (error) {
       console.error('Error in updateUser:', error)
-      return null
+      throw error
     }
   }
 

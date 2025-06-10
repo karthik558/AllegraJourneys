@@ -112,7 +112,9 @@ export function UserManagement({ onStatsUpdate }: UserManagementProps) {
   const loadUsers = async () => {
     try {
       setLoading(true)
+      console.log('Loading users...')
       const allUsers = await profileUserService.getAllUsers()
+      console.log('Loaded users:', allUsers)
       setUsers(allUsers)
     } catch (error) {
       console.error('Error loading users:', error)
@@ -160,10 +162,13 @@ export function UserManagement({ onStatsUpdate }: UserManagementProps) {
         permissions: editingUser.permissions || []
       }
 
+      console.log('Creating user with data:', userInsert)
       const newUser = await profileUserService.createUser(userInsert)
       
       if (newUser) {
-        setUsers(prev => [newUser, ...prev])
+        console.log('User created successfully:', newUser)
+        // Refresh the entire user list to ensure we have the latest data
+        await loadUsers()
         setIsCreateModalOpen(false)
         resetForm()
         onStatsUpdate?.()
@@ -193,10 +198,13 @@ export function UserManagement({ onStatsUpdate }: UserManagementProps) {
         permissions: editingUser.permissions || []
       }
 
+      console.log('Updating user with data:', userUpdate)
       const updatedUser = await profileUserService.updateUser(selectedUser.id, userUpdate)
       
       if (updatedUser) {
-        setUsers(prev => prev.map(user => user.id === selectedUser.id ? updatedUser : user))
+        console.log('User updated successfully:', updatedUser)
+        // Refresh the entire user list to ensure we have the latest data
+        await loadUsers()
         setIsEditModalOpen(false)
         setSelectedUser(null)
         resetForm()
@@ -307,12 +315,21 @@ export function UserManagement({ onStatsUpdate }: UserManagementProps) {
   }
 
   const handlePermissionChange = (permission: string, checked: boolean) => {
-    setEditingUser(prev => ({
-      ...prev,
-      permissions: checked 
-        ? [...(prev.permissions || []), permission]
-        : (prev.permissions || []).filter(p => p !== permission)
-    }))
+    console.log(`Permission change: ${permission} = ${checked}`)
+    setEditingUser(prev => {
+      const currentPermissions = prev.permissions || []
+      const newPermissions = checked 
+        ? [...currentPermissions, permission]
+        : currentPermissions.filter(p => p !== permission)
+      
+      console.log('Previous permissions:', currentPermissions)
+      console.log('New permissions:', newPermissions)
+      
+      return {
+        ...prev,
+        permissions: newPermissions
+      }
+    })
   }
 
   return (
