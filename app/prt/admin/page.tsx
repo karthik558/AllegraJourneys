@@ -48,6 +48,8 @@ import { LoginForm } from "@/components/login-form"
 import { AdminSocialLinks } from "@/components/admin-social-links"
 import { AdminTestimonials } from "@/components/admin-testimonials"
 import { supabaseTestimonialService } from "@/lib/supabase-testimonial-service"
+import { profileUserService } from "@/lib/profile-user-service"
+import { UserManagement } from "@/components/admin-user-management-profile"
 import dynamic from 'next/dynamic'
 
 // Dynamically import the markdown editor to avoid SSR issues
@@ -83,6 +85,9 @@ interface AdminStats {
   totalTestimonials: number
   activeTestimonials: number
   averageRating: number
+  totalUsers: number
+  activeUsers: number
+  adminUsers: number
 }
 
 export default function AdminPage() {
@@ -104,7 +109,10 @@ export default function AdminPage() {
     pendingBookings: 0,
     totalTestimonials: 0,
     activeTestimonials: 0,
-    averageRating: 0
+    averageRating: 0,
+    totalUsers: 0,
+    activeUsers: 0,
+    adminUsers: 0
   })
 
   // Editor state
@@ -179,6 +187,7 @@ export default function AdminPage() {
       const blogStats = await supabaseBlogService.getStats()
       const bookingStats = await supabaseBookingService.getStats()
       const testimonialStats = await supabaseTestimonialService.getStats()
+      const userStats = await profileUserService.getUserStats()
       setStats({
         totalSubscribers: newsletterStats.active,
         totalPosts: blogStats.total,
@@ -190,7 +199,10 @@ export default function AdminPage() {
         pendingBookings: bookingStats.pending,
         totalTestimonials: testimonialStats.total,
         activeTestimonials: testimonialStats.active,
-        averageRating: testimonialStats.averageRating
+        averageRating: testimonialStats.averageRating,
+        totalUsers: userStats.total,
+        activeUsers: userStats.active,
+        adminUsers: userStats.admins
       })
     } catch (error) {
       console.error('Error loading data:', error)
@@ -700,6 +712,25 @@ export default function AdminPage() {
                   </div>
                 </CardContent>
               </Card>
+
+              <Card className="glass-effect">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Platform Users</p>
+                      <p className="text-3xl font-bold text-foreground">{stats.totalUsers}</p>
+                      <p className="text-xs text-accent mt-1">{stats.activeUsers} active users</p>
+                    </div>
+                    <div className="p-3 bg-accent/10 rounded-full">
+                      <Users className="w-8 h-8 text-accent" />
+                    </div>
+                  </div>
+                  <div className="flex justify-between text-xs text-muted-foreground">
+                    <span>Admins: {stats.adminUsers}</span>
+                    <span>Active: {stats.activeUsers}</span>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
 
             {/* Activity Chart */}
@@ -907,6 +938,15 @@ export default function AdminPage() {
                       <Quote className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
                       <span className="hidden sm:inline">Testimonials</span>
                       <span className="sm:hidden">Test</span>
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="users"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
+                    >
+                      <Users className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Users</span>
+                      <span className="sm:hidden">Users</span>
                       <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
                     </TabsTrigger>
                     <TabsTrigger 
@@ -1327,6 +1367,13 @@ export default function AdminPage() {
             <TabsContent value="testimonials" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
               <div className="p-3 sm:p-6">
                 <AdminTestimonials onStatsUpdate={handleTestimonialStatsUpdate} />
+              </div>
+            </TabsContent>
+
+            {/* Users Tab */}
+            <TabsContent value="users" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-3 sm:p-6">
+                <UserManagement onStatsUpdate={loadData} />
               </div>
             </TabsContent>
 
