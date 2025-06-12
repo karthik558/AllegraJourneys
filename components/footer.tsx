@@ -4,12 +4,10 @@ import Link from "next/link"
 import Image from "next/image"
 import { useTheme } from "next-themes"
 import { useState, useEffect } from "react"
-import { useTranslations } from "@/hooks/use-translations"
 
 export function Footer() {
   const { theme, systemTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
-  const { t } = useTranslations()
 
   useEffect(() => {
     setMounted(true)
@@ -53,43 +51,43 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground">{t('footer.services', 'Services')}</h4>
+            <h4 className="font-semibold text-foreground">Pillars</h4>
             <div className="space-y-2 text-sm">
               <Link href="/jyotish" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
-                {t('header.jyotish', 'Jyotish')}
+                Jyotish
               </Link>
               <Link href="/somatic" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
-                {t('header.somatic', 'Somatic Release')}
+                Somatic-Emotional Release
               </Link>
               <Link href="/yogic-path" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
-                {t('header.yogicPath', 'Yogic Path')}
+                Yogic Path
               </Link>
             </div>
           </div>
 
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground">{t('footer.connect', 'Connect')}</h4>
+            <h4 className="font-semibold text-foreground">Connect</h4>
             <div className="space-y-2 text-sm">
               <Link href="/contact" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
-                {t('header.contact', 'Contact')}
+                Contact
               </Link>
               <Link href="/about" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
-                {t('footer.about', 'About')}
+                About
               </Link>
               <Link href="/testimonials" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
-                {t('footer.testimonials', 'Testimonials')}
+                Testimonials
               </Link>
             </div>
           </div>
 
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground">{t('footer.legal', 'Legal')}</h4>
+            <h4 className="font-semibold text-foreground">Legal</h4>
             <div className="space-y-2 text-sm">
               <Link href="/privacy" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
-                {t('footer.privacyPolicy', 'Privacy Policy')}
+                Privacy Policy
               </Link>
               <Link href="/terms" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
-                {t('footer.termsOfService', 'Terms of Service')}
+                Terms of Service
               </Link>
               <Link href="/privacy-settings" className="block hover:text-accent transition-colors text-foreground/80 hover:text-accent">
                 Cookie Settings
@@ -100,7 +98,7 @@ export function Footer() {
 
         <div className="border-t border-border/50 mt-8 pt-8 text-center text-sm text-foreground/80">
           <p>
-            &copy; 2025. {t('footer.copyrightText', 'Designed & Developed by')}{" "}
+            &copy; 2025. Designed & Developed by{" "}
             <Link 
               href="https://karthiklal.in" 
               target="_blank" 

@@ -4,43 +4,38 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useTranslations } from "@/hooks/use-translations"
+
+const galleryImages = [
+  {
+    id: 1,
+    src: "/img/image1.jpg",
+    alt: "Allegra - Sacred Healing Space",
+    title: "Sacred Healing Space"
+  },
+  {
+    id: 2,
+    src: "/img/image2.jpg", 
+    alt: "Allegra - Jyotish Reading Session",
+    title: "Jyotish Consultation"
+  },
+  {
+    id: 3,
+    src: "/img/image3.jpg",
+    alt: "Allegra - Somatic Healing Work",
+    title: "Somatic Healing"
+  },
+  {
+    id: 4,
+    src: "/img/image4.jpg",
+    alt: "Allegra - Yogic Path Practice",
+    title: "Yogic Path Journey"
+  }
+]
 
 export function ImageGallery() {
-  const { t } = useTranslations()
   const [selectedImage, setSelectedImage] = useState<number | null>(null)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-
-  // Generate gallery images with translations
-  const getGalleryImages = () => [
-    {
-      id: 1,
-      src: "/img/image1.jpg",
-      alt: t('imageGallery.images.space.alt', 'Allegra - Sacred Healing Space'),
-      title: t('imageGallery.images.space.title', 'Sacred Healing Space')
-    },
-    {
-      id: 2,
-      src: "/img/image2.jpg", 
-      alt: t('imageGallery.images.jyotish.alt', 'Allegra - Jyotish Reading Session'),
-      title: t('imageGallery.images.jyotish.title', 'Jyotish Consultation')
-    },
-    {
-      id: 3,
-      src: "/img/image3.jpg",
-      alt: t('imageGallery.images.somatic.alt', 'Allegra - Somatic Healing Work'),
-      title: t('imageGallery.images.somatic.title', 'Somatic Healing')
-    },
-    {
-      id: 4,
-      src: "/img/image4.jpg",
-      alt: t('imageGallery.images.yogic.alt', 'Allegra - Yogic Path Practice'),
-      title: t('imageGallery.images.yogic.title', 'Yogic Path Journey')
-    }
-  ]
-
-  const galleryImages = getGalleryImages()
 
   const openGallery = (index: number) => {
     setCurrentIndex(index)
@@ -106,37 +101,37 @@ export function ImageGallery() {
             <div className="space-y-6 lg:pr-8">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
                 <span className="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
-                <span className="text-sm font-medium text-accent">{t('imageGallery.badge', 'Meet Allegra')}</span>
+                <span className="text-sm font-medium text-accent">Meet Allegra</span>
               </div>
               
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-playfair font-bold leading-tight">
-                {t('imageGallery.title', 'Your Guide on This')}
+                Your Guide on This
                 <span className="block text-accent mt-2">
-                  {t('imageGallery.titleAccent', 'Sacred Journey')}
+                  Sacred Journey
                 </span>
               </h2>
               
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                {t('imageGallery.description', 'With years of experience in ancient healing arts and modern therapeutic approaches, I create a safe and sacred space for your transformation. Each session is a unique blend of wisdom traditions tailored to your soul\'s calling.')}
+                With years of experience in ancient healing arts and modern therapeutic approaches, 
+                I create a safe and sacred space for your transformation. Each session is a unique 
+                blend of wisdom traditions tailored to your soul's calling.
               </p>
 
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 bg-accent rounded-full"></div>
-                  <span className="text-sm md:text-base text-muted-foreground">{t('imageGallery.credentials.jyotish', 'Certified Jyotish practitioner')}</span>
+                  <span className="text-sm md:text-base text-muted-foreground">Certified Jyotish practitioner</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 bg-primary rounded-full"></div>
-                  <span className="text-sm md:text-base text-muted-foreground">{t('imageGallery.credentials.somatic', 'Trauma-informed somatic therapist')}</span>
+                  <span className="text-sm md:text-base text-muted-foreground">Trauma-informed somatic therapist</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 bg-accent rounded-full"></div>
-                  <span className="text-sm md:text-base text-muted-foreground">{t('imageGallery.credentials.yogic', 'Dedicated yogic path practitioner')}</span>
+                  <span className="text-sm md:text-base text-muted-foreground">Dedicated yogic path practitioner</span>
                 </div>
               </div>
-            </div>
-
-            {/* Image Gallery - Right Side */}
+            </div>            {/* Image Gallery - Right Side */}
             <div className="relative order-first lg:order-last">
               <div className="relative w-full mx-auto lg:mx-0 lg:ml-auto flex justify-center lg:justify-end px-4 sm:px-6 md:px-4 lg:px-0">
                 {/* Beautiful Arc Gallery Layout */}
@@ -228,7 +223,7 @@ export function ImageGallery() {
                                   ? 'translate-y-0 opacity-100 scale-100' 
                                   : 'translate-y-6 opacity-0 scale-95'
                               }`}>
-                                {t('imageGallery.clickToOpen', 'Click to open gallery')}
+                                Click to open gallery
                               </p>
                             </div>
                           </div>

@@ -1,22 +1,16 @@
-"use client"
-
 import type { Metadata } from "next"
 import { Testimonials } from "@/components/testimonials"
 import { CallToAction } from "@/components/call-to-action"
-import { useTranslations } from "next-intl"
 
-// Note: Metadata export is commented out as it's not compatible with client components
-// export const metadata: Metadata = {
-//   title: "Allegra | Testimonials",
-//   description: "Read genuine reviews and testimonials from clients who have experienced transformational healing through Jyotish readings, Somatic-Emotional Release sessions, and Yogic Path guidance.",
-// }
+export const metadata: Metadata = {
+  title: "Allegra | Testimonials",
+  description: "Read genuine reviews and testimonials from clients who have experienced transformational healing through Jyotish readings, Somatic-Emotional Release sessions, and Yogic Path guidance.",
+}
 
 // Required for Cloudflare Pages deployment
 export const runtime = 'edge'
 
 export default function TestimonialsPage() {
-  const t = useTranslations('testimonials')
-  
   return (
     <main className="min-h-screen">
       {/* Modern Hero Section */}
@@ -38,20 +32,22 @@ export default function TestimonialsPage() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8">
               <div className="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
-              <span className="text-sm font-medium text-accent">{t('clientReviews')}</span>
+              <span className="text-sm font-medium text-accent">Client Reviews</span>
             </div>
 
             {/* Main heading with enhanced typography */}
             <h1 className="text-6xl md:text-7xl lg:text-8xl font-playfair font-bold mb-8 leading-tight">
-              {t('title')}
+              Client
               <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-4">
-                {t('titleHighlight')}
+                Testimonials
               </span>
             </h1>
             
             {/* Subtitle with better spacing */}
             <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed mb-12 max-w-4xl mx-auto font-light">
-              {t('description')}
+              Read genuine reviews and testimonials from clients who have experienced transformational healing 
+              through Jyotish readings, Somatic-Emotional Release sessions, and Yogic Path guidance. 
+              Discover how these sacred practices have supported their journey to greater wholeness and authentic living.
             </p>
             
             {/* Enhanced divider */}

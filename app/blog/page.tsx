@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { useTranslations } from "next-intl"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -14,24 +13,11 @@ import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
 const categories = ["All", "Jyotish", "Somatic", "Yogic Path", "Astrology"]
 
 export default function BlogPage() {
-  const t = useTranslations('blog')
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [filteredPosts, setFilteredPosts] = useState<BlogPost[]>([])
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
   const [loading, setLoading] = useState(true)
-
-  // Helper function to get translated category names
-  const getCategoryTranslation = (category: string) => {
-    const categoryMap: { [key: string]: string } = {
-      'All': t('categoryAll'),
-      'Jyotish': t('categoryJyotish'),
-      'Somatic': t('categorySomatic'),
-      'Yogic Path': t('categoryYogicPath'),
-      'Astrology': t('categoryAstrology')
-    }
-    return categoryMap[category] || category
-  }
 
   useEffect(() => {
     const loadPosts = async () => {
@@ -98,10 +84,10 @@ export default function BlogPage() {
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4 gradient-text leading-tight pb-2">
-            {t('title')}
+            Spiritual Insights & Wisdom
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t('subtitle')}
+            Explore articles on Jyotish, somatic healing, and the yogic path to support your spiritual journey.
           </p>
         </div>
 
@@ -110,7 +96,7 @@ export default function BlogPage() {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
             <Input
-              placeholder={t('searchPlaceholder')}
+              placeholder="Search articles..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10 glass-effect bg-background/80 border-border/80 dark:bg-background/50 dark:border-border/50"
@@ -126,7 +112,7 @@ export default function BlogPage() {
                 className="glass-effect bg-background/80 border-border/80 dark:bg-background/30 dark:border-border/50"
               >
                 <Filter className="w-4 h-4 mr-1" />
-                {getCategoryTranslation(category)}
+                {category}
               </Button>
             ))}
           </div>
@@ -136,15 +122,15 @@ export default function BlogPage() {
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20">
             <Loader2 className="h-8 w-8 animate-spin text-accent mb-4" />
-            <p className="text-muted-foreground">{t('loadingWisdom')}</p>
+            <p className="text-muted-foreground">Loading sacred wisdom...</p>
           </div>
         ) : filteredPosts.length === 0 ? (
           <div className="text-center py-20">
-            <h3 className="text-2xl font-playfair font-bold mb-4">{t('noArticlesFound')}</h3>
+            <h3 className="text-2xl font-playfair font-bold mb-4">No articles found</h3>
             <p className="text-muted-foreground mb-8">
               {searchTerm || selectedCategory !== "All" 
-                ? t('tryAdjustingFilters')
-                : t('preparingWisdom')}
+                ? "Try adjusting your search or filter criteria." 
+                : "The sacred writings are being prepared. Check back soon for wisdom."}
             </p>
             {(searchTerm || selectedCategory !== "All") && (
               <Button 
@@ -154,7 +140,7 @@ export default function BlogPage() {
                 }}
                 variant="outline"
               >
-                {t('clearFilters')}
+                Clear filters
               </Button>
             )}
           </div>
@@ -163,7 +149,7 @@ export default function BlogPage() {
         {/* Featured Posts */}
         {featuredPosts.length > 0 && (
           <div className="mb-12">
-            <h2 className="text-2xl font-playfair font-bold mb-6 text-foreground">{t('featuredPosts')}</h2>
+            <h2 className="text-2xl font-playfair font-bold mb-6 text-foreground">Featured Articles</h2>
             <div className="grid md:grid-cols-2 gap-6">
               {featuredPosts.map((post) => (
                 <Link key={post.id} href={`/blog/${post.id}`}>
@@ -219,7 +205,7 @@ export default function BlogPage() {
         {/* Regular Posts */}
         {regularPosts.length > 0 && (
           <div className="mb-12">
-            <h2 className="text-2xl font-playfair font-bold mb-6 text-foreground">{t('latestArticles')}</h2>
+            <h2 className="text-2xl font-playfair font-bold mb-6 text-foreground">Recent Articles</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {regularPosts.map((post) => (
                 <Link key={post.id} href={`/blog/${post.id}`}>

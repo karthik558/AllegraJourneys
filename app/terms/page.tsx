@@ -1,15 +1,11 @@
-"use client"
-
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useTranslations } from "next-intl"
 
 // Required for Cloudflare Pages deployment
 export const runtime = 'edge'
 
 export default function TermsPage() {
-  const t = useTranslations('terms')
   return (
     <main className="min-h-screen pt-24 pb-16">
       <div className="container mx-auto px-4">
@@ -18,14 +14,14 @@ export default function TermsPage() {
             <Button asChild variant="ghost" className="mb-4">
               <Link href="/" className="flex items-center gap-2">
                 <ArrowLeft className="h-4 w-4" />
-                {t('backToHome')}
+                Back to Home
               </Link>
             </Button>
             <h1 className="text-4xl md:text-5xl font-playfair font-bold mb-4">
-              {t('title')}
+              Terms of Service
             </h1>
             <p className="text-muted-foreground text-lg">
-              {t('lastUpdated')}
+              Last updated: June 7, 2025
             </p>
           </div>
 
@@ -34,20 +30,26 @@ export default function TermsPage() {
               
               <section>
                 <h2 className="text-2xl font-playfair font-semibold mb-4 text-accent">
-                  {t('sections.acceptance.title')}
+                  1. Acceptance of Terms
                 </h2>
                 <p className="mb-4">
-                  {t('sections.acceptance.content')}
+                  By accessing and using the Allegra Journeys website and services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
                 </p>
               </section>
 
               <section>
                 <h2 className="text-2xl font-playfair font-semibold mb-4 text-accent">
-                  {t('sections.services.title')}
+                  2. Services Provided
                 </h2>
                 <p className="mb-4">
-                  {t('sections.services.content')}
+                  Allegra Journeys offers spiritual healing and guidance services including:
                 </p>
+                <ul className="list-disc list-inside space-y-2 mb-4">
+                  <li>Jyotish (Vedic Astrology) consultations</li>
+                  <li>Somatic-Emotional Release therapy</li>
+                  <li>Yogic Path guidance and instruction</li>
+                  <li>Spiritual counseling and healing sessions</li>
+                </ul>
               </section>
 
               <section>

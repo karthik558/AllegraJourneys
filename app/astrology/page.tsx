@@ -1,16 +1,11 @@
-"use client"
-
 import { ZodiacGrid } from "@/components/astrology-signs"
 import { Card, CardContent } from "@/components/ui/card"
 import { Stars, Moon, Sun } from "lucide-react"
-import { useTranslations } from "next-intl"
 
 // Required for Cloudflare Pages deployment
 export const runtime = 'edge'
 
 export default function AstrologyPage() {
-  const t = useTranslations('astrology')
-  
   return (
     <main className="min-h-screen pt-20 relative overflow-hidden">
       {/* Background without nebula */}
@@ -33,17 +28,18 @@ export default function AstrologyPage() {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-8">
               <Stars className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-accent">{t('badge')}</span>
+              <span className="text-sm font-medium text-accent">Cosmic Wisdom</span>
             </div>
             
             <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 leading-tight">
               <span className="bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent">
-                {t('title')}
+                The Zodiac Signs
               </span>
             </h1>
             
             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-8">
-              {t('description')}
+              Discover the unique energies and characteristics of each zodiac sign. 
+              Each constellation holds ancient wisdom about personality, purpose, and cosmic connection.
             </p>
           </div>
 

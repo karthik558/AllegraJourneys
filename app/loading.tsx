@@ -1,10 +1,6 @@
-"use client"
-
 import { Star, Moon, Sun, Sparkles } from "lucide-react"
-import { useTranslations } from "next-intl"
 
 export default function Loading() {
-  const t = useTranslations('loading')
   return (
     <div className="min-h-screen relative overflow-hidden flex items-center justify-center">
       {/* Background effects */}
@@ -55,7 +51,7 @@ export default function Loading() {
         {/* Loading text */}
         <div className="space-y-4">
           <h2 className="text-2xl md:text-3xl font-playfair font-bold bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent">
-            {t('title')}
+            Aligning with Cosmic Energies
           </h2>
           
           <div className="flex justify-center space-x-1">
@@ -65,7 +61,7 @@ export default function Loading() {
           </div>
           
           <p className="text-muted-foreground text-lg">
-            {t('description')}
+            Preparing your sacred journey...
           </p>
         </div>
 

@@ -4,11 +4,8 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { ArrowRight, Calendar, Heart, Sparkles } from "lucide-react"
-import { useTranslations } from "@/hooks/use-translations"
 
 export function CallToAction() {
-  const { t } = useTranslations()
-
   return (
     <section className="py-20 relative overflow-hidden">
       {/* Standardized background to match other sections */}
@@ -46,14 +43,14 @@ export function CallToAction() {
             </div>
 
             <h2 className="text-4xl md:text-6xl font-playfair font-bold leading-tight">
-              {t('callToAction.title', 'Your Transformation')}
+              Your Transformation
               <span className="block bg-gradient-to-r from-accent via-secondary to-primary bg-clip-text text-transparent">
-                {t('callToAction.titleAccent', 'Awaits')}
+                Awaits
               </span>
             </h2>
 
             <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              {t('callToAction.description', 'Take the first step on your sacred journey. Ancient wisdom, modern healing, and personalized guidance await you.')}
+              Take the first step on your sacred journey. Ancient wisdom, modern healing, and personalized guidance await you.
             </p>
 
             {/* Action buttons */}
@@ -61,7 +58,7 @@ export function CallToAction() {
               <Button asChild size="lg" className="text-lg px-10 py-6 bg-accent hover:bg-accent/90 text-accent-foreground group">
                 <Link href="/contact">
                   <Calendar className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-                  {t('callToAction.bookSession', 'Book Your Session')}
+                  Book Your Session
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
@@ -69,7 +66,7 @@ export function CallToAction() {
               <Button asChild variant="outline" size="lg" className="text-lg px-10 py-6 border-accent text-accent hover:bg-accent hover:text-accent-foreground group">
                 <Link href="/blog">
                   <Heart className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-                  {t('callToAction.exploreWisdom', 'Explore Wisdom')}
+                  Explore Wisdom
                 </Link>
               </Button>
             </div>

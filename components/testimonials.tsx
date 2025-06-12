@@ -4,7 +4,6 @@ import { useState, useEffect } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Quote, Loader2, AlertCircle } from "lucide-react"
 import { supabaseTestimonialService, type Testimonial } from "@/lib/supabase-testimonial-service"
-import { useTranslations } from "@/hooks/use-translations"
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Pagination, Autoplay } from 'swiper/modules'
 
@@ -146,7 +145,6 @@ function TestimonialCard({ testimonial, index, className = "" }: TestimonialCard
 }
 
 export function Testimonials() {
-  const { t } = useTranslations()
   const [testimonials, setTestimonials] = useState<Testimonial[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -187,19 +185,19 @@ export function Testimonials() {
           <div className="text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
               <Quote className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-accent">{t('testimonials.badge')}</span>
+              <span className="text-sm font-medium text-accent">Soul Stories</span>
             </div>
             
             <h2 className="text-5xl md:text-6xl font-playfair font-bold mb-8">
-              {t('testimonials.title')}
+              Sacred Stories of
               <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-2">
-                {t('testimonials.titleHighlight')}
+                Transformation
               </span>
             </h2>
             
             <div className="flex items-center justify-center mt-12">
               <Loader2 className="w-8 h-8 animate-spin text-accent" />
-              <span className="ml-3 text-muted-foreground">{t('testimonials.loading')}</span>
+              <span className="ml-3 text-muted-foreground">Loading testimonials...</span>
             </div>
           </div>
         </div>
@@ -214,19 +212,19 @@ export function Testimonials() {
           <div className="text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
               <Quote className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-accent">{t('testimonials.badge')}</span>
+              <span className="text-sm font-medium text-accent">Soul Stories</span>
             </div>
             
             <h2 className="text-5xl md:text-6xl font-playfair font-bold mb-8">
-              {t('testimonials.title')}
+              Sacred Stories of
               <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-2">
-                {t('testimonials.titleHighlight')}
+                Transformation
               </span>
             </h2>
             
             <div className="flex items-center justify-center mt-12 text-muted-foreground">
               <AlertCircle className="w-6 h-6 mr-2" />
-              <span>{t('testimonials.error')}</span>
+              <span>Unable to load testimonials at this time</span>
             </div>
           </div>
         </div>
@@ -254,18 +252,18 @@ export function Testimonials() {
         <div className="text-center mb-20">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
             <Quote className="w-4 h-4 text-accent" />
-            <span className="text-sm font-medium text-accent">{t('testimonials.badge')}</span>
+            <span className="text-sm font-medium text-accent">Soul Stories</span>
           </div>
           
           <h2 className="text-5xl md:text-6xl font-playfair font-bold mb-8">
-            {t('testimonials.title')}
+            Sacred Stories of
             <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-2">
-              {t('testimonials.titleHighlight')}
+              Transformation
             </span>
           </h2>
           
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            {t('testimonials.description')}
+            Real journeys of healing, awakening, and profound personal transformation shared by our soul family.
           </p>
         </div>
 
@@ -343,7 +341,7 @@ export function Testimonials() {
         <div className="text-center mt-24">
           <div className="max-w-2xl mx-auto">
             <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              {t('testimonials.callToAction')}
+              Ready to begin your own transformation story?
             </p>
             <div className="flex items-center justify-center gap-4">
               <div className="h-px bg-gradient-to-r from-transparent via-accent/50 to-accent w-16"></div>
