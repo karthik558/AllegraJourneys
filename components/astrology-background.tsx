@@ -152,9 +152,9 @@ export function AstrologyBackground() {
         {elements.map(renderElement)}
       </div>
 
-      {/* Mystic overlay gradients */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/80 to-primary/5 opacity-90" />
-      <div className="absolute inset-0 bg-gradient-radial from-transparent via-background/30 to-background/60" />
+      {/* Mystic overlay gradients - reduced opacity for better text visibility */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background/98 via-background/90 to-primary/3 opacity-95" />
+      <div className="absolute inset-0 bg-gradient-radial from-transparent via-background/20 to-background/50" />
       
       {/* Cosmic energy patterns */}
       <svg className="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 1200 800">

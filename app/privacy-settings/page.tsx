@@ -65,13 +65,16 @@ export default function PrivacySettingsPage() {
   }
 
   return (
-    <div className="min-h-screen py-16 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-playfair font-bold text-foreground mb-4">
+    <div className="min-h-screen py-16 px-4 relative z-10">
+      {/* Subtle background overlay for better text visibility */}
+      <div className="absolute inset-0 bg-background/50 backdrop-blur-sm z-0"></div>
+      
+      <div className="max-w-4xl mx-auto relative z-10">
+        <div className="text-center mb-12 relative z-10">
+          <h1 className="text-4xl font-playfair font-bold text-foreground mb-4 relative z-10 drop-shadow-sm">
             Privacy Settings
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto relative z-10 drop-shadow-sm">
             Manage your privacy preferences and control how we use cookies to enhance your experience
           </p>
         </div>
