@@ -1,0 +1,90 @@
+{
+  "header": {
+    "home": "Home",
+    "jyotish": "Jyotish",
+    "somatic": "Somatic Release",
+    "yogicPath": "Yogic Path",
+    "blog": "Blog",
+    "zodiacSigns": "Zodiac Signs",
+    "contact": "Contact",
+    "account": "Account menu",
+    "adminDashboard": "Admin Dashboard",
+    "signOut": "Sign Out",
+    "toggleTheme": "Toggle theme"
+  },
+  "footer": {
+    "services": "Services",
+    "connect": "Connect",
+    "about": "About",
+    "testimonials": "Testimonials",
+    "legal": "Legal",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "followUs": "Follow us on social media for daily inspiration",
+    "allRightsReserved": "All rights reserved.",
+    "cookieSettings": "Cookie Settings",
+    "copyrightText": "Designed & Developed by"
+  },
+  "hero": {
+    "title": "Welcome to Your",
+    "titleHighlight": "Allegra Journey",
+    "greeting": "Sacred Healing Awaits",
+    "description": "Discover profound healing and spiritual awakening through the sacred arts of",
+    "jyotishHighlight": "Jyotish",
+    "somaticHighlight": "Somatic Release", 
+    "yogicHighlight": "Yogic Path",
+    "transformationText": "Your soul's transformation begins here.",
+    "exploreWork": "Explore My Work",
+    "bookSession": "Book Your Session"
+  },
+  "pillars": {
+    "title": "Three Sacred",
+    "titleHighlight": "Pillars",
+    "badge": "Sacred Foundations",
+    "description": "Each pillar represents a sacred doorway to healing, wisdom, and transformation.",
+    "callToAction": "Choose the path that calls to your soul's deepest knowing.",
+    "explorePath": "Explore Path",
+    "jyotish": {
+      "title": "Jyotish",
+      "subtitle": "Cosmic Blueprint",
+      "description": "Ancient Vedic astrology to illuminate your life path and cosmic connections.",
+      "longDescription": "Discover the sacred geometry of your soul's journey through the lens of Vedic wisdom. Your birth chart is a map of your divine purpose.",
+      "features": ["Birth Chart Analysis", "Life Purpose Guidance", "Karmic Patterns"]
+    },
+    "somatic": {
+      "title": "Somatic Release",
+      "subtitle": "Body Wisdom",
+      "description": "Gentle practices to release stored trauma and restore natural flow of energy.",
+      "longDescription": "Your body holds the wisdom of healing. Through compassionate somatic practices, we unlock the stories held in your nervous system.",
+      "features": ["Trauma Release", "Energy Restoration", "Nervous System Healing"]
+    },
+    "yogic": {
+      "title": "Yogic Path",
+      "subtitle": "Inner Union",
+      "description": "Sacred practices that unite body, mind, and spirit in divine harmony.",
+      "longDescription": "The yogic path is a journey of remembering your true nature. Through ancient practices, we awaken to the divinity within.",
+      "features": ["Meditation Practices", "Breathwork", "Spiritual Awakening"]
+    }
+  },
+  "testimonials": {
+    "title": "Sacred Testimonials",
+    "subtitle": "Voices of Transformation",
+    "description": "Hear from souls who have walked this path of healing and awakening.",
+    "viewAll": "View All Testimonials",
+    "noTestimonials": "No testimonials available at the moment."
+  },
+  "booking": {
+    "title": "Ready to Begin?",
+    "description": "Schedule your sacred journey toward healing and awakening.",
+    "bookNow": "Book Session",
+    "contact": "Contact for Details"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel"
+  }
+}

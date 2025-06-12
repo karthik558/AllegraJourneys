@@ -9,8 +9,10 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { supabaseNewsletterService } from "@/lib/supabase-newsletter-service"
+import { useTranslations } from "@/hooks/use-translations"
 
 export function Newsletter() {
+  const { t } = useTranslations()
   const [email, setEmail] = useState("")
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -48,7 +50,7 @@ export function Newsletter() {
     } catch (error) {
       console.error("Subscription error:", error)
       // Show error to user but don't block the UI
-      alert("There was an issue with your subscription. Please try again.")
+      alert(t('newsletter.errorMessage'))
     } finally {
       setIsLoading(false)
     }
@@ -74,10 +76,10 @@ export function Newsletter() {
           <div className="absolute top-1/2 right-8 w-6 h-6 bg-accent/10 rounded-full animate-natural-float"></div>
           
           <CardContent className="p-8 text-center space-y-6 relative z-10">
-            <h2 className="text-3xl md:text-4xl font-playfair font-bold text-foreground">Stay Connected</h2>
+            <h2 className="text-3xl md:text-4xl font-playfair font-bold text-foreground">{t('newsletter.title')}</h2>
 
             <p className="text-lg text-muted-foreground">
-              Receive spiritual insights, astrological guidance, and updates on new blog posts. Join our community of souls on the journey.
+              {t('newsletter.description')}
             </p>
 
             {isSubmitted ? (
@@ -87,10 +89,10 @@ export function Newsletter() {
                     <div className="w-6 h-6 rounded-full bg-accent"></div>
                   </div>
                   <p className="text-accent font-semibold text-lg">
-                    Welcome to our Sacred Circle!
+                    {t('newsletter.successTitle')}
                   </p>
                   <p className="text-muted-foreground">
-                    You'll receive your first newsletter within the week. Check your inbox for a confirmation email.
+                    {t('newsletter.successMessage')}
                   </p>
                 </div>
               </div>
@@ -99,7 +101,7 @@ export function Newsletter() {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Input
                     type="email"
-                    placeholder="Enter your email address"
+                    placeholder={t('newsletter.emailPlaceholder')}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -115,17 +117,17 @@ export function Newsletter() {
                     {isLoading ? (
                       <div className="flex items-center gap-2">
                         <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-accent-foreground"></div>
-                        Joining...
+                        {t('newsletter.subscribing')}
                       </div>
                     ) : (
-                      "Join the Journey"
+                      t('newsletter.subscribe')
                     )}
                   </Button>
                 </div>
 
                 {/* Newsletter Preferences */}
                 <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-foreground text-left">What would you like to receive?</h3>
+                  <h3 className="text-lg font-semibold text-foreground text-left">{t('newsletter.preferences')}</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-left">
                     <div className="flex items-center space-x-2">
                       <Checkbox 
@@ -135,7 +137,7 @@ export function Newsletter() {
                         className="border-accent/50 data-[state=checked]:bg-accent"
                       />
                       <Label htmlFor="weeklyInsights" className="text-sm">
-                        Weekly Spiritual Insights
+                        {t('newsletter.weeklyInsights')}
                       </Label>
                     </div>
                     
@@ -147,7 +149,7 @@ export function Newsletter() {
                         className="border-accent/50 data-[state=checked]:bg-accent"
                       />
                       <Label htmlFor="monthlyHoroscope" className="text-sm">
-                        Monthly Jyotish Forecast
+                        {t('newsletter.monthlyHoroscope')}
                       </Label>
                     </div>
                     
@@ -159,7 +161,7 @@ export function Newsletter() {
                         className="border-accent/50 data-[state=checked]:bg-accent"
                       />
                       <Label htmlFor="blogUpdates" className="text-sm">
-                        New Blog Articles
+                        {t('newsletter.blogUpdates')}
                       </Label>
                     </div>
                     
@@ -171,14 +173,14 @@ export function Newsletter() {
                         className="border-accent/50 data-[state=checked]:bg-accent"
                       />
                       <Label htmlFor="eventUpdates" className="text-sm">
-                        Workshop & Event Updates
+                        {t('newsletter.eventUpdates')}
                       </Label>
                     </div>
                   </div>
                 </div>
 
                 <p className="text-xs text-muted-foreground">
-                  We respect your privacy and sacred space. You can update preferences or unsubscribe at any time.
+                  {t('newsletter.privacyNote')}
                 </p>
               </form>
             )}

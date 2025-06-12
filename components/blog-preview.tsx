@@ -7,8 +7,10 @@ import { Badge } from "@/components/ui/badge"
 import { Calendar, Clock, ArrowRight, Sparkles } from "lucide-react"
 import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
 import { useEffect, useState } from "react"
+import { useTranslations } from "@/hooks/use-translations"
 
 export function BlogPreview() {
+  const { t } = useTranslations()
   const [featuredPosts, setFeaturedPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -37,7 +39,7 @@ export function BlogPreview() {
   }, [])
 
   const formatDate = (dateString: string) => {
-    if (!dateString) return 'Not published'
+    if (!dateString) return t('blogPreview.notPublished', 'Not published')
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
@@ -53,18 +55,18 @@ export function BlogPreview() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
             <Sparkles className="h-4 w-4 text-accent" />
-            <span className="text-sm font-medium text-accent">Sacred Wisdom</span>
+            <span className="text-sm font-medium text-accent">{t('blogPreview.badge', 'Sacred Wisdom')}</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 leading-tight">
-            Spiritual Insights
+            {t('blogPreview.title', 'Spiritual Insights')}
             <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-2">
-              & Wisdom
+              {t('blogPreview.titleAccent', '& Wisdom')}
             </span>
           </h2>
           
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Explore deep insights on healing, spirituality, and ancient wisdom 
-            <span className="block mt-2 text-accent font-medium">for modern life</span>
+            {t('blogPreview.description', 'Explore deep insights on healing, spirituality, and ancient wisdom')}
+            <span className="block mt-2 text-accent font-medium">{t('blogPreview.descriptionAccent', 'for modern life')}</span>
           </p>
         </div>
 
@@ -105,7 +107,7 @@ export function BlogPreview() {
                   </Badge>
                   <div className="flex items-center text-xs text-muted-foreground">
                     <Clock className="h-3 w-3 mr-1" />
-                    {post.read_time} min read
+                    {post.read_time} {t('blogPreview.readTime', 'min read')}
                   </div>
                 </div>
                 <CardTitle className="font-playfair text-xl group-hover:text-accent transition-colors">
@@ -133,7 +135,7 @@ export function BlogPreview() {
           ) : (
             // No posts available
             <div className="col-span-full text-center py-12">
-              <p className="text-lg text-muted-foreground">No blog posts available yet.</p>
+              <p className="text-lg text-muted-foreground">{t('blogPreview.noPostsAvailable', 'No blog posts available yet.')}</p>
             </div>
           )}
         </div>
@@ -142,7 +144,7 @@ export function BlogPreview() {
         <div className="text-center mt-12">
           <Button asChild size="lg" variant="outline" className="border-accent text-accent hover:bg-accent hover:text-white">
             <Link href="/blog">
-              Explore All Articles
+              {t('blogPreview.viewAllArticles', 'Explore All Articles')}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>

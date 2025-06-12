@@ -2,10 +2,13 @@
 
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { ArrowDown, Sparkles, ArrowRight, Calendar } from "lucide-react"
+import { ArrowRight, ArrowDown, Sparkles, Calendar } from "lucide-react"
+import { useTranslations } from "@/hooks/use-translations"
 
 export function Hero() {
-  const text = "Allegra Journey"
+  const { t } = useTranslations()
+  const text = t('hero.titleHighlight', 'Allegra Journey')
+  
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Nebula background */}
@@ -35,12 +38,14 @@ export function Hero() {
           {/* Elegant greeting */}
           <div className="flex justify-center items-center space-x-2 mb-4 opacity-80">
             <div className="w-8 h-px bg-gradient-to-r from-transparent to-accent"></div>
-            <span className="text-sm text-muted-foreground tracking-widest uppercase">Sacred Healing Awaits</span>
+            <span className="text-sm text-muted-foreground tracking-widest uppercase">
+              {t('hero.greeting', 'Sacred Healing Awaits')}
+            </span>
             <div className="w-8 h-px bg-gradient-to-l from-transparent to-accent"></div>
           </div>
 
           <h1 className="text-5xl md:text-7xl font-playfair font-bold leading-tight pb-4">
-            Welcome to Your
+            {t('hero.title', 'Welcome to Your')}
             <span className="block font-extrabold leading-relaxed py-2">
               <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
                 {text}
@@ -49,11 +54,11 @@ export function Hero() {
           </h1>
 
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Discover profound healing and spiritual awakening through the sacred arts of 
-            <span className="text-accent font-semibold"> Jyotish</span>, 
-            <span className="text-accent font-semibold"> Somatic Release</span>, and the 
-            <span className="text-accent font-semibold"> Yogic Path</span>. 
-            Your soul's transformation begins here.
+            {t('hero.description', 'Discover profound healing and spiritual awakening through the sacred arts of')}{' '}
+            <span className="text-accent font-semibold">{t('hero.jyotishHighlight', 'Jyotish')}</span>, {' '}
+            <span className="text-accent font-semibold">{t('hero.somaticHighlight', 'Somatic Release')}</span>, {t('common.and', 'and')} {t('common.the', 'the')}{' '}
+            <span className="text-accent font-semibold">{t('hero.yogicHighlight', 'Yogic Path')}</span>. {' '}
+            {t('hero.transformationText', 'Your soul\'s transformation begins here.')}
           </p>
 
           {/* Enhanced action buttons */}
@@ -61,19 +66,17 @@ export function Hero() {
             <Button asChild size="lg" className="text-lg px-10 py-6 bg-accent hover:bg-accent/90 text-white hover:text-white group transform hover:scale-105 transition-all duration-300">
               <Link href="#pillars">
                 <Sparkles className="mr-2 h-5 w-5 group-hover:animate-spin" />
-                Explore My Work
+                {t('hero.exploreWork', 'Explore My Work')}
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-lg px-10 py-6 border-accent text-accent hover:bg-accent hover:text-white group transform hover:scale-105 transition-all duration-300">
               <Link href="#offerings">
                 <Calendar className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-                Book Your Session
+                {t('hero.bookSession', 'Book Your Session')}
               </Link>
             </Button>
           </div>
-
-
         </div>
       </div>
 

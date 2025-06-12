@@ -1,0 +1,90 @@
+{
+  "header": {
+    "home": "Casa",
+    "jyotish": "Jyotish",
+    "somatic": "Rilascio Somatico",
+    "yogicPath": "Sentiero Yogico",
+    "blog": "Blog",
+    "zodiacSigns": "Segni Zodiacali",
+    "contact": "Contatto",
+    "account": "Menu account",
+    "adminDashboard": "Dashboard Amministratore",
+    "signOut": "Disconnetti",
+    "toggleTheme": "Cambia tema"
+  },
+  "footer": {
+    "services": "Servizi",
+    "connect": "Connetti",
+    "about": "Chi Siamo",
+    "testimonials": "Testimonianze",
+    "legal": "Legale",
+    "privacyPolicy": "Informativa Privacy",
+    "termsOfService": "Termini di Servizio",
+    "followUs": "Seguici sui social media per l'ispirazione quotidiana",
+    "allRightsReserved": "Tutti i diritti riservati.",
+    "cookieSettings": "Impostazioni Cookie",
+    "copyrightText": "Progettato e Sviluppato da"
+  },
+  "hero": {
+    "title": "Benvenuto nel Tuo",
+    "titleHighlight": "Viaggio di Allegra",
+    "greeting": "La Guarigione Sacra Ti Aspetta",
+    "description": "Scopri la guarigione profonda e il risveglio spirituale attraverso le arti sacre di",
+    "jyotishHighlight": "Jyotish",
+    "somaticHighlight": "Rilascio Somatico", 
+    "yogicHighlight": "Sentiero Yogico",
+    "transformationText": "La trasformazione della tua anima inizia qui.",
+    "exploreWork": "Esplora il Mio Lavoro",
+    "bookSession": "Prenota la Tua Sessione"
+  },
+  "pillars": {
+    "title": "Tre Sacri",
+    "titleHighlight": "Pilastri",
+    "badge": "Fondamenti Sacri",
+    "description": "Ogni pilastro rappresenta una porta sacra verso la guarigione, la saggezza e la trasformazione.",
+    "callToAction": "Scegli il sentiero che chiama alla conoscenza più profonda della tua anima.",
+    "explorePath": "Esplora il Sentiero",
+    "jyotish": {
+      "title": "Jyotish",
+      "subtitle": "Schema Cosmico",
+      "description": "Antica astrologia vedica per illuminare il tuo percorso di vita e le connessioni cosmiche.",
+      "longDescription": "Scopri la geometria sacra del viaggio della tua anima attraverso la lente della saggezza vedica. La tua carta natale è una mappa del tuo scopo divino.",
+      "features": ["Analisi della Carta Natale", "Guida allo Scopo di Vita", "Modelli Karmici"]
+    },
+    "somatic": {
+      "title": "Rilascio Somatico",
+      "subtitle": "Saggezza del Corpo",
+      "description": "Pratiche delicate per liberare traumi immagazzinati e ripristinare il flusso naturale di energia.",
+      "longDescription": "Il tuo corpo custodisce la saggezza della guarigione. Attraverso pratiche somatiche compassionevoli, sblocchiamo le storie trattenute nel tuo sistema nervoso.",
+      "features": ["Rilascio del Trauma", "Ripristino dell'Energia", "Guarigione del Sistema Nervoso"]
+    },
+    "yogic": {
+      "title": "Sentiero Yogico",
+      "subtitle": "Unione Interiore",
+      "description": "Pratiche sacre che uniscono corpo, mente e spirito in armonia divina.",
+      "longDescription": "Il sentiero yogico è un viaggio di ricordo della tua vera natura. Attraverso pratiche antiche, ci risvegliamo alla divinità interiore.",
+      "features": ["Pratiche di Meditazione", "Lavoro sul Respiro", "Risveglio Spirituale"]
+    }
+  },
+  "testimonials": {
+    "title": "Testimonianze Sacre",
+    "subtitle": "Voci di Trasformazione",
+    "description": "Ascolta dalle anime che hanno percorso questo sentiero di guarigione e risveglio.",
+    "viewAll": "Visualizza Tutte le Testimonianze",
+    "noTestimonials": "Nessuna testimonianza disponibile al momento."
+  },
+  "booking": {
+    "title": "Pronto a Iniziare?",
+    "description": "Programma il tuo viaggio sacro verso la guarigione e il risveglio.",
+    "bookNow": "Prenota Sessione",
+    "contact": "Contatta per Dettagli"
+  },
+  "common": {
+    "loading": "Caricamento...",
+    "error": "Qualcosa è andato storto",
+    "retry": "Riprova",
+    "close": "Chiudi",
+    "save": "Salva",
+    "cancel": "Annulla"
+  }
+}

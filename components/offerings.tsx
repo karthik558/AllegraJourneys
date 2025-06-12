@@ -4,47 +4,53 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Clock, Users, Video, Sparkles } from "lucide-react"
-
-const offerings = [
-  {
-    title: "Jyotish Reading",
-    duration: "90 minutes",
-    type: "One-on-One",
-    format: "Video Call",
-    description: "Deep dive into your birth chart to understand your karmic patterns and life purpose.",
-    href: "/jyotish",
-    gradient: "bg-gradient-to-br from-accent/15 to-amber-100/20",
-  },
-  {
-    title: "Somatic Release Session",
-    duration: "75 minutes",
-    type: "Individual",
-    format: "In-Person/Online",
-    description: "Gentle bodywork to release emotional blocks and restore natural flow.",
-    href: "/somatic",
-    gradient: "bg-gradient-to-br from-emerald-100/20 to-accent/15",
-  },
-  {
-    title: "Yogic Path Guidance",
-    duration: "60 minutes",
-    type: "Personal",
-    format: "Flexible",
-    description: "Personalized spiritual practice and meditation guidance.",
-    href: "/yogic-path",
-    gradient: "bg-gradient-to-br from-purple-100/20 to-accent/15",
-  },
-  {
-    title: "Integration Session",
-    duration: "45 minutes",
-    type: "Follow-up",
-    format: "Video Call",
-    description: "Support session to integrate insights from your healing journey.",
-    href: "/jyotish",
-    gradient: "bg-gradient-to-br from-rose-100/20 to-accent/15",
-  },
-]
+import { useTranslations } from "@/hooks/use-translations"
 
 export function Offerings() {
+  const { t } = useTranslations()
+
+  // Generate offerings with translations
+  const getOfferings = () => [
+    {
+      title: t('offerings.types.jyotish.title', 'Jyotish Reading'),
+      duration: t('offerings.types.jyotish.duration', '90 minutes'),
+      type: t('offerings.types.jyotish.type', 'One-on-One'),
+      format: t('offerings.types.jyotish.format', 'Video Call'),
+      description: t('offerings.types.jyotish.description', 'Deep dive into your birth chart to understand your karmic patterns and life purpose.'),
+      href: "/jyotish",
+      gradient: "bg-gradient-to-br from-accent/15 to-amber-100/20",
+    },
+    {
+      title: t('offerings.types.somatic.title', 'Somatic Release Session'),
+      duration: t('offerings.types.somatic.duration', '75 minutes'),
+      type: t('offerings.types.somatic.type', 'Individual'),
+      format: t('offerings.types.somatic.format', 'In-Person/Online'),
+      description: t('offerings.types.somatic.description', 'Gentle bodywork to release emotional blocks and restore natural flow.'),
+      href: "/somatic",
+      gradient: "bg-gradient-to-br from-emerald-100/20 to-accent/15",
+    },
+    {
+      title: t('offerings.types.yogic.title', 'Yogic Path Guidance'),
+      duration: t('offerings.types.yogic.duration', '60 minutes'),
+      type: t('offerings.types.yogic.type', 'Personal'),
+      format: t('offerings.types.yogic.format', 'Flexible'),
+      description: t('offerings.types.yogic.description', 'Personalized spiritual practice and meditation guidance.'),
+      href: "/yogic-path",
+      gradient: "bg-gradient-to-br from-purple-100/20 to-accent/15",
+    },
+    {
+      title: t('offerings.types.integration.title', 'Integration Session'),
+      duration: t('offerings.types.integration.duration', '45 minutes'),
+      type: t('offerings.types.integration.type', 'Follow-up'),
+      format: t('offerings.types.integration.format', 'Video Call'),
+      description: t('offerings.types.integration.description', 'Support session to integrate insights from your healing journey.'),
+      href: "/jyotish",
+      gradient: "bg-gradient-to-br from-rose-100/20 to-accent/15",
+    },
+  ]
+
+  const offerings = getOfferings()
+
   return (
     <section id="offerings" className="py-16 relative">
       {/* Enhanced background for better visibility */}
@@ -55,11 +61,11 @@ export function Offerings() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 border border-accent/30 mb-6 backdrop-blur-sm">
             <Sparkles className="h-4 w-4 text-accent" />
-            <span className="text-sm font-medium text-accent">Sacred Offerings</span>
+            <span className="text-sm font-medium text-accent">{t('offerings.badge', 'Sacred Offerings')}</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-foreground">Explore All Offerings</h2>
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-foreground">{t('offerings.title', 'Explore All Offerings')}</h2>
           <p className="text-xl text-foreground/80 max-w-2xl mx-auto">
-            Choose from a range of healing modalities designed to support your unique journey.
+            {t('offerings.description', 'Choose from a range of healing modalities designed to support your unique journey.')}
           </p>
         </div>
 
@@ -90,9 +96,13 @@ export function Offerings() {
 
                 <p className="text-sm leading-relaxed flex-1 text-foreground/80">{offering.description}</p>
 
-                <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground mt-auto shadow-lg">
-                  <Link href={offering.href}>Book Session</Link>
-                </Button>
+                <div className="mt-auto">
+                  <Button asChild variant="outline" className="w-full border-accent/50 text-accent hover:bg-accent hover:text-white">
+                    <Link href={offering.href}>
+                      {t('offerings.learnMore', 'Learn More')}
+                    </Link>
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           ))}
