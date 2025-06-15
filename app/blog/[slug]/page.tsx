@@ -12,6 +12,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
+import { BlogComments } from "@/components/blog-comments"
 
 export default function BlogPostPage() {
   const params = useParams()
@@ -261,6 +262,13 @@ export default function BlogPostPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Comments Section */}
+        {post && (
+          <div className="mt-12">
+            <BlogComments blogPostId={post.id} />
+          </div>
+        )}
 
         {/* Newsletter Subscription */}
         <div className="mt-12">

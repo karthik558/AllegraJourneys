@@ -176,6 +176,61 @@ export interface Database {
           updated_at?: string
         }
       }
+      comments: {
+        Row: {
+          id: string
+          blog_post_id: string
+          author_name: string
+          author_email: string
+          content: string
+          status: 'pending' | 'approved' | 'rejected'
+          likes_count: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          blog_post_id: string
+          author_name: string
+          author_email: string
+          content: string
+          status?: 'pending' | 'approved' | 'rejected'
+          likes_count?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          blog_post_id?: string
+          author_name?: string
+          author_email?: string
+          content?: string
+          status?: 'pending' | 'approved' | 'rejected'
+          likes_count?: number
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      comment_likes: {
+        Row: {
+          id: string
+          comment_id: string
+          ip_address: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          comment_id: string
+          ip_address: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          comment_id?: string
+          ip_address?: string
+          created_at?: string
+        }
+      }
       testimonials: {
         Row: {
           id: string
@@ -218,10 +273,15 @@ export interface Database {
   }
 }
 
+// Type aliases for easier usage
 export type BlogPost = Database['public']['Tables']['blog_posts']['Row']
 export type BlogPostInsert = Database['public']['Tables']['blog_posts']['Insert']
 export type BlogPostUpdate = Database['public']['Tables']['blog_posts']['Update']
-
+export type Comment = Database['public']['Tables']['comments']['Row']
+export type CommentInsert = Database['public']['Tables']['comments']['Insert']
+export type CommentUpdate = Database['public']['Tables']['comments']['Update']
+export type CommentLike = Database['public']['Tables']['comment_likes']['Row']
+export type CommentLikeInsert = Database['public']['Tables']['comment_likes']['Insert']
 export type NewsletterSubscription = Database['public']['Tables']['newsletter_subscriptions']['Row']
 export type NewsletterSubscriptionInsert = Database['public']['Tables']['newsletter_subscriptions']['Insert']
 export type NewsletterSubscriptionUpdate = Database['public']['Tables']['newsletter_subscriptions']['Update']

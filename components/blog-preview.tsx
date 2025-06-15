@@ -4,13 +4,15 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, Clock, ArrowRight, Sparkles } from "lucide-react"
+import { Calendar, Clock, ArrowRight, Sparkles, MessageCircle } from "lucide-react"
 import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
+import { supabaseCommentService } from "@/lib/supabase-comment-service"
 import { useEffect, useState } from "react"
 
 export function BlogPreview() {
   const [featuredPosts, setFeaturedPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
+  const [commentCounts, setCommentCounts] = useState<Record<string, number>>({})
 
   useEffect(() => {
     const loadFeaturedPosts = async () => {
@@ -26,6 +28,16 @@ export function BlogPreview() {
         }
         
         setFeaturedPosts(posts)
+
+        // Load comment counts for each post
+        const counts: Record<string, number> = {}
+        await Promise.all(
+          posts.map(async (post) => {
+            const count = await supabaseCommentService.getCommentCount(post.id)
+            counts[post.id] = count
+          })
+        )
+        setCommentCounts(counts)
       } catch (error) {
         console.error('Error loading featured posts:', error)
       } finally {
@@ -119,9 +131,15 @@ export function BlogPreview() {
                 </p>
 
                 <div className="flex items-center justify-between pt-4 border-t border-accent/20">
-                  <div className="flex items-center text-xs text-muted-foreground">
-                    <Calendar className="h-3 w-3 mr-1" />
-                    {formatDate(post.published_at)}
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center text-xs text-muted-foreground">
+                      <Calendar className="h-3 w-3 mr-1" />
+                      {formatDate(post.published_at)}
+                    </div>
+                    <div className="flex items-center text-xs text-muted-foreground">
+                      <MessageCircle className="h-3 w-3 mr-1" />
+                      {commentCounts[post.id] || 0} comments
+                    </div>
                   </div>
                   <Link href={`/blog/${post.id}`} className="group/link">
                     <ArrowRight className="h-4 w-4 text-accent group-hover/link:translate-x-1 transition-transform" />

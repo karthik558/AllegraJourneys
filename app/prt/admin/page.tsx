@@ -37,7 +37,8 @@ import {
   Activity,
   PieChart,
   CalendarDays,
-  Filter
+  Filter,
+  MessageCircle
 } from "lucide-react"
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart as RechartsPieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts'
 import { supabaseNewsletterService, emailTemplates, type NewsletterEmail } from "@/lib/supabase-newsletter-service"
@@ -47,6 +48,7 @@ import { authService, type AuthUser } from "@/lib/auth-service"
 import { LoginForm } from "@/components/login-form"
 import { AdminSocialLinks } from "@/components/admin-social-links"
 import { AdminTestimonials } from "@/components/admin-testimonials"
+import { AdminComments } from "@/components/admin-comments"
 import { supabaseTestimonialService } from "@/lib/supabase-testimonial-service"
 import { profileUserService } from "@/lib/profile-user-service"
 import { UserManagement } from "@/components/admin-user-management-profile"
@@ -941,6 +943,15 @@ export default function AdminPage() {
                       <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
                     </TabsTrigger>
                     <TabsTrigger 
+                      value="comments"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
+                    >
+                      <MessageCircle className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Comments</span>
+                      <span className="sm:hidden">Comm</span>
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
                       value="users"
                       className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
                     >
@@ -1374,6 +1385,13 @@ export default function AdminPage() {
             <TabsContent value="users" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
               <div className="p-3 sm:p-6">
                 <UserManagement onStatsUpdate={loadData} />
+              </div>
+            </TabsContent>
+
+            {/* Comments Tab */}
+            <TabsContent value="comments" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-3 sm:p-6">
+                <AdminComments />
               </div>
             </TabsContent>
 
