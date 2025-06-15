@@ -157,13 +157,13 @@ export function AdminComments() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'approved':
-        return 'bg-green-100 text-green-800 border-green-200'
+        return 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-700'
       case 'pending':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200'
+        return 'bg-yellow-100 text-yellow-800 border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-400 dark:border-yellow-700'
       case 'rejected':
-        return 'bg-red-100 text-red-800 border-red-200'
+        return 'bg-red-100 text-red-800 border-red-200 dark:bg-red-900/30 dark:text-red-400 dark:border-red-700'
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200'
+        return 'bg-gray-100 text-gray-800 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600'
     }
   }
 
@@ -275,14 +275,14 @@ export function AdminComments() {
           </CardHeader>
           <CardContent className="space-y-4">
             {pendingComments.map((comment) => (
-              <div key={comment.id} className="border border-yellow-200 rounded-lg p-4 bg-yellow-50/50">
+              <div key={comment.id} className="border border-yellow-200 dark:border-yellow-700 rounded-lg p-4 bg-yellow-50/50 dark:bg-yellow-900/20">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
-                      <User className="h-4 w-4 text-yellow-600" />
+                    <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-800 rounded-full flex items-center justify-center">
+                      <User className="h-4 w-4 text-yellow-600 dark:text-yellow-400" />
                     </div>
                     <div>
-                      <p className="font-medium text-sm">{comment.author_name}</p>
+                      <p className="font-medium text-sm text-foreground">{comment.author_name}</p>
                       <p className="text-xs text-muted-foreground">{comment.author_email}</p>
                     </div>
                   </div>
@@ -292,11 +292,11 @@ export function AdminComments() {
                   </div>
                 </div>
                 
-                <p className="text-sm mb-4 leading-relaxed">{comment.content}</p>
+                <p className="text-sm mb-4 leading-relaxed text-foreground">{comment.content}</p>
                 
                 {/* Like count display */}
                 {comment.likes_count > 0 && (
-                  <div className="flex items-center gap-1 text-red-500 mb-3">
+                  <div className="flex items-center gap-1 text-red-500 dark:text-red-400 mb-3">
                     <Heart className="h-4 w-4 fill-current" />
                     <span className="text-sm font-medium">
                       {comment.likes_count} {comment.likes_count === 1 ? 'like' : 'likes'}
@@ -310,7 +310,7 @@ export function AdminComments() {
                     variant="outline"
                     onClick={() => handleApprove(comment.id)}
                     disabled={processingId === comment.id}
-                    className="border-green-200 text-green-700 hover:bg-green-50"
+                    className="border-green-200 text-green-700 hover:bg-green-50 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/30"
                   >
                     <Check className="h-3 w-3 mr-1" />
                     Approve
@@ -320,7 +320,7 @@ export function AdminComments() {
                     variant="outline"
                     onClick={() => handleReject(comment.id)}
                     disabled={processingId === comment.id}
-                    className="border-red-200 text-red-700 hover:bg-red-50"
+                    className="border-red-200 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
                   >
                     <X className="h-3 w-3 mr-1" />
                     Reject
@@ -330,7 +330,7 @@ export function AdminComments() {
                     variant="outline"
                     onClick={() => handleDelete(comment.id)}
                     disabled={processingId === comment.id}
-                    className="border-red-200 text-red-700 hover:bg-red-50"
+                    className="border-red-200 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
                   >
                     <Trash2 className="h-3 w-3 mr-1" />
                     Delete
@@ -353,23 +353,23 @@ export function AdminComments() {
           </CardHeader>
           <CardContent className="space-y-4">
             {mostLikedComments.map((comment) => (
-              <div key={comment.id} className="border border-purple-200 rounded-lg p-4 bg-purple-50/50">
+              <div key={comment.id} className="border border-purple-200 dark:border-purple-700 rounded-lg p-4 bg-purple-50/50 dark:bg-purple-900/20">
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
-                      <User className="h-4 w-4 text-purple-600" />
+                    <div className="w-8 h-8 bg-purple-100 dark:bg-purple-800 rounded-full flex items-center justify-center">
+                      <User className="h-4 w-4 text-purple-600 dark:text-purple-400" />
                     </div>
                     <div>
-                      <p className="font-medium text-sm">{comment.author_name}</p>
+                      <p className="font-medium text-sm text-foreground">{comment.author_name}</p>
                       <p className="text-xs text-muted-foreground">{formatDate(comment.created_at)}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 text-red-500">
+                  <div className="flex items-center gap-1 text-red-500 dark:text-red-400">
                     <Heart className="h-4 w-4 fill-current" />
                     <span className="text-sm font-medium">{comment.likes_count}</span>
                   </div>
                 </div>
-                <p className="text-sm leading-relaxed line-clamp-2">{comment.content}</p>
+                <p className="text-sm leading-relaxed line-clamp-2 text-foreground">{comment.content}</p>
               </div>
             ))}
           </CardContent>
@@ -393,14 +393,14 @@ export function AdminComments() {
           ) : (
             <div className="space-y-4">
               {comments.map((comment) => (
-                <div key={comment.id} className="border rounded-lg p-4">
+                <div key={comment.id} className="border border-border rounded-lg p-4 bg-card">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-accent/20 rounded-full flex items-center justify-center">
+                      <div className="w-8 h-8 bg-accent/20 dark:bg-accent/30 rounded-full flex items-center justify-center border border-accent/30">
                         <User className="h-4 w-4 text-accent" />
                       </div>
                       <div>
-                        <p className="font-medium text-sm">{comment.author_name}</p>
+                        <p className="font-medium text-sm text-foreground">{comment.author_name}</p>
                         <p className="text-xs text-muted-foreground">{comment.author_email}</p>
                       </div>
                     </div>
@@ -416,11 +416,11 @@ export function AdminComments() {
                     </div>
                   </div>
                   
-                  <p className="text-sm mb-4 leading-relaxed">{comment.content}</p>
+                  <p className="text-sm mb-4 leading-relaxed text-foreground">{comment.content}</p>
                   
                   {/* Like count display */}
                   {comment.likes_count > 0 && (
-                    <div className="flex items-center gap-1 text-red-500 mb-3">
+                    <div className="flex items-center gap-1 text-red-500 dark:text-red-400 mb-3">
                       <Heart className="h-4 w-4 fill-current" />
                       <span className="text-sm font-medium">
                         {comment.likes_count} {comment.likes_count === 1 ? 'like' : 'likes'}
@@ -436,7 +436,7 @@ export function AdminComments() {
                           variant="outline"
                           onClick={() => handleApprove(comment.id)}
                           disabled={processingId === comment.id}
-                          className="border-green-200 text-green-700 hover:bg-green-50"
+                          className="border-green-200 text-green-700 hover:bg-green-50 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/30"
                         >
                           <Check className="h-3 w-3 mr-1" />
                           Approve
@@ -446,7 +446,7 @@ export function AdminComments() {
                           variant="outline"
                           onClick={() => handleReject(comment.id)}
                           disabled={processingId === comment.id}
-                          className="border-red-200 text-red-700 hover:bg-red-50"
+                          className="border-red-200 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
                         >
                           <X className="h-3 w-3 mr-1" />
                           Reject
@@ -459,7 +459,7 @@ export function AdminComments() {
                         variant="outline"
                         onClick={() => handleApprove(comment.id)}
                         disabled={processingId === comment.id}
-                        className="border-green-200 text-green-700 hover:bg-green-50"
+                        className="border-green-200 text-green-700 hover:bg-green-50 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/30"
                       >
                         <Check className="h-3 w-3 mr-1" />
                         Approve
@@ -470,7 +470,7 @@ export function AdminComments() {
                       variant="outline"
                       onClick={() => handleDelete(comment.id)}
                       disabled={processingId === comment.id}
-                      className="border-red-200 text-red-700 hover:bg-red-50"
+                      className="border-red-200 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
                     >
                       <Trash2 className="h-3 w-3 mr-1" />
                       Delete
