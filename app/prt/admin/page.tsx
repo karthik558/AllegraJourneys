@@ -38,7 +38,9 @@ import {
   PieChart,
   CalendarDays,
   Filter,
-  MessageCircle
+  MessageCircle,
+  Maximize,
+  Minimize
 } from "lucide-react"
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart as RechartsPieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts'
 import { supabaseNewsletterService, emailTemplates, type NewsletterEmail } from "@/lib/supabase-newsletter-service"
@@ -116,6 +118,7 @@ export default function AdminPage() {
   // Editor state
   const [isEditorOpen, setIsEditorOpen] = useState(false)
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null)
+  const [isDistractionFree, setIsDistractionFree] = useState(false)
   const [editorData, setEditorData] = useState({
     title: "",
     excerpt: "",
@@ -1425,34 +1428,123 @@ export default function AdminPage() {
 
       {/* Rich Text Editor Modal */}
       {isEditorOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
-          <div className="bg-card/95 backdrop-blur-lg rounded-2xl shadow-2xl w-full max-w-6xl max-h-[95vh] sm:max-h-[90vh] overflow-hidden glass-effect border border-border/20">
+        <div className={`fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 ${isDistractionFree ? 'bg-background' : 'bg-black/50 backdrop-blur-sm'}`}>
+          <div className={`w-full max-w-6xl max-h-[95vh] sm:max-h-[90vh] overflow-hidden border ${isDistractionFree ? 'bg-background text-foreground shadow-none border-border' : 'bg-card/95 backdrop-blur-lg rounded-2xl shadow-2xl glass-effect border-border/20'}`}>
             
             {/* Header */}
-            <div className="border-b border-border/20 bg-gradient-to-r from-card to-card/50">
+            <div className={`border-b ${isDistractionFree ? 'border-border bg-background' : 'border-border/20 bg-gradient-to-r from-card to-card/50'}`}>
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 sm:p-6">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-playfair font-bold text-accent">
+                  <h2 className={`text-xl sm:text-2xl font-playfair font-bold ${isDistractionFree ? 'text-foreground' : 'text-accent'}`}>
                     {editingPost ? 'Edit Sacred Post' : 'Create Sacred Wisdom'}
                   </h2>
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <p className={`text-sm mt-1 ${isDistractionFree ? 'text-muted-foreground' : 'text-muted-foreground'}`}>
                     {editingPost ? 'Refine your sacred teachings' : 'Share your spiritual insights with the world'}
                   </p>
                 </div>
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  onClick={() => setIsEditorOpen(false)}
-                  className="hover:bg-accent/20 self-end sm:self-auto rounded-full h-8 w-8 p-0"
-                >
-                  <X className="w-4 h-4" />
-                </Button>
+                <div className="flex items-center gap-3">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setIsDistractionFree(!isDistractionFree)}
+                    className={isDistractionFree ? 'bg-card border-border text-foreground hover:bg-muted' : 'glass-effect'}
+                  >
+                    {isDistractionFree ? (
+                      <>
+                        <Minimize className="h-4 w-4" />
+                        <span className="hidden sm:inline">Exit Focus</span>
+                      </>
+                    ) : (
+                      <>
+                        <Maximize className="h-4 w-4" />
+                        <span className="hidden sm:inline">Focus Mode</span>
+                      </>
+                    )}
+                  </Button>
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    onClick={() => setIsEditorOpen(false)}
+                    className={`rounded-full h-8 w-8 p-0 ${isDistractionFree ? 'hover:bg-muted text-foreground' : 'hover:bg-accent/20'}`}
+                  >
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
               </div>
             </div>
 
             {/* Content */}
-            <div className="overflow-y-auto max-h-[calc(95vh-8rem)] p-4 sm:p-6 pb-8">
-              <div className="space-y-8 pb-4">
+            <div className={`overflow-y-auto max-h-[calc(95vh-8rem)] p-4 sm:p-6 ${isDistractionFree ? 'pb-12 bg-background' : 'pb-8'}`}>
+              {isDistractionFree ? (
+                /* Distraction-Free Writing Mode */
+                <div className="max-w-4xl mx-auto space-y-6 pb-8">
+                  <div className="text-center space-y-2 mb-8">
+                    <h3 className="text-lg font-playfair text-foreground">Focus Mode</h3>
+                    <p className="text-sm text-muted-foreground">Let your thoughts flow freely in this peaceful space</p>
+                  </div>
+                  
+                  {/* Title in Focus Mode */}
+                  <div className="space-y-3">
+                    <Input
+                      value={editorData.title}
+                      onChange={(e) => setEditorData({...editorData, title: e.target.value})}
+                      placeholder="Your sacred title..."
+                      className="bg-card border-border text-foreground placeholder:text-muted-foreground text-xl font-medium focus:border-accent text-center"
+                    />
+                  </div>
+
+                  {/* Content Editor in Focus Mode */}
+                  <div className="bg-card rounded-xl overflow-hidden border border-border">
+                    <Textarea
+                      value={editorData.content}
+                      onChange={(e) => setEditorData({...editorData, content: e.target.value})}
+                      placeholder="Begin your sacred writing journey...
+
+Let your wisdom flow without distraction. This is your sacred space for creation.
+
+You can use markdown formatting:
+# Headings
+**Bold text**
+*Italic text*
+- Lists
+> Quotes
+
+Focus on your message. The universe is listening..."
+                      className="border-0 bg-transparent resize-none text-base leading-relaxed p-8 min-h-[60vh] focus:ring-0 text-foreground placeholder:text-muted-foreground"
+                    />
+                  </div>
+                  
+                  <div className="text-center text-xs text-muted-foreground mb-8">
+                    Press Focus Mode again to return to full editor
+                  </div>
+
+                  {/* Essential Actions in Focus Mode */}
+                  <div className="flex items-center justify-center gap-4 pt-6 pb-8 border-t border-border">
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setIsEditorOpen(false)} 
+                      disabled={loading}
+                      className="bg-card border-border text-foreground hover:bg-muted"
+                    >
+                      Cancel
+                    </Button>
+                    <Button 
+                      onClick={handleSavePost} 
+                      className="bg-gradient-to-r from-accent to-primary hover:from-accent/90 hover:to-primary/90 text-accent-foreground shadow-lg"
+                      disabled={loading}
+                    >
+                      {loading ? (
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      ) : (
+                        <Save className="w-4 h-4 mr-2" />
+                      )}
+                      {editingPost ? 'Update Sacred Post' : 'Publish Wisdom'}
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                /* Full Editor Mode */
+                <div className="space-y-8 pb-4">
                 
                 {/* Post Meta Information */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -1645,7 +1737,8 @@ Let your words heal, inspire, and guide seekers on their journey..."
                     </Button>
                   </div>
                 </div>
-              </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
