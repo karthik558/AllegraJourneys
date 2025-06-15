@@ -122,12 +122,13 @@ export function AstrologySigns({ variant = 'grid', showDetails = false, maxSigns
   const [rotation, setRotation] = useState(0)
 
   useEffect(() => {
-    if (variant === 'wheel') {
-      const interval = setInterval(() => {
-        setRotation(prev => (prev + 0.1) % 360)
-      }, 50)
-      return () => clearInterval(interval)
-    }
+    // Temporarily disabled wheel rotation animation
+    // if (variant === 'wheel') {
+    //   const interval = setInterval(() => {
+    //     setRotation(prev => (prev + 0.1) % 360)
+    //   }, 50)
+    //   return () => clearInterval(interval)
+    // }
   }, [variant])
 
   const displaySigns = maxSigns ? zodiacSigns.slice(0, maxSigns) : zodiacSigns

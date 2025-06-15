@@ -36,6 +36,31 @@ export function ImageGallery() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [isHydrated, setIsHydrated] = useState(false)
+
+  // Pre-calculate positions to avoid hydration mismatch
+  const [imagePositions] = useState(() => {
+    return galleryImages.map((_, index) => {
+      const totalCards = galleryImages.length
+      const angleStep = 18
+      const startAngle = -((totalCards - 1) * angleStep) / 2
+      const angle = startAngle + (index * angleStep)
+      const radius = 50
+      const centerX = 0
+      const centerY = 18
+      
+      const x = centerX + Math.sin((angle * Math.PI) / 180) * radius
+      const y = centerY + Math.cos((angle * Math.PI) / 180) * radius * 0.25
+      const rotation = angle * 0.6
+      const baseZIndex = 10 + index
+      
+      return { x, y, rotation, baseZIndex }
+    })
+  })
+
+  useEffect(() => {
+    setIsHydrated(true)
+  }, [])
 
   const openGallery = (index: number) => {
     setCurrentIndex(index)
@@ -138,28 +163,36 @@ export function ImageGallery() {
                 <div className="gallery-container relative w-full max-w-[350px] sm:max-w-[450px] md:max-w-[550px] lg:max-w-[600px] h-80 sm:h-96 md:h-[28rem] lg:h-[32rem] overflow-visible">
                   {galleryImages.map((image, index) => {
                     const isHovered = hoveredIndex === index
+                    const position = imagePositions[index]
                     
-                    // Perfect arc positioning with anti-overlap
-                    const totalCards = galleryImages.length
-                    const angleStep = 18 // Increased spacing to prevent overlap
-                    const startAngle = -((totalCards - 1) * angleStep) / 2
-                    const angle = startAngle + (index * angleStep)
-                    
-                    // Arc radius - larger to prevent overlap
-                    const radius = 50 // Increased radius for better spacing
-                    const centerX = 0
-                    const centerY = 18 // Slightly lower center point
-                    
-                    // Calculate perfect arc positions with more spacing
-                    const x = centerX + Math.sin((angle * Math.PI) / 180) * radius
-                    const y = centerY + Math.cos((angle * Math.PI) / 180) * radius * 0.25 // Reduced vertical compression
-                    
-                    // Gentler rotation that follows the arc
-                    const rotation = angle * 0.6 // Reduced rotation for stability
-                    
-                    // Stable z-index system
-                    const baseZIndex = 10 + index
-                    const zIndex = isHovered ? baseZIndex + 20 : baseZIndex
+                    if (!isHydrated) {
+                      // Return a simple layout during hydration
+                      return (
+                        <div
+                          key={image.id}
+                          className="absolute cursor-pointer group gallery-card opacity-0"
+                          style={{
+                            transform: `translate3d(0px, 0px, 0) rotate(0deg)`,
+                            zIndex: position.baseZIndex,
+                            transformOrigin: 'center center',
+                            backfaceVisibility: 'hidden',
+                            perspective: '1000px',
+                            animationDelay: `${index * 200}ms`,
+                          }}
+                        >
+                          <div className="relative w-44 h-56 sm:w-52 sm:h-64 md:w-60 md:h-72 lg:w-64 lg:h-80 rounded-3xl overflow-hidden">
+                            <Image
+                              src={image.src}
+                              alt={image.alt}
+                              fill
+                              className="object-cover"
+                              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 320px"
+                              priority={index === 0}
+                            />
+                          </div>
+                        </div>
+                      )
+                    }
                     
                     return (
                       <div
@@ -170,14 +203,16 @@ export function ImageGallery() {
                             : 'scale-100 hover:scale-105'
                         }`}
                         style={{
-                          transform: `translate3d(${x}px, ${y}px, 0) rotate(${isHovered ? 0 : rotation}deg)`,
-                          zIndex: isHovered ? 50 : baseZIndex, // Much higher z-index to prevent overlap
+                          transform: `translate3d(${position.x}px, ${position.y}px, 0) rotate(${isHovered ? 0 : position.rotation}deg)`,
+                          zIndex: isHovered ? 50 : position.baseZIndex,
                           transformOrigin: 'center center',
                           backfaceVisibility: 'hidden',
                           perspective: '1000px',
                           animationDelay: `${index * 200}ms`,
                         }}
                         onClick={() => openGallery(index)}
+                        onMouseEnter={() => setHoveredIndex(index)}
+                        onMouseLeave={() => setHoveredIndex(null)}
                         onMouseEnter={() => setHoveredIndex(index)}
                         onMouseLeave={() => setHoveredIndex(null)}
                       >

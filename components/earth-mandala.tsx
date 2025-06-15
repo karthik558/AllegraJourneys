@@ -6,11 +6,12 @@ export function EarthMandala() {
   const [rotation, setRotation] = useState(0)
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setRotation(prev => (prev + 0.5) % 360)
-    }, 100)
+    // Temporarily disabled rotation animation
+    // const interval = setInterval(() => {
+    //   setRotation(prev => (prev + 0.5) % 360)
+    // }, 100)
 
-    return () => clearInterval(interval)
+    // return () => clearInterval(interval)
   }, [])
 
   return (

@@ -66,7 +66,7 @@ export function AstrologyBackground() {
     switch (element.type) {
       case 'star':
         return (
-          <div key={element.id} className={`${baseClasses} animate-starFloat`} style={style}>
+          <div key={element.id} className={`${baseClasses}`} style={style}>
             <Image
               src="/img/astro/bg-star.png"
               alt=""
@@ -79,7 +79,7 @@ export function AstrologyBackground() {
       
       case 'zodiac-wheel':
         return (
-          <div key={element.id} className={`${baseClasses} animate-orbit`} style={style}>
+          <div key={element.id} className={`${baseClasses}`} style={style}>
             <Image
               src="/img/astro/zodiac-wheel.png"
               alt=""
@@ -92,7 +92,7 @@ export function AstrologyBackground() {
       
       case 'constellation':
         return (
-          <div key={element.id} className={`${baseClasses} animate-twinkle`} style={style}>
+          <div key={element.id} className={`${baseClasses}`} style={style}>
             <svg width={element.size * 2} height={element.size * 2} viewBox="0 0 50 50">
               <defs>
                 <filter id={`starGlow-${element.id}`}>
@@ -117,7 +117,7 @@ export function AstrologyBackground() {
       
       case 'nebula-glow':
         return (
-          <div key={element.id} className={`${baseClasses} animate-gentleGlow`} style={style}>
+          <div key={element.id} className={`${baseClasses}`} style={style}>
             <div 
               className="rounded-full bg-gradient-radial from-accent/20 via-primary/10 to-transparent animate-pulse-slow"
               style={{

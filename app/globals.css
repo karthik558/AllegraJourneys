@@ -1347,3 +1347,29 @@ main[class*="pt-24"] {
 .dark .contact-back-button:hover .lucide {
   color: white !important;
 }
+
+/* Video header effect for better integration with video background */
+.video-header-effect {
+  background: rgba(0, 0, 0, 0.3) !important; /* Semi-transparent dark overlay */
+  backdrop-filter: blur(15px) saturate(150%);
+  -webkit-backdrop-filter: blur(15px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.video-header-effect:hover {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Dark mode adjustments for video header */
+.dark .video-header-effect {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark .video-header-effect:hover {
+  background: rgba(0, 0, 0, 0.5) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
