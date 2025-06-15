@@ -9,7 +9,6 @@ const features = [
     icon: Sparkles,
     title: "Personalized Guidance",
     description: "Every session is tailored to your unique soul journey and current life circumstances.",
-    benefits: ["Individual assessment", "Customized practices", "Personal growth tracking"],
     category: "Individual",
     accentColor: "text-amber-600 dark:text-amber-400",
     bgColor: "bg-amber-50/80 dark:bg-amber-950/20",
@@ -20,7 +19,6 @@ const features = [
     icon: Heart,
     title: "Trauma-Informed Approach", 
     description: "Gentle healing methods that honor your nervous system and natural healing capacity.",
-    benefits: ["Nervous system safety", "Gentle progression", "Body-based awareness"],
     category: "Healing",
     accentColor: "text-rose-600 dark:text-rose-400",
     bgColor: "bg-rose-50/80 dark:bg-rose-950/20",
@@ -31,7 +29,6 @@ const features = [
     icon: BookOpen,
     title: "Ancient Wisdom",
     description: "Time-tested practices from Vedic traditions adapted for modern life and understanding.",
-    benefits: ["Vedic practices", "Modern adaptation", "Timeless wisdom"],
     category: "Wisdom",
     accentColor: "text-emerald-600 dark:text-emerald-400",
     bgColor: "bg-emerald-50/80 dark:bg-emerald-950/20",
@@ -42,7 +39,6 @@ const features = [
     icon: Users,
     title: "Supportive Community",
     description: "Join a sacred circle of souls on similar journeys of healing and awakening.",
-    benefits: ["Sacred circles", "Peer support", "Shared wisdom"],
     category: "Community",
     accentColor: "text-blue-600 dark:text-blue-400",
     bgColor: "bg-blue-50/80 dark:bg-blue-950/20",
@@ -53,7 +49,6 @@ const features = [
     icon: Calendar,
     title: "Flexible Scheduling",
     description: "Sessions available online and in-person to accommodate your lifestyle and preferences.",
-    benefits: ["Online & in-person", "Flexible timing", "Life-friendly"],
     category: "Accessibility",
     accentColor: "text-purple-600 dark:text-purple-400",
     bgColor: "bg-purple-50/80 dark:bg-purple-950/20",
@@ -64,7 +59,6 @@ const features = [
     icon: Star,
     title: "Ongoing Support",
     description: "Integration sessions and follow-up guidance to support your continued growth.",
-    benefits: ["Integration support", "Follow-up sessions", "Continued guidance"],
     category: "Growth",
     accentColor: "text-indigo-600 dark:text-indigo-400",
     bgColor: "bg-indigo-50/80 dark:bg-indigo-950/20",
@@ -138,15 +132,6 @@ export function Features() {
                   </p>
                 </div>
 
-                {/* Benefits list */}
-                <div className="mt-6 space-y-2">
-                  {feature.benefits.map((benefit, idx) => (
-                    <div key={idx} className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <div className={`w-1.5 h-1.5 rounded-full ${feature.accentColor.replace('text-', 'bg-')}`}></div>
-                      <span>{benefit}</span>
-                    </div>
-                  ))}
-                </div>
               </CardContent>
             </Card>
           ))}
