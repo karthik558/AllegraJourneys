@@ -46,6 +46,10 @@ export function Header() {
     window.location.href = '/'
   }
 
+  const closeMobileMenu = () => {
+    setIsMenuOpen(false)
+  }
+
   // Show header immediately, avoid flash
   const currentTheme = theme === 'system' ? systemTheme : theme
 
@@ -158,25 +162,25 @@ export function Header() {
         {isMenuOpen && (
           <nav className="md:hidden mt-4 pb-4 border-t border-white/20">
             <div className="flex flex-col space-y-2 pt-4">
-              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors" onClick={closeMobileMenu}>
                 <Link href="/">Home</Link>
               </Button>
-              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors" onClick={closeMobileMenu}>
                 <Link href="/jyotish">Jyotish</Link>
               </Button>
-              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors" onClick={closeMobileMenu}>
                 <Link href="/somatic">Somatic Release</Link>
               </Button>
-              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors" onClick={closeMobileMenu}>
                 <Link href="/yogic-path">Yogic Path</Link>
               </Button>
-              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors" onClick={closeMobileMenu}>
                 <Link href="/blog">Blog</Link>
               </Button>
-              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors">
+              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors" onClick={closeMobileMenu}>
                 <Link href="/astrology">Zodiac Signs</Link>
               </Button>
-              <Button asChild variant="outline" className="justify-start text-white border-white/50 hover:text-gray-900 hover:bg-white transition-colors font-medium mt-2 bg-white/10">
+              <Button asChild variant="outline" className="justify-start text-white border-white/50 hover:text-gray-900 hover:bg-white transition-colors font-medium mt-2 bg-white/10" onClick={closeMobileMenu}>
                 <Link href="/contact">Contact</Link>
               </Button>
             </div>
