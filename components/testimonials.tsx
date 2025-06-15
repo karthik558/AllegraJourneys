@@ -71,73 +71,57 @@ interface TestimonialCardProps {
 }
 
 function TestimonialCard({ testimonial, index, className = "" }: TestimonialCardProps) {
-  // Define earth-tone gradient for each testimonial (matching other components)
-  const gradients = [
-    'from-amber-800/10 to-amber-700/10',
-    'from-orange-800/10 to-red-800/10', 
-    'from-stone-600/10 to-stone-500/10',
-    'from-green-800/10 to-green-700/10'
+  // Dark mode compatible color schemes
+  const cardStyles = [
+    'bg-background/80 border-border/50 hover:border-border',
+    'bg-amber-50/80 dark:bg-amber-950/20 border-amber-200/50 dark:border-amber-800/30 hover:border-amber-300 dark:hover:border-amber-700/50',
+    'bg-rose-50/80 dark:bg-rose-950/20 border-rose-200/50 dark:border-rose-800/30 hover:border-rose-300 dark:hover:border-rose-700/50',
+    'bg-emerald-50/80 dark:bg-emerald-950/20 border-emerald-200/50 dark:border-emerald-800/30 hover:border-emerald-300 dark:hover:border-emerald-700/50'
   ];
-  const gradient = gradients[index % gradients.length];
+  const style = cardStyles[index % cardStyles.length];
   
   return (
     <Card
-      className={`h-full transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${gradient} border-accent/20 hover:border-accent/40 relative overflow-hidden group hover:z-10 ${className}`}
+      className={`h-full transition-all duration-300 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-white/5 cursor-pointer backdrop-blur-sm ${style} relative overflow-hidden group ${className}`}
       style={{
-        animationDelay: `${index * 200}ms`
+        animationDelay: `${index * 150}ms`
       }}
     >
-      <CardContent className="p-8 text-center space-y-6 relative z-10">
-        {/* Quote icon */}
-        <div className="mb-6">
-          <div className={`mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center group-hover:scale-110 transition-transform border border-accent/20`}>
-            <Quote className="w-6 h-6 text-accent" />
-          </div>
+      <CardContent className="p-6 h-full flex flex-col relative">
+        {/* Quote icon - fixed position */}
+        <div className="flex justify-center mb-4">
+          <Quote className="w-8 h-8 text-accent/60" />
+        </div>
+        
+        {/* Quote text - flexible space */}
+        <div className="flex-1 flex items-center justify-center mb-6">
+          <blockquote className="text-foreground/90 leading-relaxed text-center italic font-light">
+            "{testimonial.quote}"
+          </blockquote>
         </div>
 
-        {/* Star rating */}
+        {/* Star rating - fixed position */}
         <div className="flex justify-center gap-1 mb-6">
           {[...Array(testimonial.rating)].map((_, i) => (
-            <div
-              key={i}
-              className="w-5 h-5 rounded-lg bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-500 flex items-center justify-center text-xs text-white font-bold shadow-sm"
-            >
-              ★
-            </div>
+            <span key={i} className="text-amber-400 text-lg">★</span>
           ))}
         </div>
 
-        {/* Quote */}
-        <blockquote className="text-base leading-relaxed mb-8 font-light relative">
-          <span className="text-accent/40 text-2xl absolute -top-2 -left-1">"</span>
-          <span className="relative z-10 text-foreground">{testimonial.quote}</span>
-          <span className="text-accent/40 text-2xl absolute -bottom-4 -right-1">"</span>
-        </blockquote>
-
-        {/* Attribution */}
-        <div className="pt-6 border-t border-accent/20">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center text-lg font-bold text-accent border border-accent/20 transition-transform duration-300 hover:scale-105`}>
-              {testimonial.name.split(' ')[0][0]}
-            </div>
-            <div className="text-left">
-              <p className="font-semibold text-foreground text-base">{testimonial.name}</p>
-              <p className="text-sm text-muted-foreground font-light">{testimonial.location}</p>
-            </div>
+        {/* Attribution - fixed at bottom */}
+        <div className="text-center space-y-3">
+          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-accent/20 to-accent/30 flex items-center justify-center text-lg font-semibold text-accent mx-auto">
+            {testimonial.name.split(' ')[0][0]}
+          </div>
+          <div>
+            <p className="font-semibold text-foreground">{testimonial.name}</p>
+            <p className="text-sm text-muted-foreground">{testimonial.location}</p>
           </div>
           
-          <div className="flex justify-center">
-            <span className={`inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r ${gradient} border border-accent/20 text-sm font-medium text-accent backdrop-blur-sm`}>
+          <div className="pt-1">
+            <span className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium">
               {testimonial.service}
             </span>
           </div>
-        </div>
-
-        {/* Decorative element */}
-        <div className="flex justify-center space-x-2 opacity-50 group-hover:opacity-100 transition-opacity">
-          <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
-          <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
-          <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
         </div>
       </CardContent>
     </Card>
@@ -233,37 +217,26 @@ export function Testimonials() {
   }
 
   return (
-    <section id="testimonials" className="py-32 relative overflow-hidden">
-      {/* Advanced gradient backgrounds */}
-      <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.03] via-primary/[0.02] to-secondary/[0.03]"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(var(--accent-rgb),0.08),transparent_50%)]"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(var(--primary),0.05),transparent_50%)]"></div>
-      <div className="absolute inset-0 bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0deg,rgba(var(--accent-rgb),0.03)_45deg,transparent_90deg,rgba(var(--accent-rgb),0.03)_135deg,transparent_180deg)]"></div>
+    <section id="testimonials" className="py-24 relative overflow-hidden bg-gradient-to-b from-background to-background/80">
+      {/* Dark mode compatible background pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(120,113,108,0.03),transparent_50%)] dark:bg-[radial-gradient(circle_at_50%_120%,rgba(255,255,255,0.02),transparent_50%)]"></div>
       
-      {/* Floating particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/6 w-2 h-2 bg-accent/20 rounded-full animate-pulse"></div>
-        <div className="absolute top-3/4 right-1/5 w-1 h-1 bg-primary/30 rounded-full animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-4/5 w-1.5 h-1.5 bg-accent/15 rounded-full animate-pulse delay-500"></div>
-        <div className="absolute top-1/6 right-1/3 w-1 h-1 bg-primary/25 rounded-full animate-pulse delay-1500"></div>
-      </div>
-
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/5 border border-accent/10 mb-6">
             <Quote className="w-4 h-4 text-accent" />
-            <span className="text-sm font-medium text-accent">Soul Stories</span>
+            <span className="text-sm font-medium text-accent">Client Stories</span>
           </div>
           
-          <h2 className="text-5xl md:text-6xl font-playfair font-bold mb-8">
-            Sacred Stories of
-            <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-2">
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-foreground">
+            Voices of
+            <span className="block bg-gradient-to-r from-accent to-accent/80 bg-clip-text text-transparent mt-1">
               Transformation
             </span>
           </h2>
           
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Real journeys of healing, awakening, and profound personal transformation shared by our soul family.
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Real stories from souls who have walked the path of healing and awakening.
           </p>
         </div>
 
@@ -314,16 +287,16 @@ export function Testimonials() {
               ))}
             </Swiper>
             
-            {/* Custom navigation and pagination */}
-            <div className="flex justify-center items-center mt-16 gap-8">
-              <button className="swiper-button-prev group/btn !relative !left-auto !right-auto !top-auto !mt-0 !w-14 !h-14 !rounded-full !bg-accent/10 !border-2 !border-accent/20 hover:!bg-accent/20 hover:!border-accent/30 !transition-all !duration-300 !flex !items-center !justify-center after:!content-none !shadow-lg hover:!shadow-xl">
-                <svg className="w-5 h-5 text-accent group-hover/btn:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            {/* Dark mode compatible navigation and pagination */}
+            <div className="flex justify-center items-center mt-12 gap-6">
+              <button className="swiper-button-prev group/btn !relative !left-auto !right-auto !top-auto !mt-0 !w-12 !h-12 !rounded-full !bg-background !border !border-border hover:!bg-accent/5 hover:!border-accent/20 !transition-all !duration-200 !flex !items-center !justify-center after:!content-none !shadow-sm hover:!shadow-md">
+                <svg className="w-4 h-4 text-muted-foreground group-hover/btn:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
-              <div className="swiper-pagination !relative !bottom-auto !flex !justify-center !gap-3"></div>
-              <button className="swiper-button-next group/btn !relative !left-auto !right-auto !top-auto !mt-0 !w-14 !h-14 !rounded-full !bg-accent/10 !border-2 !border-accent/20 hover:!bg-accent/20 hover:!border-accent/30 !transition-all !duration-300 !flex !items-center !justify-center after:!content-none !shadow-lg hover:!shadow-xl">
-                <svg className="w-5 h-5 text-accent group-hover/btn:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="swiper-pagination !relative !bottom-auto !flex !justify-center !gap-2"></div>
+              <button className="swiper-button-next group/btn !relative !left-auto !right-auto !top-auto !mt-0 !w-12 !h-12 !rounded-full !bg-background !border !border-border hover:!bg-accent/5 hover:!border-accent/20 !transition-all !duration-200 !flex !items-center !justify-center after:!content-none !shadow-sm hover:!shadow-md">
+                <svg className="w-4 h-4 text-muted-foreground group-hover/btn:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </button>
@@ -337,60 +310,50 @@ export function Testimonials() {
           </div>
         )}
 
-        {/* Call to action */}
-        <div className="text-center mt-24">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              Ready to begin your own transformation story?
+        {/* Dark mode compatible call to action */}
+        <div className="text-center mt-16">
+          <div className="max-w-xl mx-auto">
+            <p className="text-muted-foreground mb-4">
+              Ready to begin your own journey of transformation?
             </p>
-            <div className="flex items-center justify-center gap-4">
-              <div className="h-px bg-gradient-to-r from-transparent via-accent/50 to-accent w-16"></div>
-              <div className="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
-              <div className="h-px bg-gradient-to-r from-accent via-accent/50 to-transparent w-16"></div>
+            <div className="flex items-center justify-center gap-2">
+              <div className="h-px bg-gradient-to-r from-transparent via-accent to-transparent w-20"></div>
+              <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+              <div className="h-px bg-gradient-to-r from-transparent via-accent to-transparent w-20"></div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Custom Swiper styles */}
+      {/* Clean Swiper styles */}
       <style jsx global>{`
         .testimonials-swiper {
           overflow: visible !important;
-          padding: 0 20px !important;
+          padding: 0 10px !important;
         }
         
         .testimonials-swiper .swiper-slide {
-          transition: transform 0.3s ease !important;
-        }
-        
-        .testimonials-swiper .swiper-slide:hover {
-          z-index: 10 !important;
+          transition: transform 0.2s ease !important;
         }
         
         .testimonials-swiper .swiper-pagination-bullet {
-          width: 12px !important;
-          height: 12px !important;
+          width: 8px !important;
+          height: 8px !important;
           background: hsl(var(--accent)) !important;
           opacity: 0.3 !important;
           border-radius: 50% !important;
-          transition: all 0.3s ease !important;
-          margin: 0 6px !important;
+          transition: all 0.2s ease !important;
+          margin: 0 4px !important;
         }
         
         .testimonials-swiper .swiper-pagination-bullet-active {
           opacity: 1 !important;
-          transform: scale(1.3) !important;
-          box-shadow: 0 0 20px hsl(var(--accent) / 0.4) !important;
+          transform: scale(1.2) !important;
         }
         
         .swiper-button-prev:after,
         .swiper-button-next:after {
           display: none !important;
-        }
-        
-        .swiper-button-prev:hover,
-        .swiper-button-next:hover {
-          transform: scale(1.05) !important;
         }
       `}</style>
     </section>

@@ -9,152 +9,160 @@ const features = [
     icon: Sparkles,
     title: "Personalized Guidance",
     description: "Every session is tailored to your unique soul journey and current life circumstances.",
-    longDescription: "Experience deeply personalized healing sessions that honor your individual path and spiritual calling.",
     benefits: ["Individual assessment", "Customized practices", "Personal growth tracking"],
     category: "Individual",
-    accent: "text-accent",
-    bg: "from-accent/10 to-primary/10"
+    accentColor: "text-amber-600 dark:text-amber-400",
+    bgColor: "bg-amber-50/80 dark:bg-amber-950/20",
+    borderColor: "border-amber-200/50 dark:border-amber-800/30 hover:border-amber-300 dark:hover:border-amber-700/50",
+    iconBg: "bg-amber-100 dark:bg-amber-900/30"
   },
   {
     icon: Heart,
     title: "Trauma-Informed Approach", 
     description: "Gentle healing methods that honor your nervous system and natural healing capacity.",
-    longDescription: "Our trauma-informed methodology ensures safety for deep healing to naturally unfold at your own pace.",
     benefits: ["Nervous system safety", "Gentle progression", "Body-based awareness"],
     category: "Healing",
-    accent: "text-secondary",
-    bg: "from-secondary/10 to-accent/10"
+    accentColor: "text-rose-600 dark:text-rose-400",
+    bgColor: "bg-rose-50/80 dark:bg-rose-950/20",
+    borderColor: "border-rose-200/50 dark:border-rose-800/30 hover:border-rose-300 dark:hover:border-rose-700/50",
+    iconBg: "bg-rose-100 dark:bg-rose-900/30"
   },
   {
     icon: BookOpen,
     title: "Ancient Wisdom",
     description: "Time-tested practices from Vedic traditions adapted for modern life and understanding.",
-    longDescription: "Bridge ancient spiritual practices with contemporary understanding through carefully adapted traditions.",
     benefits: ["Vedic practices", "Modern adaptation", "Timeless wisdom"],
     category: "Wisdom",
-    accent: "text-primary",
-    bg: "from-primary/10 to-secondary/10"
+    accentColor: "text-emerald-600 dark:text-emerald-400",
+    bgColor: "bg-emerald-50/80 dark:bg-emerald-950/20",
+    borderColor: "border-emerald-200/50 dark:border-emerald-800/30 hover:border-emerald-300 dark:hover:border-emerald-700/50",
+    iconBg: "bg-emerald-100 dark:bg-emerald-900/30"
   },
   {
     icon: Users,
     title: "Supportive Community",
     description: "Join a sacred circle of souls on similar journeys of healing and awakening.",
-    longDescription: "Connect with like-minded individuals in a carefully curated community space.",
     benefits: ["Sacred circles", "Peer support", "Shared wisdom"],
     category: "Community",
-    accent: "text-accent",
-    bg: "from-accent/10 to-primary/10"
+    accentColor: "text-blue-600 dark:text-blue-400",
+    bgColor: "bg-blue-50/80 dark:bg-blue-950/20",
+    borderColor: "border-blue-200/50 dark:border-blue-800/30 hover:border-blue-300 dark:hover:border-blue-700/50",
+    iconBg: "bg-blue-100 dark:bg-blue-900/30"
   },
   {
     icon: Calendar,
     title: "Flexible Scheduling",
     description: "Sessions available online and in-person to accommodate your lifestyle and preferences.",
-    longDescription: "Flexible scheduling that honors your life circumstances with online and in-person options.",
     benefits: ["Online & in-person", "Flexible timing", "Life-friendly"],
     category: "Accessibility",
-    accent: "text-secondary",
-    bg: "from-secondary/10 to-accent/10"
+    accentColor: "text-purple-600 dark:text-purple-400",
+    bgColor: "bg-purple-50/80 dark:bg-purple-950/20",
+    borderColor: "border-purple-200/50 dark:border-purple-800/30 hover:border-purple-300 dark:hover:border-purple-700/50",
+    iconBg: "bg-purple-100 dark:bg-purple-900/30"
   },
   {
     icon: Star,
     title: "Ongoing Support",
     description: "Integration sessions and follow-up guidance to support your continued growth.",
-    longDescription: "Your healing journey continues with ongoing support and integration practices.",
     benefits: ["Integration support", "Follow-up sessions", "Continued guidance"],
     category: "Growth",
-    accent: "text-primary",
-    bg: "from-primary/10 to-secondary/10"
+    accentColor: "text-indigo-600 dark:text-indigo-400",
+    bgColor: "bg-indigo-50/80 dark:bg-indigo-950/20",
+    borderColor: "border-indigo-200/50 dark:border-indigo-800/30 hover:border-indigo-300 dark:hover:border-indigo-700/50",
+    iconBg: "bg-indigo-100 dark:bg-indigo-900/30"
   }
 ]
 
 export function Features() {
   return (
-    <section className="py-16 relative overflow-hidden">
-      {/* Standardized background to match other sections */}
-      <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.02] via-primary/[0.01] to-secondary/[0.02]"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_top,rgba(var(--accent-rgb),0.06),transparent_50%)]"></div>
+    <section className="py-20 relative overflow-hidden bg-gradient-to-b from-background to-background/80">
+      {/* Clean background pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(120,113,108,0.02),transparent_50%)] dark:bg-[radial-gradient(circle_at_70%_20%,rgba(255,255,255,0.01),transparent_50%)]"></div>
 
       <div className="container mx-auto px-4 relative z-10">
-        {/* Header */}
+        {/* Clean Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/5 border border-accent/10 mb-6">
             <Sparkles className="w-4 h-4 text-accent" />
             <span className="text-sm font-medium text-accent">Sacred Benefits</span>
           </div>
           
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 leading-tight">
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-foreground">
             Why Choose This
-            <span className="block bg-gradient-to-r from-accent via-primary to-accent bg-clip-text text-transparent mt-2">
+            <span className="block bg-gradient-to-r from-accent to-accent/80 bg-clip-text text-transparent mt-1">
               Sacred Path
             </span>
           </h2>
           
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Experience healing that honors both ancient wisdom and modern understanding 
-            <span className="block mt-2 text-accent font-medium">of trauma and growth</span>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Experience healing that honors both ancient wisdom and modern understanding of growth.
           </p>
         </div>
 
-        {/* Features in simple grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        {/* Clean Features Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {features.map((feature, index) => (
             <Card
               key={feature.title}
-              className={`group relative overflow-hidden transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 cursor-pointer glass-effect bg-gradient-to-br ${feature.bg} border-accent/20 hover:border-accent/40`}
+              className={`h-full transition-all duration-300 hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-white/5 cursor-pointer backdrop-blur-sm ${feature.bgColor} ${feature.borderColor} relative overflow-hidden group`}
               style={{
                 animationDelay: `${index * 100}ms`
               }}
             >
-              {/* Simple background accent */}
-              <div className="absolute top-4 right-4 w-3 h-3 rounded-full bg-accent/30 group-hover:bg-accent/50 transition-colors animate-pulse"></div>
-
-              <CardContent className="p-6 text-center space-y-4 relative z-10">
-                {/* Category badge */}
-                <Badge 
-                  variant="secondary" 
-                  className="mb-4 px-3 py-1 text-xs font-medium bg-accent/10 text-accent border-accent/20"
-                >
-                  {feature.category}
-                </Badge>
-
-                {/* Icon */}
-                <div className={`mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.bg} flex items-center justify-center group-hover:scale-110 transition-transform border border-accent/20`}>
-                  <feature.icon className={`h-8 w-8 ${feature.accent} group-hover:scale-110 transition-transform duration-300`} />
+              <CardContent className="p-6 h-full flex flex-col">
+                {/* Clean category badge */}
+                <div className="flex justify-center mb-4">
+                  <Badge 
+                    variant="secondary" 
+                    className="px-3 py-1 text-xs font-medium bg-accent/5 text-accent border-accent/10"
+                  >
+                    {feature.category}
+                  </Badge>
                 </div>
 
-                {/* Content */}
-                <div>
-                  <h3 className="text-xl font-playfair font-bold mb-3 group-hover:text-accent transition-colors">
+                {/* Minimalist icon */}
+                <div className="flex justify-center mb-6">
+                  <div className={`w-16 h-16 rounded-2xl ${feature.iconBg} flex items-center justify-center group-hover:scale-105 transition-transform duration-300`}>
+                    <feature.icon className={`h-8 w-8 ${feature.accentColor}`} />
+                  </div>
+                </div>
+
+                {/* Content - flexible space */}
+                <div className="flex-1 text-center space-y-4">
+                  <h3 className="text-xl font-playfair font-bold text-foreground group-hover:text-accent transition-colors">
                     {feature.title}
                   </h3>
 
-                  <p className="text-muted-foreground leading-relaxed text-sm mb-4">
-                    {feature.longDescription}
+                  <p className="text-muted-foreground leading-relaxed text-sm">
+                    {feature.description}
                   </p>
                 </div>
 
-                {/* Decorative element */}
-                <div className="flex justify-center space-x-2 opacity-50 group-hover:opacity-100 transition-opacity pt-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                {/* Benefits list */}
+                <div className="mt-6 space-y-2">
+                  {feature.benefits.map((benefit, idx) => (
+                    <div key={idx} className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <div className={`w-1.5 h-1.5 rounded-full ${feature.accentColor.replace('text-', 'bg-')}`}></div>
+                      <span>{benefit}</span>
+                    </div>
+                  ))}
                 </div>
               </CardContent>
             </Card>
           ))}
         </div>
 
-        {/* Bottom decoration */}
-        <div className="text-center mt-12">
-          <p className="text-sm text-muted-foreground max-w-md mx-auto mb-6">
+        {/* Simple bottom section */}
+        <div className="text-center mt-16">
+          <p className="text-muted-foreground max-w-md mx-auto mb-4">
             Each element of your journey is carefully crafted to support 
             <span className="text-accent font-medium"> authentic transformation</span>
           </p>
           
-          <div className="flex justify-center items-center space-x-4">
-            <div className="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
-            <div className="w-3 h-3 bg-primary rounded-full animate-pulse delay-300"></div>
-            <div className="w-2 h-2 bg-accent rounded-full animate-pulse delay-600"></div>
+          <div className="flex items-center justify-center gap-2">
+            <div className="h-px bg-gradient-to-r from-transparent via-accent to-transparent w-20"></div>
+            <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+            <div className="h-px bg-gradient-to-r from-transparent via-accent to-transparent w-20"></div>
           </div>
         </div>
       </div>
