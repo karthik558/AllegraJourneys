@@ -136,8 +136,14 @@ export function ImageGallery() {
               <div className="space-y-4">
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold leading-tight text-foreground">
                   Your Guide on This
-                  <span className="block bg-gradient-to-r from-accent via-accent/80 to-accent bg-clip-text text-transparent mt-2 relative">
-                    Sacred Journey
+                  <span className="block mt-2 relative">
+                    <span className="bg-gradient-to-r from-accent via-accent to-accent/90 bg-clip-text text-transparent dark:from-accent dark:via-accent/90 dark:to-accent">
+                      Sacred Journey
+                    </span>
+                    {/* Fallback text for better visibility in light mode */}
+                    <span className="absolute inset-0 text-accent opacity-100 dark:opacity-0 -z-10">
+                      Sacred Journey
+                    </span>
                     <div className="absolute -bottom-2 left-0 w-1/3 h-1 bg-gradient-to-r from-accent to-transparent rounded-full"></div>
                   </span>
                 </h2>
