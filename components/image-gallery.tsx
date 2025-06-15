@@ -115,182 +115,161 @@ export function ImageGallery() {
 
   return (
     <>
-      <section className="py-8 sm:py-12 md:py-16 relative overflow-hidden">
-        {/* Standardized background to match other sections */}
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.02] via-primary/[0.01] to-secondary/[0.02]"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_top,rgba(var(--accent-rgb),0.06),transparent_50%)]"></div>
+      <section className="py-20 relative overflow-hidden bg-gradient-to-br from-background via-background/50 to-background">
+        {/* Modern gradient backgrounds */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(120,113,108,0.03),transparent_50%)] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.015),transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0deg,rgba(var(--accent),0.015)_90deg,transparent_180deg,rgba(var(--accent),0.01)_270deg,transparent_360deg)]"></div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 md:gap-12 xl:gap-16 items-center">
-            {/* Text Content - Left Side */}
-            <div className="space-y-6 lg:pr-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
-                <span className="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
-                <span className="text-sm font-medium text-accent">Meet Allegra</span>
+          <div className="grid lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
+            
+            {/* Enhanced Text Content */}
+            <div className="space-y-8 lg:pr-8">
+              <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-accent/5 to-accent/10 border border-accent/10 backdrop-blur-sm">
+                <div className="relative">
+                  <div className="w-3 h-3 bg-accent rounded-full animate-pulse"></div>
+                  <div className="absolute inset-0 w-3 h-3 bg-accent rounded-full animate-ping opacity-30"></div>
+                </div>
+                <span className="text-sm font-medium text-accent tracking-wide">Meet Your Guide</span>
               </div>
               
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-playfair font-bold leading-tight">
-                Your Guide on This
-                <span className="block text-accent mt-2">
-                  Sacred Journey
-                </span>
-              </h2>
-              
-              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                With years of experience in ancient healing arts and modern therapeutic approaches, 
-                I create a safe and sacred space for your transformation. Each session is a unique 
-                blend of wisdom traditions tailored to your soul's calling.
-              </p>
+              <div className="space-y-4">
+                <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold leading-tight text-foreground">
+                  Your Guide on This
+                  <span className="block bg-gradient-to-r from-accent via-accent/80 to-accent bg-clip-text text-transparent mt-2 relative">
+                    Sacred Journey
+                    <div className="absolute -bottom-2 left-0 w-1/3 h-1 bg-gradient-to-r from-accent to-transparent rounded-full"></div>
+                  </span>
+                </h2>
+                
+                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
+                  With years of experience in ancient healing arts and modern therapeutic approaches, 
+                  I create a safe and sacred space for your transformation. Each session is a unique 
+                  blend of wisdom traditions tailored to your soul's calling.
+                </p>
+              </div>
 
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-accent rounded-full"></div>
-                  <span className="text-sm md:text-base text-muted-foreground">Certified Jyotish practitioner</span>
+              {/* Enhanced credentials with icons */}
+              <div className="grid grid-cols-1 gap-4 pt-4">
+                <div className="group flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-amber-50/50 to-amber-100/30 dark:from-amber-950/10 dark:to-amber-900/20 border border-amber-200/30 dark:border-amber-800/20 hover:border-amber-300/50 dark:hover:border-amber-700/40 transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/10">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-6 h-6 bg-white rounded-full opacity-90"></div>
+                  </div>
+                  <span className="text-foreground font-medium">Certified Jyotish Practitioner</span>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-primary rounded-full"></div>
-                  <span className="text-sm md:text-base text-muted-foreground">Trauma-informed somatic therapist</span>
+                
+                <div className="group flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-rose-50/50 to-rose-100/30 dark:from-rose-950/10 dark:to-rose-900/20 border border-rose-200/30 dark:border-rose-800/20 hover:border-rose-300/50 dark:hover:border-rose-700/40 transition-all duration-300 hover:shadow-lg hover:shadow-rose-500/10">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-400 to-rose-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-6 h-6 bg-white rounded-full opacity-90"></div>
+                  </div>
+                  <span className="text-foreground font-medium">Trauma-Informed Somatic Therapist</span>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-accent rounded-full"></div>
-                  <span className="text-sm md:text-base text-muted-foreground">Dedicated yogic path practitioner</span>
+                
+                <div className="group flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-50/50 to-emerald-100/30 dark:from-emerald-950/10 dark:to-emerald-900/20 border border-emerald-200/30 dark:border-emerald-800/20 hover:border-emerald-300/50 dark:hover:border-emerald-700/40 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/10">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-6 h-6 bg-white rounded-full opacity-90"></div>
+                  </div>
+                  <span className="text-foreground font-medium">Dedicated Yogic Path Practitioner</span>
                 </div>
               </div>
-            </div>            {/* Image Gallery - Right Side */}
+            </div>            {/* Revolutionary Image Gallery */}
             <div className="relative order-first lg:order-last">
-              <div className="relative w-full mx-auto lg:mx-0 lg:ml-auto flex justify-center lg:justify-end px-4 sm:px-6 md:px-4 lg:px-0">
-                {/* Beautiful Arc Gallery Layout */}
-                <div className="gallery-container relative w-full max-w-[350px] sm:max-w-[450px] md:max-w-[550px] lg:max-w-[600px] h-80 sm:h-96 md:h-[28rem] lg:h-[32rem] overflow-visible">
+              <div className="relative w-full mx-auto lg:mx-0">
+                {/* Modern grid layout - 2x2 grid for 4 images */}
+                <div className="grid grid-cols-2 gap-6 max-w-lg mx-auto">
                   {galleryImages.map((image, index) => {
                     const isHovered = hoveredIndex === index
-                    const position = imagePositions[index]
                     
-                    if (!isHydrated) {
-                      // Return a simple layout during hydration
-                      return (
-                        <div
-                          key={image.id}
-                          className="absolute cursor-pointer group gallery-card opacity-0"
-                          style={{
-                            transform: `translate3d(0px, 0px, 0) rotate(0deg)`,
-                            zIndex: position.baseZIndex,
-                            transformOrigin: 'center center',
-                            backfaceVisibility: 'hidden',
-                            perspective: '1000px',
-                            animationDelay: `${index * 200}ms`,
-                          }}
-                        >
-                          <div className="relative w-44 h-56 sm:w-52 sm:h-64 md:w-60 md:h-72 lg:w-64 lg:h-80 rounded-3xl overflow-hidden">
-                            <Image
-                              src={image.src}
-                              alt={image.alt}
-                              fill
-                              className="object-cover"
-                              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 320px"
-                              priority={index === 0}
-                            />
-                          </div>
-                        </div>
-                      )
-                    }
+                    // Modern hover animations
+                    const hoverVariants = [
+                      'hover:rotate-3 hover:scale-105',
+                      'hover:-rotate-2 hover:scale-110', 
+                      'hover:rotate-1 hover:scale-108',
+                      'hover:-rotate-1 hover:scale-106'
+                    ]
                     
+                    const gradients = [
+                      'from-amber-400/20 via-orange-300/15 to-yellow-400/20',
+                      'from-rose-400/20 via-pink-300/15 to-red-400/20',
+                      'from-emerald-400/20 via-green-300/15 to-teal-400/20',
+                      'from-blue-400/20 via-indigo-300/15 to-purple-400/20'
+                    ]
+
                     return (
                       <div
                         key={image.id}
-                        className={`absolute cursor-pointer group gallery-card transition-all duration-700 ease-out will-change-transform ${
-                          isHovered 
-                            ? 'scale-110 sm:scale-115 md:scale-125 lg:scale-130' 
-                            : 'scale-100 hover:scale-105'
-                        }`}
-                        style={{
-                          transform: `translate3d(${position.x}px, ${position.y}px, 0) rotate(${isHovered ? 0 : position.rotation}deg)`,
-                          zIndex: isHovered ? 50 : position.baseZIndex,
-                          transformOrigin: 'center center',
-                          backfaceVisibility: 'hidden',
-                          perspective: '1000px',
-                          animationDelay: `${index * 200}ms`,
-                        }}
+                        className={`group relative cursor-pointer transition-all duration-500 ease-out ${hoverVariants[index]} aspect-square`}
                         onClick={() => openGallery(index)}
                         onMouseEnter={() => setHoveredIndex(index)}
                         onMouseLeave={() => setHoveredIndex(null)}
-                        onMouseEnter={() => setHoveredIndex(index)}
-                        onMouseLeave={() => setHoveredIndex(null)}
+                        style={{
+                          animationDelay: `${index * 150}ms`
+                        }}
                       >
-                        {/* Card Container with Fixed Overflow and Rounded Corners */}
-                        <div className={`relative w-44 h-56 sm:w-52 sm:h-64 md:w-60 md:h-72 lg:w-64 lg:h-80 rounded-3xl overflow-hidden transition-all duration-700 ease-out ${
-                          isHovered
-                            ? 'shadow-2xl shadow-accent/50 border-4 border-accent/90'
-                            : 'shadow-xl shadow-black/30 border-4 border-white/90 hover:border-accent/60'
-                        }`}>
+                        {/* Main image container */}
+                        <div className="relative w-full h-full rounded-3xl overflow-hidden bg-gradient-to-br from-background/50 to-background border border-border/50 group-hover:border-accent/50 transition-all duration-300 shadow-lg group-hover:shadow-2xl group-hover:shadow-accent/20">
                           
-                          {/* Main Image with Proper Clipping */}
+                          {/* Image with advanced effects */}
                           <Image
                             src={image.src}
                             alt={image.alt}
                             fill
-                            className={`object-cover transition-all duration-700 ease-out ${
-                              isHovered ? 'scale-110 brightness-110' : 'scale-100 brightness-100'
-                            }`}
-                            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 320px"
+                            className="object-cover rounded-3xl transition-all duration-300 ease-out group-hover:scale-110 group-hover:brightness-110"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                             priority={index === 0}
-                            style={{ borderRadius: 'inherit' }} // Inherit the container's border radius
                           />
                           
-                          {/* Elegant Base Overlay */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 rounded-3xl"></div>
+                          {/* Gradient overlay */}
+                          <div className={`absolute inset-0 bg-gradient-to-br ${gradients[index]} opacity-0 group-hover:opacity-100 transition-all duration-300 ease-out rounded-3xl`}></div>
                           
-                          {/* Magical Hover Overlay with Proper Clipping */}
-                          <div className={`absolute inset-0 bg-gradient-to-t from-accent/90 via-accent/30 to-transparent transition-all duration-700 ease-out rounded-3xl ${
-                            isHovered ? 'opacity-85' : 'opacity-0'
-                          }`}>
-                            
-                            {/* Floating Title Animation */}
-                            <div className="absolute bottom-4 left-4 right-4 transform transition-all duration-700 ease-out">
-                              <h3 className={`text-white font-playfair font-bold text-lg sm:text-xl mb-2 transition-all duration-700 ease-out ${
-                                isHovered 
-                                  ? 'translate-y-0 opacity-100 scale-100' 
-                                  : 'translate-y-6 opacity-0 scale-95'
-                              }`}>
+                          {/* Content overlay */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 ease-out rounded-3xl">
+                            <div className="absolute bottom-0 left-0 right-0 p-6">
+                              <h3 className="text-white font-playfair font-bold text-xl mb-2 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 ease-out delay-75">
                                 {image.title}
                               </h3>
-                              <p className={`text-white/90 text-sm transition-all duration-700 ease-out delay-100 ${
-                                isHovered 
-                                  ? 'translate-y-0 opacity-100 scale-100' 
-                                  : 'translate-y-6 opacity-0 scale-95'
-                              }`}>
-                                Click to open gallery
+                              <p className="text-white/90 text-sm transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 ease-out delay-150">
+                                Click to explore gallery
                               </p>
                             </div>
                           </div>
-
-                          {/* Magical Click Indicator */}
-                          <div className={`absolute top-4 right-4 w-10 h-10 bg-white/95 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl transition-all duration-700 ease-out ${
-                            isHovered 
-                              ? 'opacity-100 scale-110 rotate-90' 
-                              : 'opacity-0 scale-75 rotate-0'
-                          }`}>
-                            <div className="w-4 h-4 bg-accent rounded-full animate-pulse"></div>
+                          
+                          {/* Floating action indicator */}
+                          <div className="absolute top-4 right-4 w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-300 ease-out">
+                            <div className="w-3 h-3 bg-accent rounded-full animate-pulse"></div>
                           </div>
-
-                          {/* Sparkle Effects Only */}
-                          <div className={`absolute top-4 right-4 w-2 h-2 bg-white rounded-full transition-all duration-700 ease-out delay-200 ${
-                            isHovered ? 'opacity-100 scale-150' : 'opacity-0 scale-0'
-                          }`}></div>
-                          <div className={`absolute bottom-4 left-4 w-1.5 h-1.5 bg-accent rounded-full transition-all duration-700 ease-out delay-300 ${
-                            isHovered ? 'opacity-100 scale-150' : 'opacity-0 scale-0'
-                          }`}></div>
+                          
+                          {/* Shimmer effect */}
+                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out rounded-3xl"></div>
                         </div>
+                        
+                        {/* Floating decorative elements */}
+                        <div className="absolute -top-2 -right-2 w-4 h-4 bg-accent/30 rounded-full opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 delay-300"></div>
+                        <div className="absolute -bottom-2 -left-2 w-3 h-3 bg-accent/20 rounded-full opacity-0 group-hover:opacity-100 scale-0 group-hover:scale-100 transition-all duration-300 delay-500"></div>
                       </div>
                     )
                   })}
                 </div>
+                
+                {/* Floating decorative elements */}
+                <div className="absolute -top-12 -right-12 w-24 h-24 bg-gradient-to-br from-accent/10 to-transparent rounded-full blur-2xl animate-pulse"></div>
+                <div className="absolute -bottom-12 -left-12 w-16 h-16 bg-gradient-to-br from-accent/15 to-transparent rounded-full blur-xl animate-pulse" style={{animationDelay: '2s'}}></div>
+                <div className="absolute top-1/2 -right-8 w-8 h-8 bg-gradient-to-br from-accent/8 to-transparent rounded-full blur-lg animate-pulse" style={{animationDelay: '1s'}}></div>
               </div>
-
-              {/* Enhanced decorative elements with better positioning */}
-              <div className="absolute -top-8 -right-8 w-16 h-16 bg-gradient-to-br from-accent/20 to-primary/15 rounded-full blur-2xl animate-pulse"></div>
-              <div className="absolute -bottom-8 -left-8 w-12 h-12 bg-gradient-to-br from-primary/20 to-accent/15 rounded-full blur-2xl animate-pulse" style={{animationDelay: '3s'}}></div>
-              <div className="absolute top-1/2 -right-4 w-6 h-6 bg-gradient-to-br from-accent/10 to-primary/10 rounded-full blur-xl animate-pulse" style={{animationDelay: '1.5s'}}></div>
             </div>
+          </div>
+          
+          {/* Bottom decorative section */}
+          <div className="text-center mt-20">
+            <div className="flex items-center justify-center gap-3 mb-6">
+              <div className="h-px bg-gradient-to-r from-transparent via-accent to-transparent w-24"></div>
+              <div className="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
+              <div className="h-px bg-gradient-to-r from-transparent via-accent to-transparent w-24"></div>
+            </div>
+            <p className="text-muted-foreground max-w-md mx-auto">
+              Ready to begin your transformation? 
+              <span className="text-accent font-medium"> Your journey awaits.</span>
+            </p>
           </div>
         </div>
       </section>
