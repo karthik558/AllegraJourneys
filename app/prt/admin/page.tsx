@@ -54,11 +54,7 @@ import { profileUserService } from "@/lib/profile-user-service"
 import { UserManagement } from "@/components/admin-user-management-profile"
 import dynamic from 'next/dynamic'
 
-// Dynamically import the markdown editor to avoid SSR issues
-const MDEditor = dynamic(
-  () => import('@uiw/react-md-editor').then((mod) => mod.default),
-  { ssr: false }
-)
+// Note: Replaced complex MDEditor with elegant custom markdown editor
 
 interface NewsletterSubscription {
   id: string
@@ -1430,106 +1426,214 @@ export default function AdminPage() {
       {/* Rich Text Editor Modal */}
       {isEditorOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
-          <div className="bg-card rounded-lg shadow-2xl w-full max-w-6xl max-h-[95vh] sm:max-h-[90vh] overflow-hidden glass-effect border border-border/20">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-3 sm:p-6 border-b border-border/20">
-              <div>
-                <h2 className="text-lg sm:text-xl font-playfair font-bold text-foreground">
-                  {editingPost ? 'Edit Post' : 'Create New Post'}
-                </h2>
-                <p className="text-xs sm:text-sm text-muted-foreground">
-                  {editingPost ? 'Update your blog post content' : 'Write a new article for your spiritual journey blog'}
-                </p>
+          <div className="bg-card/95 backdrop-blur-lg rounded-2xl shadow-2xl w-full max-w-6xl max-h-[95vh] sm:max-h-[90vh] overflow-hidden glass-effect border border-border/20">
+            
+            {/* Header */}
+            <div className="border-b border-border/20 bg-gradient-to-r from-card to-card/50">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 sm:p-6">
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-playfair font-bold text-accent">
+                    {editingPost ? 'Edit Sacred Post' : 'Create Sacred Wisdom'}
+                  </h2>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {editingPost ? 'Refine your sacred teachings' : 'Share your spiritual insights with the world'}
+                  </p>
+                </div>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setIsEditorOpen(false)}
+                  className="hover:bg-accent/20 self-end sm:self-auto rounded-full h-8 w-8 p-0"
+                >
+                  <X className="w-4 h-4" />
+                </Button>
               </div>
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                onClick={() => setIsEditorOpen(false)}
-                className="hover:bg-accent/20 self-end sm:self-auto"
-              >
-                <X className="w-4 h-4" />
-              </Button>
             </div>
 
-            <div className="flex flex-col lg:flex-row h-[calc(95vh-6rem)] sm:h-[calc(90vh-8rem)]">
-              {/* Left Panel - Post Meta */}
-              <div className="w-full lg:w-80 p-3 sm:p-6 border-b lg:border-b-0 lg:border-r border-border/20 overflow-y-auto max-h-60 lg:max-h-full">
+            {/* Content */}
+            <div className="overflow-y-auto max-h-[calc(95vh-8rem)] p-4 sm:p-6 pb-8">
+              <div className="space-y-8 pb-4">
+                
+                {/* Post Meta Information */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="space-y-6">
+                    <div className="space-y-3">
+                      <Label htmlFor="editor-title" className="text-foreground font-medium">
+                        Post Title
+                      </Label>
+                      <Input
+                        id="editor-title"
+                        value={editorData.title}
+                        onChange={(e) => setEditorData({...editorData, title: e.target.value})}
+                        placeholder="Enter an inspiring title..."
+                        className="glass-effect text-lg font-medium border-accent/20 focus:border-accent"
+                      />
+                    </div>
+                    
+                    <div className="space-y-3">
+                      <Label htmlFor="editor-excerpt" className="text-foreground font-medium">
+                        Excerpt
+                      </Label>
+                      <Textarea
+                        id="editor-excerpt"
+                        value={editorData.excerpt}
+                        onChange={(e) => setEditorData({...editorData, excerpt: e.target.value})}
+                        placeholder="A brief, captivating description that draws readers into your wisdom..."
+                        className="glass-effect resize-none border-accent/20 focus:border-accent"
+                        rows={4}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <Label className="text-foreground font-medium">
+                          Category
+                        </Label>
+                        <Select value={editorData.category} onValueChange={(value) => setEditorData({...editorData, category: value})}>
+                          <SelectTrigger className="glass-effect border-accent/20 focus:border-accent">
+                            <SelectValue placeholder="Choose path" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="Jyotish">Jyotish Wisdom</SelectItem>
+                            <SelectItem value="Somatic">Somatic Healing</SelectItem>
+                            <SelectItem value="Yogic Path">Yogic Journey</SelectItem>
+                            <SelectItem value="Astrology">Astrology Insights</SelectItem>
+                            <SelectItem value="Spirituality">Spiritual Growth</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Label className="text-foreground font-medium">
+                          Status
+                        </Label>
+                        <Select value={editorData.status} onValueChange={(value: 'draft' | 'published') => setEditorData({...editorData, status: value})}>
+                          <SelectTrigger className="glass-effect border-accent/20 focus:border-accent">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="draft">Sacred Draft</SelectItem>
+                            <SelectItem value="published">Share With World</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <Label htmlFor="editor-tags" className="text-foreground font-medium">
+                        Sacred Tags
+                      </Label>
+                      <Input
+                        id="editor-tags"
+                        value={editorData.tags}
+                        onChange={(e) => setEditorData({...editorData, tags: e.target.value})}
+                        placeholder="healing, astrology, spirituality, wisdom, transformation"
+                        className="glass-effect border-accent/20 focus:border-accent"
+                      />
+                      <p className="text-xs text-muted-foreground">
+                        Separate with commas to help seekers find your wisdom
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-lg glass-effect border border-accent/20">
+                      <div className="flex items-center space-x-3">
+                        <Switch 
+                          id="editor-featured"
+                          checked={editorData.featured}
+                          onCheckedChange={(checked) => setEditorData({...editorData, featured: checked})}
+                        />
+                        <div>
+                          <Label htmlFor="editor-featured" className="text-foreground font-medium cursor-pointer">
+                            Featured Wisdom
+                          </Label>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            Illuminate this post on the sacred homepage
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-accent/20"></div>
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-card/95 px-4 text-accent font-medium">Sacred Content</span>
+                  </div>
+                </div>
+
+                {/* Content Editor */}
                 <div className="space-y-4">
-                  <div>
-                    <Label htmlFor="editor-title">Title</Label>
-                    <Input
-                      id="editor-title"
-                      value={editorData.title}
-                      onChange={(e) => setEditorData({...editorData, title: e.target.value})}
-                      placeholder="Enter post title"
-                      className="glass-effect"
-                    />
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="editor-excerpt">Excerpt</Label>
+                  <div className="glass-effect rounded-xl overflow-hidden border border-accent/20">
+                    <div className="bg-accent/5 px-4 py-3 border-b border-accent/20">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded-full bg-red-400"></div>
+                          <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+                          <div className="w-3 h-3 rounded-full bg-green-400"></div>
+                          <span className="ml-4 text-sm text-muted-foreground font-mono">writing-space.md</span>
+                        </div>
+                        <div className="text-xs text-muted-foreground">Markdown Supported</div>
+                      </div>
+                    </div>
                     <Textarea
-                      id="editor-excerpt"
-                      value={editorData.excerpt}
-                      onChange={(e) => setEditorData({...editorData, excerpt: e.target.value})}
-                      placeholder="Brief description of the post"
-                      className="glass-effect"
-                      rows={3}
+                      value={editorData.content}
+                      onChange={(e) => setEditorData({...editorData, content: e.target.value})}
+                      placeholder="Begin sharing your sacred wisdom...
+
+You can use beautiful markdown formatting:
+
+# Main Heading
+## Subheading  
+### Section Title
+
+**Bold wisdom** and *emphasized insights*
+
+- Sacred bullet points
+- Divine revelations
+- Transformational steps
+
+> Inspiring quotes and profound truths
+
+[Sacred Links](https://example.com) to further wisdom
+
+Let your words heal, inspire, and guide seekers on their journey..."
+                      className="border-0 bg-transparent resize-none font-mono text-sm leading-relaxed p-6 min-h-[400px] focus:ring-0"
                     />
                   </div>
                   
-                  <div>
-                    <Label htmlFor="editor-category">Category</Label>
-                    <Select value={editorData.category} onValueChange={(value) => setEditorData({...editorData, category: value})}>
-                      <SelectTrigger className="glass-effect">
-                        <SelectValue placeholder="Select category" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Jyotish">Jyotish</SelectItem>
-                        <SelectItem value="Somatic">Somatic</SelectItem>
-                        <SelectItem value="Yogic Path">Yogic Path</SelectItem>
-                        <SelectItem value="Astrology">Astrology</SelectItem>
-                        <SelectItem value="Spirituality">Spirituality</SelectItem>
-                      </SelectContent>
-                    </Select>
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <div>
+                      Use markdown for beautiful formatting
+                    </div>
+                    <div>
+                      Last updated {new Date().toLocaleDateString()}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex items-center justify-between pt-6 pb-4 border-t border-accent/20">
+                  <div className="text-sm text-muted-foreground">
+                    Ready to share your sacred wisdom?
                   </div>
                   
-                  <div>
-                    <Label htmlFor="editor-tags">Tags (comma-separated)</Label>
-                    <Input
-                      id="editor-tags"
-                      value={editorData.tags}
-                      onChange={(e) => setEditorData({...editorData, tags: e.target.value})}
-                      placeholder="Astrology, Healing, Spirituality"
-                      className="glass-effect"
-                    />
-                  </div>
-
-                  <div className="flex items-center space-x-2">
-                    <Switch 
-                      id="editor-featured"
-                      checked={editorData.featured}
-                      onCheckedChange={(checked) => setEditorData({...editorData, featured: checked})}
-                    />
-                    <Label htmlFor="editor-featured">Featured Post</Label>
-                  </div>
-
-                  <div>
-                    <Label>Status</Label>
-                    <Select value={editorData.status} onValueChange={(value: 'draft' | 'published') => setEditorData({...editorData, status: value})}>
-                      <SelectTrigger className="glass-effect">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="draft">Draft</SelectItem>
-                        <SelectItem value="published">Published</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="flex flex-col gap-2 pt-4">
+                  <div className="flex gap-3">
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setIsEditorOpen(false)} 
+                      disabled={loading}
+                      className="glass-effect border-accent/30 hover:border-accent"
+                    >
+                      Cancel
+                    </Button>
                     <Button 
                       onClick={handleSavePost} 
-                      className="bg-accent hover:bg-accent/90"
+                      className="bg-gradient-to-r from-accent to-primary hover:from-accent/90 hover:to-primary/90 text-accent-foreground shadow-lg"
                       disabled={loading}
                     >
                       {loading ? (
@@ -1537,25 +1641,9 @@ export default function AdminPage() {
                       ) : (
                         <Save className="w-4 h-4 mr-2" />
                       )}
-                      {editingPost ? 'Update Post' : 'Create Post'}
-                    </Button>
-                    <Button variant="outline" onClick={() => setIsEditorOpen(false)} disabled={loading}>
-                      Cancel
+                      {editingPost ? 'Update Sacred Post' : 'Publish Wisdom'}
                     </Button>
                   </div>
-                </div>
-              </div>
-
-              {/* Right Panel - Rich Text Editor */}
-              <div className="flex-1 overflow-hidden">
-                <div className="h-full">
-                  <MDEditor
-                    value={editorData.content}
-                    onChange={(val) => setEditorData({...editorData, content: val || ''})}
-                    height="100%"
-                    preview="edit"
-                    hideToolbar={false}
-                  />
                 </div>
               </div>
             </div>
