@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -32,7 +32,6 @@ import {
   Monitor,
   Loader2,
   LogOut,
-  Quote,
   Star,
   Activity,
   PieChart,
@@ -40,7 +39,24 @@ import {
   Filter,
   MessageCircle,
   Maximize,
-  Minimize
+  Minimize,
+  Bold,
+  Italic,
+  Underline,
+  Strikethrough,
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  List,
+  ListOrdered,
+  Link,
+  Image,
+  Code,
+  Quote,
+  Type,
+  Heading1,
+  Heading2,
+  Heading3
 } from "lucide-react"
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart as RechartsPieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts'
 import { supabaseNewsletterService, emailTemplates, type NewsletterEmail } from "@/lib/supabase-newsletter-service"
@@ -119,6 +135,7 @@ export default function AdminPage() {
   const [isEditorOpen, setIsEditorOpen] = useState(false)
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null)
   const [isDistractionFree, setIsDistractionFree] = useState(false)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
   const [editorData, setEditorData] = useState({
     title: "",
     excerpt: "",
@@ -128,6 +145,56 @@ export default function AdminPage() {
     featured: false,
     status: "draft" as 'draft' | 'published'
   })
+
+  // Formatting functions for the rich text toolbar
+  const formatText = (prefix: string, suffix: string = '') => {
+    const textarea = textareaRef.current
+    if (!textarea) return
+
+    const start = textarea.selectionStart
+    const end = textarea.selectionEnd
+    const selectedText = editorData.content.substring(start, end)
+    const beforeText = editorData.content.substring(0, start)
+    const afterText = editorData.content.substring(end)
+
+    let newText
+    if (selectedText) {
+      newText = beforeText + prefix + selectedText + suffix + afterText
+    } else {
+      newText = beforeText + prefix + suffix + afterText
+    }
+
+    setEditorData({...editorData, content: newText})
+    
+    // Restore cursor position
+    setTimeout(() => {
+      if (textarea) {
+        const newCursorPos = start + prefix.length + selectedText.length + suffix.length
+        textarea.focus()
+        textarea.setSelectionRange(newCursorPos, newCursorPos)
+      }
+    }, 0)
+  }
+
+  const insertAtCursor = (text: string) => {
+    const textarea = textareaRef.current
+    if (!textarea) return
+
+    const start = textarea.selectionStart
+    const beforeText = editorData.content.substring(0, start)
+    const afterText = editorData.content.substring(start)
+    
+    const newText = beforeText + text + afterText
+    setEditorData({...editorData, content: newText})
+    
+    setTimeout(() => {
+      if (textarea) {
+        const newCursorPos = start + text.length
+        textarea.focus()
+        textarea.setSelectionRange(newCursorPos, newCursorPos)
+      }
+    }, 0)
+  }
 
   // Newsletter email state
   const [emailForm, setEmailForm] = useState({
@@ -153,6 +220,43 @@ export default function AdminPage() {
       loadData()
     }
   }, [user])
+
+  // Add keyboard shortcuts for formatting
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isEditorOpen || !textareaRef.current) return
+      
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey) {
+        switch (e.key) {
+          case 'b':
+            e.preventDefault()
+            formatBold()
+            break
+          case 'i':
+            e.preventDefault()
+            formatItalic()
+            break
+          case 'k':
+            e.preventDefault()
+            formatLink()
+            break
+          case 'e':
+            e.preventDefault()
+            formatCode()
+            break
+          case "'":
+            e.preventDefault()
+            formatQuote()
+            break
+        }
+      }
+    }
+
+    if (isEditorOpen) {
+      document.addEventListener('keydown', handleKeyDown)
+      return () => document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isEditorOpen])
 
   const checkAuthState = async () => {
     setIsLoading(true)
@@ -277,6 +381,124 @@ export default function AdminPage() {
       alert('Error deleting post. Please try again.')
     } finally {
       setLoading(false)
+    }
+  }
+
+  // Rich text formatting functions
+  const insertTextAtCursor = (beforeText: string, afterText: string = "", placeholder: string = "") => {
+    if (!textareaRef.current) return
+    
+    const textarea = textareaRef.current
+    const start = textarea.selectionStart
+    const end = textarea.selectionEnd
+    const selectedText = textarea.value.substring(start, end)
+    const textToInsert = selectedText || placeholder
+    
+    const newText = 
+      textarea.value.substring(0, start) +
+      beforeText + textToInsert + afterText +
+      textarea.value.substring(end)
+    
+    setEditorData({ ...editorData, content: newText })
+    
+    // Set cursor position after the inserted text
+    setTimeout(() => {
+      const newCursorPos = start + beforeText.length + textToInsert.length
+      textarea.setSelectionRange(newCursorPos, newCursorPos)
+      textarea.focus()
+    }, 10)
+  }
+
+  const formatBold = () => insertTextAtCursor("**", "**", "bold text")
+  const formatItalic = () => insertTextAtCursor("*", "*", "italic text")
+  const formatUnderline = () => insertTextAtCursor("<u>", "</u>", "underlined text")
+  const formatStrikethrough = () => insertTextAtCursor("~~", "~~", "strikethrough text")
+  const formatCode = () => insertTextAtCursor("`", "`", "code")
+  const formatQuote = () => insertTextAtCursor("> ", "", "your quote here")
+  
+  const formatHeading = (level: number) => {
+    const prefix = "#".repeat(level) + " "
+    insertTextAtCursor(prefix, "", `Heading ${level}`)
+  }
+  
+  const formatList = (ordered: boolean = false) => {
+    const prefix = ordered ? "1. " : "- "
+    insertTextAtCursor(prefix, "", "list item")
+  }
+  
+  const formatLink = () => {
+    if (!textareaRef.current) return
+    
+    const textarea = textareaRef.current
+    const start = textarea.selectionStart
+    const end = textarea.selectionEnd
+    const selectedText = textarea.value.substring(start, end)
+    
+    const linkText = selectedText || "link text"
+    const linkUrl = prompt("Enter the URL:") || "https://example.com"
+    
+    insertTextAtCursor(`[${linkText}](`, `${linkUrl})`, "")
+  }
+  
+  const formatImage = () => {
+    const imageUrl = prompt("Enter the image URL:") || "https://example.com/image.jpg"
+    const altText = prompt("Enter alt text (description):") || "Image description"
+    insertTextAtCursor(`![${altText}](`, `${imageUrl})`, "")
+  }
+
+  const formatAlignment = (alignment: 'left' | 'center' | 'right') => {
+    if (!textareaRef.current) return
+    
+    const textarea = textareaRef.current
+    const start = textarea.selectionStart
+    const end = textarea.selectionEnd
+    const selectedText = textarea.value.substring(start, end)
+    
+    if (selectedText) {
+      // Wrap selected text in alignment div
+      const alignedText = `<div style="text-align: ${alignment};">\n${selectedText}\n</div>`
+      insertTextAtCursor('', '', alignedText)
+    } else {
+      // Insert alignment placeholder
+      const alignedText = `<div style="text-align: ${alignment};">\nYour ${alignment}-aligned text here\n</div>`
+      insertTextAtCursor(alignedText, '', '')
+    }
+  }
+
+  const clearFormatting = () => {
+    if (!textareaRef.current) return
+    
+    const textarea = textareaRef.current
+    const start = textarea.selectionStart
+    const end = textarea.selectionEnd
+    const selectedText = textarea.value.substring(start, end)
+    
+    if (selectedText) {
+      // Remove common markdown and HTML formatting
+      const cleanText = selectedText
+        .replace(/\*\*(.*?)\*\*/g, '$1') // bold
+        .replace(/\*(.*?)\*/g, '$1') // italic
+        .replace(/~~(.*?)~~/g, '$1') // strikethrough
+        .replace(/<u>(.*?)<\/u>/g, '$1') // underline
+        .replace(/`(.*?)`/g, '$1') // code
+        .replace(/^#+\s+/gm, '') // headings
+        .replace(/^[-*+]\s+/gm, '') // bullet lists
+        .replace(/^\d+\.\s+/gm, '') // numbered lists
+        .replace(/^>\s+/gm, '') // quotes
+        .replace(/<div[^>]*>(.*?)<\/div>/gi, '$1') // divs
+      
+      const newText = 
+        editorData.content.substring(0, start) +
+        cleanText +
+        editorData.content.substring(end)
+      
+      setEditorData({...editorData, content: newText})
+      
+      setTimeout(() => {
+        const newCursorPos = start + cleanText.length
+        textarea.setSelectionRange(newCursorPos, newCursorPos)
+        textarea.focus()
+      }, 10)
     }
   }
 
@@ -1495,14 +1717,191 @@ export default function AdminPage() {
 
                   {/* Content Editor in Focus Mode */}
                   <div className="bg-card rounded-xl overflow-hidden border border-border">
+                    {/* Rich Text Toolbar */}
+                    <div className="bg-muted/30 border-b border-border px-4 py-3">
+                      <div className="flex flex-wrap items-center gap-1">
+                        {/* Text Formatting */}
+                        <div className="flex items-center gap-1 pr-3 border-r border-border/50">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatBold}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Bold (Ctrl/⌘+B)"
+                          >
+                            <Bold className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatItalic}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Italic (Ctrl/⌘+I)"
+                          >
+                            <Italic className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatUnderline}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Underline"
+                          >
+                            <Underline className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatStrikethrough}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Strikethrough"
+                          >
+                            <Strikethrough className="h-4 w-4" />
+                          </Button>
+                        </div>
+
+                        {/* Headings */}
+                        <div className="flex items-center gap-1 pr-3 border-r border-border/50">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatHeading(1)}
+                            className="h-8 px-2 hover:bg-accent/20 text-xs font-medium"
+                            title="Heading 1"
+                          >
+                            H1
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatHeading(2)}
+                            className="h-8 px-2 hover:bg-accent/20 text-xs font-medium"
+                            title="Heading 2"
+                          >
+                            H2
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatHeading(3)}
+                            className="h-8 px-2 hover:bg-accent/20 text-xs font-medium"
+                            title="Heading 3"
+                          >
+                            H3
+                          </Button>
+                        </div>
+
+                        {/* Alignment */}
+                        <div className="flex items-center gap-1 pr-3 border-r border-border/50">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatAlignment('left')}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Align Left"
+                          >
+                            <AlignLeft className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatAlignment('center')}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Align Center"
+                          >
+                            <AlignCenter className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatAlignment('right')}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Align Right"
+                          >
+                            <AlignRight className="h-4 w-4" />
+                          </Button>
+                        </div>
+
+                        {/* Lists */}
+                        <div className="flex items-center gap-1 pr-3 border-r border-border/50">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatList(false)}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Bullet List"
+                          >
+                            <List className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatList(true)}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Numbered List"
+                          >
+                            <ListOrdered className="h-4 w-4" />
+                          </Button>
+                        </div>
+
+                        {/* Links & Media */}
+                        <div className="flex items-center gap-1 pr-3 border-r border-border/50">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatLink}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Insert Link (Ctrl/⌘+K)"
+                          >
+                            <Link className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatImage}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Insert Image"
+                          >
+                            <Image className="h-4 w-4" />
+                          </Button>
+                        </div>
+
+                        {/* Special Formatting */}
+                        <div className="flex items-center gap-1">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatQuote}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Quote (Ctrl/⌘+')"
+                          >
+                            <Quote className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatCode}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Code (Ctrl/⌘+E)"
+                          >
+                            <Code className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                      <div className="mt-2 text-xs text-muted-foreground">
+                        Select text and click formatting buttons, or use keyboard shortcuts (Ctrl/⌘+B, I, K, E, ')
+                      </div>
+                    </div>
+                    
                     <Textarea
+                      ref={textareaRef}
                       value={editorData.content}
                       onChange={(e) => setEditorData({...editorData, content: e.target.value})}
                       placeholder="Begin your sacred writing journey...
 
 Let your wisdom flow without distraction. This is your sacred space for creation.
 
-You can use markdown formatting:
+Use the toolbar above for easy formatting, or markdown:
 # Headings
 **Bold text**
 *Italic text*
@@ -1669,15 +2068,193 @@ Focus on your message. The universe is listening..."
                           <div className="w-3 h-3 rounded-full bg-green-400"></div>
                           <span className="ml-4 text-sm text-muted-foreground font-mono">writing-space.md</span>
                         </div>
-                        <div className="text-xs text-muted-foreground">Markdown Supported</div>
+                        <div className="text-xs text-muted-foreground">Rich Text & Markdown Supported</div>
                       </div>
                     </div>
+
+                    {/* Rich Text Toolbar */}
+                    <div className="bg-accent/5 border-b border-accent/20 px-4 py-3">
+                      <div className="flex flex-wrap items-center gap-1">
+                        {/* Text Formatting */}
+                        <div className="flex items-center gap-1 pr-3 border-r border-accent/20">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatBold}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Bold (Ctrl/⌘+B)"
+                          >
+                            <Bold className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatItalic}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Italic (Ctrl/⌘+I)"
+                          >
+                            <Italic className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatUnderline}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Underline"
+                          >
+                            <Underline className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatStrikethrough}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Strikethrough"
+                          >
+                            <Strikethrough className="h-4 w-4" />
+                          </Button>
+                        </div>
+
+                        {/* Headings */}
+                        <div className="flex items-center gap-1 pr-3 border-r border-accent/20">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatHeading(1)}
+                            className="h-8 px-2 hover:bg-accent/20 text-xs font-medium"
+                            title="Heading 1"
+                          >
+                            H1
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatHeading(2)}
+                            className="h-8 px-2 hover:bg-accent/20 text-xs font-medium"
+                            title="Heading 2"
+                          >
+                            H2
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatHeading(3)}
+                            className="h-8 px-2 hover:bg-accent/20 text-xs font-medium"
+                            title="Heading 3"
+                          >
+                            H3
+                          </Button>
+                        </div>
+
+                        {/* Alignment */}
+                        <div className="flex items-center gap-1 pr-3 border-r border-accent/20">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatAlignment('left')}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Align Left"
+                          >
+                            <AlignLeft className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatAlignment('center')}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Align Center"
+                          >
+                            <AlignCenter className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatAlignment('right')}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Align Right"
+                          >
+                            <AlignRight className="h-4 w-4" />
+                          </Button>
+                        </div>
+
+                        {/* Lists */}
+                        <div className="flex items-center gap-1 pr-3 border-r border-accent/20">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatList(false)}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Bullet List"
+                          >
+                            <List className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => formatList(true)}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Numbered List"
+                          >
+                            <ListOrdered className="h-4 w-4" />
+                          </Button>
+                        </div>
+
+                        {/* Links & Media */}
+                        <div className="flex items-center gap-1 pr-3 border-r border-accent/20">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatLink}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Insert Link (Ctrl/⌘+K)"
+                          >
+                            <Link className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatImage}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Insert Image"
+                          >
+                            <Image className="h-4 w-4" />
+                          </Button>
+                        </div>
+
+                        {/* Special Formatting */}
+                        <div className="flex items-center gap-1">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatQuote}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Quote (Ctrl/⌘+')"
+                          >
+                            <Quote className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={formatCode}
+                            className="h-8 w-8 p-0 hover:bg-accent/20"
+                            title="Code (Ctrl/⌘+E)"
+                          >
+                            <Code className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                      <div className="mt-2 text-xs text-muted-foreground">
+                        Select text and click formatting buttons, or use keyboard shortcuts (Ctrl/⌘+B, I, K, E, '). You can also type markdown.
+                      </div>
+                    </div>
+
                     <Textarea
+                      ref={textareaRef}
                       value={editorData.content}
                       onChange={(e) => setEditorData({...editorData, content: e.target.value})}
                       placeholder="Begin sharing your sacred wisdom...
 
-You can use beautiful markdown formatting:
+Use the rich text toolbar above for easy formatting, or beautiful markdown:
 
 # Main Heading
 ## Subheading  
@@ -1700,7 +2277,7 @@ Let your words heal, inspire, and guide seekers on their journey..."
                   
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <div>
-                      Use markdown for beautiful formatting
+                      Use the rich text toolbar above for easy formatting, or type markdown directly
                     </div>
                     <div>
                       Last updated {new Date().toLocaleDateString()}
