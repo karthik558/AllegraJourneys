@@ -62,7 +62,13 @@ export class SupabaseNewsletterService {
     
     if (error) {
       console.error('Error subscribing to newsletter:', error)
-      return null
+      console.error('Error details:', {
+        code: error.code,
+        message: error.message,
+        details: error.details,
+        hint: error.hint
+      })
+      throw new Error(`Failed to subscribe to newsletter: ${error.message}`)
     }
     
     return data

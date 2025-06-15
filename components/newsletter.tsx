@@ -14,6 +14,7 @@ export function Newsletter() {
   const [email, setEmail] = useState("")
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [preferences, setPreferences] = useState({
     weeklyInsights: true,
     monthlyHoroscope: true,
@@ -24,6 +25,7 @@ export function Newsletter() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
+    setError(null)
 
     try {
       // Check if user is already subscribed
@@ -46,9 +48,12 @@ export function Newsletter() {
         blogUpdates: true
       })
     } catch (error) {
-      console.error("Subscription error:", error)
-      // Show error to user but don't block the UI
-      alert("There was an issue with your subscription. Please try again.")
+      console.error("Newsletter subscription error:", error)
+      console.error("Error details:", {
+        message: error instanceof Error ? error.message : 'Unknown error',
+        stack: error instanceof Error ? error.stack : undefined
+      })
+      setError("There was an issue with your subscription. Please try again.")
     } finally {
       setIsLoading(false)
     }
@@ -96,6 +101,11 @@ export function Newsletter() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
+                {error && (
+                  <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-lg">
+                    <p className="text-destructive text-sm">{error}</p>
+                  </div>
+                )}
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Input
                     type="email"
