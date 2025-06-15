@@ -116,20 +116,13 @@ export function ImageGallery() {
   return (
     <>
       <section className="py-20 relative overflow-hidden bg-gradient-to-br from-background via-background/50 to-background">
-        {/* Modern gradient backgrounds */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(120,113,108,0.03),transparent_50%)] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.015),transparent_50%)]"></div>
-        <div className="absolute inset-0 bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0deg,rgba(var(--accent),0.015)_90deg,transparent_180deg,rgba(var(--accent),0.01)_270deg,transparent_360deg)]"></div>
-
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
             
             {/* Enhanced Text Content */}
             <div className="space-y-8 lg:pr-8">
               <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-accent/5 to-accent/10 border border-accent/10 backdrop-blur-sm">
-                <div className="relative">
-                  <div className="w-3 h-3 bg-accent rounded-full animate-pulse"></div>
-                  <div className="absolute inset-0 w-3 h-3 bg-accent rounded-full animate-ping opacity-30"></div>
-                </div>
+                <div className="w-3 h-3 bg-accent rounded-full"></div>
                 <span className="text-sm font-medium text-accent tracking-wide">Meet Your Guide</span>
               </div>
               

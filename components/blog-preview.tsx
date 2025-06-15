@@ -59,9 +59,6 @@ export function BlogPreview() {
 
   return (
     <section className="py-20 relative overflow-hidden bg-gradient-to-b from-background to-background/80">
-      {/* Clean background pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,rgba(120,113,108,0.02),transparent_50%)] dark:bg-[radial-gradient(circle_at_20%_80%,rgba(255,255,255,0.01),transparent_50%)]"></div>
-      
       <div className="container mx-auto px-4 relative z-10">
         {/* Clean Header */}
         <div className="text-center mb-16">

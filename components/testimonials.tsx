@@ -218,9 +218,6 @@ export function Testimonials() {
 
   return (
     <section id="testimonials" className="py-24 relative overflow-hidden bg-gradient-to-b from-background to-background/80">
-      {/* Dark mode compatible background pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(120,113,108,0.03),transparent_50%)] dark:bg-[radial-gradient(circle_at_50%_120%,rgba(255,255,255,0.02),transparent_50%)]"></div>
-      
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/5 border border-accent/10 mb-6">

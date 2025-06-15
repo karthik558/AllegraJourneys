@@ -21,13 +21,6 @@ export function Footer() {
   
   return (
     <footer className="relative overflow-hidden">
-      {/* Elegant gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-muted/20"></div>
-      <div className="absolute inset-0 bg-gradient-to-r from-accent/5 via-transparent to-accent/5"></div>
-      
-      {/* Subtle pattern overlay */}
-      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_20%,rgba(120,119,198,0.1),transparent_25%),radial-gradient(circle_at_70%_80%,rgba(255,255,255,0.05),transparent_25%)]"></div>
-      
       <div className="relative z-10">
         {/* Main footer content */}
         <div className="border-t border-border/20 pt-16 pb-8">

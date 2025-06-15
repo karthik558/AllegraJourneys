@@ -47,14 +47,6 @@ const offerings = [
 export function Offerings() {
   return (
     <section id="offerings" className="py-16 relative overflow-hidden bg-gradient-to-br from-muted/30 via-muted/20 to-background border-y border-border/20">
-      {/* Premium background with depth */}
-      <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-background/50 to-accent/8"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(var(--accent),0.08),transparent_50%)]"></div>
-      
-      {/* Floating decorative elements */}
-      <div className="absolute top-10 left-10 w-20 h-20 bg-accent/8 rounded-full blur-2xl animate-pulse"></div>
-      <div className="absolute bottom-10 right-10 w-16 h-16 bg-accent/10 rounded-full blur-xl animate-pulse" style={{animationDelay: '2s'}}></div>
-      
       <div className="container mx-auto px-4 relative z-10">
         {/* Enhanced header section */}
         <div className="text-center mb-12">
