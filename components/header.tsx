@@ -87,9 +87,6 @@ export function Header() {
             <Button asChild variant="ghost" className="text-white hover:text-amber-400 hover:bg-white/10 transition-colors">
               <Link href="/blog">Blog</Link>
             </Button>
-            <Button asChild variant="ghost" className="text-white hover:text-amber-400 hover:bg-white/10 transition-colors">
-              <Link href="/astrology">Zodiac Signs</Link>
-            </Button>
             <Button asChild variant="outline" className="text-white border-white/50 hover:text-gray-900 hover:bg-white transition-colors font-medium bg-white/10">
               <Link href="/contact">Contact</Link>
             </Button>
@@ -176,9 +173,6 @@ export function Header() {
               </Button>
               <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors" onClick={closeMobileMenu}>
                 <Link href="/blog">Blog</Link>
-              </Button>
-              <Button asChild variant="ghost" className="justify-start text-white hover:text-amber-400 hover:bg-white/10 transition-colors" onClick={closeMobileMenu}>
-                <Link href="/astrology">Zodiac Signs</Link>
               </Button>
               <Button asChild variant="outline" className="justify-start text-white border-white/50 hover:text-gray-900 hover:bg-white transition-colors font-medium mt-2 bg-white/10" onClick={closeMobileMenu}>
                 <Link href="/contact">Contact</Link>

@@ -122,6 +122,12 @@ export function Footer() {
                       Blog
                     </Link>
                     <Link 
+                      href="/astrology" 
+                      className="block text-muted-foreground hover:text-accent transition-all duration-300 hover:translate-x-1 text-sm"
+                    >
+                      Zodiac Signs
+                    </Link>
+                    <Link 
                       href="/contact" 
                       className="block text-muted-foreground hover:text-accent transition-all duration-300 hover:translate-x-1 text-sm"
                     >
