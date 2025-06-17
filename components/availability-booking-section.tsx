@@ -106,6 +106,18 @@ export function AvailabilityBookingSection({ title, description, sessionType }: 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
+    if (!formData.phone.trim()) {
+      setError("Please enter your phone number.")
+      return
+    }
+    
+    // Basic phone validation - check if it has at least some numbers
+    const phoneNumbers = formData.phone.replace(/[^0-9]/g, '')
+    if (phoneNumbers.length < 7) {
+      setError("Please enter a valid phone number with at least 7 digits.")
+      return
+    }
+    
     if (!selectedDate || !selectedSlot) {
       setError("Please select both a date and time for your session.")
       return
@@ -119,7 +131,7 @@ export function AvailabilityBookingSection({ title, description, sessionType }: 
         session_type: sessionType,
         name: formData.name,
         email: formData.email,
-        phone: formData.phone || null,
+        phone: formData.phone,
         preferred_date: format(selectedDate, 'yyyy-MM-dd'),
         preferred_time: selectedSlot.start_time,
         intention: formData.intention || null,
@@ -146,10 +158,21 @@ export function AvailabilityBookingSection({ title, description, sessionType }: 
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }))
+    const { name, value } = e.target
+    
+    // For phone field, allow numbers, spaces, parentheses, hyphens, and plus sign
+    if (name === 'phone') {
+      const phonePattern = value.replace(/[^0-9\s\-\(\)\+]/g, '')
+      setFormData((prev) => ({
+        ...prev,
+        [name]: phonePattern,
+      }))
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }))
+    }
   }
 
   const handleDateSelect = (date: Date | undefined) => {
@@ -277,7 +300,7 @@ export function AvailabilityBookingSection({ title, description, sessionType }: 
                   <div className="space-y-3">
                     <Label htmlFor="phone" className="text-foreground font-medium flex items-center gap-2">
                       <Phone className="w-4 h-4 text-accent" />
-                      Phone Number <span className="text-muted-foreground text-sm">(Optional)</span>
+                      Phone Number
                     </Label>
                     <Input 
                       id="phone" 
@@ -286,7 +309,10 @@ export function AvailabilityBookingSection({ title, description, sessionType }: 
                       value={formData.phone} 
                       onChange={handleInputChange} 
                       className="h-12 border-border/30 focus:border-accent/50 transition-all duration-300 glass-effect"
-                      placeholder="Your phone number"
+                      placeholder="e.g., +1 (555) 123-4567 or +44 20 7946 0958"
+                      required
+                      pattern="[\+]?[0-9\s\-\(\)]*"
+                      inputMode="tel"
                     />
                   </div>
                 </div>
