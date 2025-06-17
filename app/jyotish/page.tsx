@@ -1,5 +1,4 @@
 import { AvailabilityBookingSection } from "@/components/availability-booking-section"
-import { FloatingZodiacSigns } from "@/components/astrology-signs"
 import { Stars, Clock, Video, Sparkles, Moon, Sun, Target, Heart, Calendar, Users, Zap, Eye, Gift } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
@@ -22,9 +21,6 @@ export default function JyotishPage() {
       <div className="absolute top-20 left-10 w-24 h-24 bg-amber-500/10 rounded-full blur-2xl animate-pulse"></div>
       <div className="absolute bottom-20 right-20 w-32 h-32 bg-yellow-500/8 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
       <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-orange-500/8 rounded-full blur-xl animate-pulse" style={{animationDelay: '4s'}}></div>
-      
-      {/* Floating Zodiac Signs */}
-      <FloatingZodiacSigns />
 
       <div className="container mx-auto px-4 py-12 relative z-10">
         <div className="max-w-7xl mx-auto">

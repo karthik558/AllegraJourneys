@@ -1,6 +1,5 @@
 import { Heart, Star, Flower2, Moon, Sparkles, Quote, ArrowRight } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
-import { FloatingZodiacSigns } from "@/components/astrology-signs"
 import { AboutImageGallery } from "@/components/about-image-gallery"
 
 // Required for Cloudflare Pages deployment
@@ -15,9 +14,6 @@ export default function AboutPage() {
 				<div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-accent/5 to-transparent rounded-full blur-3xl" />
 				<div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-gradient-to-tr from-primary/5 to-transparent rounded-full blur-2xl" />
 			</div>
-
-			{/* Floating Zodiac Signs */}
-			<FloatingZodiacSigns />
 
 			<div className="container mx-auto px-4 py-12 relative z-10">
 				
