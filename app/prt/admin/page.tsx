@@ -829,8 +829,8 @@ export default function AdminPage() {
 
   const copyEmailTemplate = async (enquiry: Enquiry, responseText: string) => {
     try {
-      const template = EnquiryService.generateEmailTemplate(enquiry, responseText, senderName)
-      await navigator.clipboard.writeText(template)
+      const htmlTemplate = EnquiryService.generateEmailTemplate(enquiry, responseText, senderName)
+      await navigator.clipboard.writeText(htmlTemplate)
     } catch (error) {
       console.error('Error copying template:', error)
     }
@@ -2302,14 +2302,33 @@ export default function AdminPage() {
 
               {/* Actions */}
               <div className="flex items-center justify-between gap-4">
-                <Button
-                  variant="outline"
-                  onClick={() => copyEmailTemplate(selectedEnquiry, response)}
-                  disabled={!response.trim()}
-                >
-                  <Copy className="mr-2 h-4 w-4" />
-                  Copy Email Template
-                </Button>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      if (selectedEnquiry && response.trim()) {
+                        const htmlTemplate = EnquiryService.generateEmailTemplate(selectedEnquiry, response, senderName)
+                        const newWindow = window.open('', '_blank')
+                        if (newWindow) {
+                          newWindow.document.write(htmlTemplate)
+                          newWindow.document.close()
+                        }
+                      }
+                    }}
+                    disabled={!response.trim()}
+                  >
+                    <Eye className="mr-2 h-4 w-4" />
+                    Preview HTML
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => copyEmailTemplate(selectedEnquiry, response)}
+                    disabled={!response.trim()}
+                  >
+                    <Copy className="mr-2 h-4 w-4" />
+                    Copy HTML Template
+                  </Button>
+                </div>
 
                 <div className="flex gap-2">
                   <Button
