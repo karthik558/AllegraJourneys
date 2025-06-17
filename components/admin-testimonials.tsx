@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { supabaseTestimonialService, type Testimonial, type TestimonialInsert } from "@/lib/supabase-testimonial-service"
 import { Save, Edit, Trash2, Star, Plus, User, MapPin, Briefcase, Quote, Eye, EyeOff, Loader2, Move } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
+import { CollapsibleList } from "@/components/ui/collapsible-list"
 
 interface AdminTestimonialsProps {
   onStatsUpdate?: (stats: { total: number; active: number; inactive: number; averageRating: number }) => void
@@ -353,8 +354,9 @@ export function AdminTestimonials({ onStatsUpdate }: AdminTestimonialsProps) {
       </CardHeader>
       
       <CardContent>
-        <div className="space-y-4">
-          {testimonials.map((testimonial) => (
+        <CollapsibleList
+          items={testimonials}
+          renderItem={(testimonial) => (
             <div 
               key={testimonial.id} 
               className="flex flex-col sm:flex-row sm:items-start gap-4 p-3 sm:p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all"
@@ -430,23 +432,24 @@ export function AdminTestimonials({ onStatsUpdate }: AdminTestimonialsProps) {
                 </Button>
               </div>
             </div>
-          ))}
-          
-          {testimonials.length === 0 && !loading && (
-            <div className="text-center py-12 text-muted-foreground">
-              <Quote className="w-12 h-12 mx-auto mb-4 opacity-50" />
-              <p className="text-lg font-medium mb-2">No testimonials yet</p>
-              <p className="text-sm">Add your first testimonial to get started</p>
-            </div>
           )}
-          
-          {loading && (
-            <div className="text-center py-8">
-              <Loader2 className="w-8 h-8 mx-auto animate-spin text-accent" />
-              <p className="text-sm text-muted-foreground mt-2">Loading testimonials...</p>
-            </div>
-          )}
-        </div>
+          emptyState={
+            !loading ? (
+              <div className="text-center py-12 text-muted-foreground">
+                <Quote className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                <p className="text-lg font-medium mb-2">No testimonials yet</p>
+                <p className="text-sm">Add your first testimonial to get started</p>
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <Loader2 className="w-8 h-8 mx-auto animate-spin text-accent" />
+                <p className="text-sm text-muted-foreground mt-2">Loading testimonials...</p>
+              </div>
+            )
+          }
+          showAllText="Show All Testimonials"
+          showLessText="Show Less"
+        />
       </CardContent>
     </Card>
   )

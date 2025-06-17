@@ -71,6 +71,7 @@ import { supabaseTestimonialService } from "@/lib/supabase-testimonial-service"
 import { profileUserService } from "@/lib/profile-user-service"
 import { AdminAvailabilityManagement } from "@/components/admin-availability-management"
 import { UserManagement } from "@/components/admin-user-management-profile"
+import { CollapsibleList } from "@/components/ui/collapsible-list"
 import dynamic from 'next/dynamic'
 
 // Note: Replaced complex MDEditor with elegant custom markdown editor
@@ -1222,8 +1223,9 @@ export default function AdminPage() {
                     </div>
                   </CardHeader>
                   <CardContent>
-                  <div className="space-y-4">
-                    {subscriptions.map((subscription, index) => (
+                  <CollapsibleList
+                    items={subscriptions}
+                    renderItem={(subscription, index) => (
                       <div key={index} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all gap-4">
                         <div className="flex-1 min-w-0">
                           <p className="font-medium text-foreground break-all">{subscription.email}</p>
@@ -1263,16 +1265,17 @@ export default function AdminPage() {
                           </Button>
                         </div>
                       </div>
-                    ))}
-                    
-                    {subscriptions.length === 0 && (
+                    )}
+                    emptyState={
                       <div className="text-center py-12 text-muted-foreground">
                         <Mail className="w-12 h-12 mx-auto mb-4 opacity-50" />
                         <p className="text-lg font-medium mb-2">No subscribers yet</p>
                         <p className="text-sm">Newsletter signup is available on the blog page</p>
                       </div>
-                    )}
-                  </div>
+                    }
+                    showAllText="Show All Subscribers"
+                    showLessText="Show Less"
+                  />
                 </CardContent>
               </Card>
               </div>
@@ -1440,8 +1443,9 @@ export default function AdminPage() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {getFilteredBookings().map((booking) => (
+                  <CollapsibleList
+                    items={getFilteredBookings()}
+                    renderItem={(booking) => (
                       <div key={booking.id} className="flex flex-col sm:flex-row sm:items-start justify-between p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all gap-4">
                         <div className="flex-1 min-w-0">
                           <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
@@ -1495,8 +1499,8 @@ export default function AdminPage() {
                           </Button>
                         </div>
                       </div>
-                    ))}
-                    {getFilteredBookings().length === 0 && (
+                    )}
+                    emptyState={
                       <div className="text-center py-8 text-muted-foreground">
                         <Calendar className="w-12 h-12 mx-auto mb-4 opacity-50" />
                         <p>No booking requests found</p>
@@ -1518,8 +1522,10 @@ export default function AdminPage() {
                           </Button>
                         )}
                       </div>
-                    )}
-                  </div>
+                    }
+                    showAllText="Show All Bookings"
+                    showLessText="Show Less"
+                  />
                 </CardContent>
               </Card>
               </div>
@@ -1545,8 +1551,9 @@ export default function AdminPage() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {blogPosts.map((post) => (
+                  <CollapsibleList
+                    items={blogPosts}
+                    renderItem={(post) => (
                       <div key={post.id} className="flex flex-col sm:flex-row sm:items-center gap-4 p-3 sm:p-4 border border-border/20 rounded-lg glass-effect hover:bg-accent/5 transition-all">
                         <div className="flex-1 min-w-0">
                           <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
@@ -1597,16 +1604,17 @@ export default function AdminPage() {
                           </Button>
                         </div>
                       </div>
-                    ))}
-
-                    {blogPosts.length === 0 && (
+                    )}
+                    emptyState={
                       <div className="text-center py-12 text-muted-foreground">
                         <FileText className="w-12 h-12 mx-auto mb-4 opacity-50" />
                         <p className="text-lg font-medium mb-2">No blog posts yet</p>
                         <p className="text-sm">Create your first post to get started</p>
                       </div>
-                    )}
-                  </div>
+                    }
+                    showAllText="Show All Posts"
+                    showLessText="Show Less"
+                  />
                 </CardContent>
               </Card>
               </div>

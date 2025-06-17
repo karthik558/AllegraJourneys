@@ -31,6 +31,7 @@ import { supabaseAvailabilityService } from "@/lib/supabase-availability-service
 import { format, addDays, startOfWeek, endOfWeek } from "date-fns"
 import type { AvailabilitySlot, AvailabilitySlotInsert } from "@/lib/supabase"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { CollapsibleList } from "@/components/ui/collapsible-list"
 
 interface AvailabilitySlotForm {
   date: string
@@ -898,96 +899,94 @@ export function AdminAvailabilityManagement() {
           {isLoading ? (
             <div className="text-center py-8">Loading availability slots...</div>
           ) : (
-            <div className="space-y-4">
-              {filteredSlots.length === 0 ? (
-                <div className="text-center py-8 text-muted-foreground">
-                  {hasActiveFilters ? (
-                    <>
-                      <Search className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                      <p>No slots match your current filters</p>
-                      <p className="text-sm">Try adjusting your filters to see more results</p>
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        onClick={clearFilters}
-                        className="mt-3"
-                      >
-                        <RotateCcw className="w-3 h-3 mr-1" />
-                        Clear All Filters
-                      </Button>
-                    </>
-                  ) : (
-                    <>
-                      <Calendar className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                      <p>No availability slots found</p>
-                      <p className="text-sm">Create your first slot to get started</p>
-                    </>
-                  )}
-                </div>
-              ) : (
-                <div className="grid gap-4">
-                  {filteredSlots.map((slot) => {
-                    const status = getSlotStatus(slot)
-                    const isPast = isSlotPast(slot)
-                    return (
-                      <div key={slot.id} className={`border rounded-lg p-4 space-y-3 ${isPast ? 'opacity-70 bg-muted/20' : ''}`}>
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-4">
-                            <div>
-                              <p className={`font-semibold ${isPast ? 'text-muted-foreground' : ''}`}>
-                                {format(new Date(slot.date), 'PPP')}
-                                {isPast && (
-                                  <span className="ml-2 text-xs text-muted-foreground">(Past)</span>
-                                )}
-                              </p>
-                              <p className="text-sm text-muted-foreground">
-                                {formatTime(slot.start_time)} - {formatTime(slot.end_time)}
-                              </p>
-                            </div>
-                            <Badge className={`${status.color} text-white`}>
-                              {status.label}
-                            </Badge>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => openEditDialog(slot)}
-                            >
-                              <Edit className="w-4 h-4" />
-                            </Button>
-                            <Button
-                              variant="destructive"
-                              size="sm"
-                              onClick={() => handleDeleteSlot(slot.id)}
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </Button>
-                          </div>
+            <CollapsibleList
+              items={filteredSlots}
+              renderItem={(slot) => {
+                const status = getSlotStatus(slot)
+                const isPast = isSlotPast(slot)
+                return (
+                  <div key={slot.id} className={`border rounded-lg p-4 space-y-3 ${isPast ? 'opacity-70 bg-muted/20' : ''}`}>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div>
+                          <p className={`font-semibold ${isPast ? 'text-muted-foreground' : ''}`}>
+                            {format(new Date(slot.date), 'PPP')}
+                            {isPast && (
+                              <span className="ml-2 text-xs text-muted-foreground">(Past)</span>
+                            )}
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            {formatTime(slot.start_time)} - {formatTime(slot.end_time)}
+                          </p>
                         </div>
-                        
-                        <div className="flex gap-2 flex-wrap">
-                          {slot.session_types.map(type => (
-                            <Badge key={type} variant="secondary">
-                              {SESSION_TYPES.find(t => t.value === type)?.label || type}
-                            </Badge>
-                          ))}
-                        </div>
-                        
-                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                          <span>
-                            Bookings: {slot.current_bookings}/{slot.max_bookings}
-                          </span>
-                          {slot.notes && (
-                            <span>Notes: {slot.notes}</span>
-                          )}
-                        </div>
+                        <Badge className={`${status.color} text-white`}>
+                          {status.label}
+                        </Badge>
                       </div>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
+                      <div className="flex items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => openEditDialog(slot)}
+                        >
+                          <Edit className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => handleDeleteSlot(slot.id)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div className="flex gap-2 flex-wrap">
+                      {slot.session_types.map(type => (
+                        <Badge key={type} variant="secondary">
+                          {SESSION_TYPES.find(t => t.value === type)?.label || type}
+                        </Badge>
+                      ))}
+                    </div>
+                    
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                      <span>
+                        Bookings: {slot.current_bookings}/{slot.max_bookings}
+                      </span>
+                      {slot.notes && (
+                        <span>Notes: {slot.notes}</span>
+                      )}
+                    </div>
+                  </div>
+                )
+              }}
+              emptyState={
+                hasActiveFilters ? (
+                  <>
+                    <Search className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                    <p>No slots match your current filters</p>
+                    <p className="text-sm">Try adjusting your filters to see more results</p>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      onClick={clearFilters}
+                      className="mt-3"
+                    >
+                      <RotateCcw className="w-3 h-3 mr-1" />
+                      Clear All Filters
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Calendar className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                    <p>No availability slots found</p>
+                    <p className="text-sm">Create your first slot to get started</p>
+                  </>
+                )
+              }
+              showAllText="Show All Slots"
+              showLessText="Show Less"
+            />
           )}
         </CardContent>
       </Card>

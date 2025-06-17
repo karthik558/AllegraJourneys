@@ -23,6 +23,7 @@ import {
 import { supabaseCommentService } from "@/lib/supabase-comment-service"
 import type { Comment } from "@/lib/supabase"
 import { toast } from "@/hooks/use-toast"
+import { CollapsibleList } from "@/components/ui/collapsible-list"
 
 export function AdminComments() {
   const [comments, setComments] = useState<Comment[]>([])
@@ -273,146 +274,24 @@ export function AdminComments() {
               Pending Comments ({pendingComments.length})
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
-            {pendingComments.map((comment) => (
-              <div key={comment.id} className="border border-yellow-200 dark:border-yellow-700 rounded-lg p-4 bg-yellow-50/50 dark:bg-yellow-900/20">
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-800 rounded-full flex items-center justify-center">
-                      <User className="h-4 w-4 text-yellow-600 dark:text-yellow-400" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-sm text-foreground">{comment.author_name}</p>
-                      <p className="text-xs text-muted-foreground">{comment.author_email}</p>
-                    </div>
-                  </div>
-                  <div className="text-xs text-muted-foreground flex items-center gap-1">
-                    <Clock className="h-3 w-3" />
-                    {formatDate(comment.created_at)}
-                  </div>
-                </div>
-                
-                <p className="text-sm mb-4 leading-relaxed text-foreground">{comment.content}</p>
-                
-                {/* Like count display */}
-                {comment.likes_count > 0 && (
-                  <div className="flex items-center gap-1 text-red-500 dark:text-red-400 mb-3">
-                    <Heart className="h-4 w-4 fill-current" />
-                    <span className="text-sm font-medium">
-                      {comment.likes_count} {comment.likes_count === 1 ? 'like' : 'likes'}
-                    </span>
-                  </div>
-                )}
-                
-                <div className="flex items-center gap-2">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => handleApprove(comment.id)}
-                    disabled={processingId === comment.id}
-                    className="border-green-200 text-green-700 hover:bg-green-50 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/30"
-                  >
-                    <Check className="h-3 w-3 mr-1" />
-                    Approve
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => handleReject(comment.id)}
-                    disabled={processingId === comment.id}
-                    className="border-red-200 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
-                  >
-                    <X className="h-3 w-3 mr-1" />
-                    Reject
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => handleDelete(comment.id)}
-                    disabled={processingId === comment.id}
-                    className="border-red-200 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
-                  >
-                    <Trash2 className="h-3 w-3 mr-1" />
-                    Delete
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Most Liked Comments */}
-      {mostLikedComments.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-purple-600" />
-              Most Liked Comments
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {mostLikedComments.map((comment) => (
-              <div key={comment.id} className="border border-purple-200 dark:border-purple-700 rounded-lg p-4 bg-purple-50/50 dark:bg-purple-900/20">
-                <div className="flex items-start justify-between mb-2">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-purple-100 dark:bg-purple-800 rounded-full flex items-center justify-center">
-                      <User className="h-4 w-4 text-purple-600 dark:text-purple-400" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-sm text-foreground">{comment.author_name}</p>
-                      <p className="text-xs text-muted-foreground">{formatDate(comment.created_at)}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1 text-red-500 dark:text-red-400">
-                    <Heart className="h-4 w-4 fill-current" />
-                    <span className="text-sm font-medium">{comment.likes_count}</span>
-                  </div>
-                </div>
-                <p className="text-sm leading-relaxed line-clamp-2 text-foreground">{comment.content}</p>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      )}
-
-      {/* All Comments */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <MessageCircle className="h-5 w-5" />
-            All Comments ({comments.length})
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {comments.length === 0 ? (
-            <div className="text-center py-8">
-              <MessageCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <p className="text-muted-foreground">No comments yet</p>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {comments.map((comment) => (
-                <div key={comment.id} className="border border-border rounded-lg p-4 bg-card">
+          <CardContent>
+            <CollapsibleList
+              items={pendingComments}
+              renderItem={(comment) => (
+                <div key={comment.id} className="border border-yellow-200 dark:border-yellow-700 rounded-lg p-4 bg-yellow-50/50 dark:bg-yellow-900/20">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-accent/20 dark:bg-accent/30 rounded-full flex items-center justify-center border border-accent/30">
-                        <User className="h-4 w-4 text-accent" />
+                      <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-800 rounded-full flex items-center justify-center">
+                        <User className="h-4 w-4 text-yellow-600 dark:text-yellow-400" />
                       </div>
                       <div>
                         <p className="font-medium text-sm text-foreground">{comment.author_name}</p>
                         <p className="text-xs text-muted-foreground">{comment.author_email}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Badge className={getStatusColor(comment.status)}>
-                        {getStatusIcon(comment.status)}
-                        <span className="ml-1 capitalize">{comment.status}</span>
-                      </Badge>
-                      <div className="text-xs text-muted-foreground flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
-                        {formatDate(comment.created_at)}
-                      </div>
+                    <div className="text-xs text-muted-foreground flex items-center gap-1">
+                      <Clock className="h-3 w-3" />
+                      {formatDate(comment.created_at)}
                     </div>
                   </div>
                   
@@ -429,42 +308,26 @@ export function AdminComments() {
                   )}
                   
                   <div className="flex items-center gap-2">
-                    {comment.status === 'pending' && (
-                      <>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => handleApprove(comment.id)}
-                          disabled={processingId === comment.id}
-                          className="border-green-200 text-green-700 hover:bg-green-50 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/30"
-                        >
-                          <Check className="h-3 w-3 mr-1" />
-                          Approve
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => handleReject(comment.id)}
-                          disabled={processingId === comment.id}
-                          className="border-red-200 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
-                        >
-                          <X className="h-3 w-3 mr-1" />
-                          Reject
-                        </Button>
-                      </>
-                    )}
-                    {comment.status === 'rejected' && (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => handleApprove(comment.id)}
-                        disabled={processingId === comment.id}
-                        className="border-green-200 text-green-700 hover:bg-green-50 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/30"
-                      >
-                        <Check className="h-3 w-3 mr-1" />
-                        Approve
-                      </Button>
-                    )}
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleApprove(comment.id)}
+                      disabled={processingId === comment.id}
+                      className="border-green-200 text-green-700 hover:bg-green-50 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/30"
+                    >
+                      <Check className="h-3 w-3 mr-1" />
+                      Approve
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleReject(comment.id)}
+                      disabled={processingId === comment.id}
+                      className="border-red-200 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
+                    >
+                      <X className="h-3 w-3 mr-1" />
+                      Reject
+                    </Button>
                     <Button
                       size="sm"
                       variant="outline"
@@ -477,9 +340,171 @@ export function AdminComments() {
                     </Button>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
+              )}
+              emptyState={
+                <div className="text-center py-8">
+                  <AlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <p className="text-muted-foreground">No pending comments</p>
+                </div>
+              }
+              showAllText="Show All Pending"
+              showLessText="Show Less"
+            />
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Most Liked Comments */}
+      {mostLikedComments.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-purple-600" />
+              Most Liked Comments
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <CollapsibleList
+              items={mostLikedComments}
+              renderItem={(comment) => (
+                <div key={comment.id} className="border border-purple-200 dark:border-purple-700 rounded-lg p-4 bg-purple-50/50 dark:bg-purple-900/20">
+                  <div className="flex items-start justify-between mb-2">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-purple-100 dark:bg-purple-800 rounded-full flex items-center justify-center">
+                        <User className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+                      </div>
+                      <div>
+                        <p className="font-medium text-sm text-foreground">{comment.author_name}</p>
+                        <p className="text-xs text-muted-foreground">{formatDate(comment.created_at)}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 text-red-500 dark:text-red-400">
+                      <Heart className="h-4 w-4 fill-current" />
+                      <span className="text-sm font-medium">{comment.likes_count}</span>
+                    </div>
+                  </div>
+                  <p className="text-sm leading-relaxed line-clamp-2 text-foreground">{comment.content}</p>
+                </div>
+              )}
+              emptyState={
+                <div className="text-center py-8">
+                  <Heart className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <p className="text-muted-foreground">No liked comments yet</p>
+                </div>
+              }
+              showAllText="Show All Liked"
+              showLessText="Show Less"
+            />
+          </CardContent>
+        </Card>
+      )}
+
+      {/* All Comments */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <MessageCircle className="h-5 w-5" />
+            All Comments ({comments.length})
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <CollapsibleList
+            items={comments}
+            renderItem={(comment) => (
+              <div key={comment.id} className="border border-border rounded-lg p-4 bg-card">
+                <div className="flex items-start justify-between mb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-accent/20 dark:bg-accent/30 rounded-full flex items-center justify-center border border-accent/30">
+                      <User className="h-4 w-4 text-accent" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-sm text-foreground">{comment.author_name}</p>
+                      <p className="text-xs text-muted-foreground">{comment.author_email}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className={getStatusColor(comment.status)}>
+                      {getStatusIcon(comment.status)}
+                      <span className="ml-1 capitalize">{comment.status}</span>
+                    </Badge>
+                    <div className="text-xs text-muted-foreground flex items-center gap-1">
+                      <Clock className="h-3 w-3" />
+                      {formatDate(comment.created_at)}
+                    </div>
+                  </div>
+                </div>
+                
+                <p className="text-sm mb-4 leading-relaxed text-foreground">{comment.content}</p>
+                
+                {/* Like count display */}
+                {comment.likes_count > 0 && (
+                  <div className="flex items-center gap-1 text-red-500 dark:text-red-400 mb-3">
+                    <Heart className="h-4 w-4 fill-current" />
+                    <span className="text-sm font-medium">
+                      {comment.likes_count} {comment.likes_count === 1 ? 'like' : 'likes'}
+                    </span>
+                  </div>
+                )}
+                
+                <div className="flex items-center gap-2">
+                  {comment.status === 'pending' && (
+                    <>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => handleApprove(comment.id)}
+                        disabled={processingId === comment.id}
+                        className="border-green-200 text-green-700 hover:bg-green-50 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/30"
+                      >
+                        <Check className="h-3 w-3 mr-1" />
+                        Approve
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => handleReject(comment.id)}
+                        disabled={processingId === comment.id}
+                        className="border-red-200 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
+                      >
+                        <X className="h-3 w-3 mr-1" />
+                        Reject
+                      </Button>
+                    </>
+                  )}
+                  {comment.status === 'rejected' && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleApprove(comment.id)}
+                      disabled={processingId === comment.id}
+                      className="border-green-200 text-green-700 hover:bg-green-50 dark:border-green-700 dark:text-green-400 dark:hover:bg-green-900/30"
+                    >
+                      <Check className="h-3 w-3 mr-1" />
+                      Approve
+                    </Button>
+                  )}
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => handleDelete(comment.id)}
+                    disabled={processingId === comment.id}
+                    className="border-red-200 text-red-700 hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/30"
+                  >
+                    <Trash2 className="h-3 w-3 mr-1" />
+                    Delete
+                  </Button>
+                </div>
+              </div>
+            )}
+            emptyState={
+              <div className="text-center py-8">
+                <MessageCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                <p className="text-muted-foreground">No comments yet</p>
+              </div>
+            }
+            showAllText="Show All Comments"
+            showLessText="Show Less"
+          />
         </CardContent>
       </Card>
     </div>
