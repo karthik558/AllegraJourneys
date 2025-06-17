@@ -197,7 +197,7 @@ export default function YogicPathPage() {
           {/* Simple Requirements */}
           <div className="text-center mb-12">
             <h2 className="text-2xl font-playfair font-bold mb-6">The Eight-Limbed Path</h2>
-            <div className="grid md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
               <div className="text-center">
                 <Heart className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-sm">Ethics</h3>
