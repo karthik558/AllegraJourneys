@@ -2,10 +2,8 @@ import Link from "next/link"
 import { ArrowLeft, Mail, Phone, MapPin, Clock, Star, Heart, Sparkles, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
 import { SocialLinks } from "@/components/social-links"
+import ContactForm from "@/components/contact-form"
 
 // Required for Cloudflare Pages deployment
 export const runtime = 'edge'
@@ -60,95 +58,7 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
             {/* Contact Form */}
             <div className="space-y-8">
-              <Card className="group hover:shadow-xl hover:shadow-accent/10 transition-all duration-300 bg-gradient-to-br from-background/95 to-background/80 border border-border/50 hover:border-accent/40 backdrop-blur-sm hover:-translate-y-1 relative overflow-hidden">
-                {/* Card background gradient */}
-                <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-background/50 to-accent/5 opacity-60 group-hover:opacity-100 transition-opacity duration-300"></div>
-                
-                <CardHeader className="relative z-10">
-                  <CardTitle className="text-2xl font-playfair flex items-center gap-2 group-hover:text-accent transition-colors duration-300">
-                    <Send className="h-6 w-6 text-accent" />
-                    Send Your Message
-                  </CardTitle>
-                  <CardDescription className="text-muted-foreground">
-                    Share your story and let us guide you toward the healing path that resonates with your soul. We respond with care within 24 hours.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6 relative z-10">
-                  <form className="space-y-6">
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="firstName" className="text-sm font-medium">First Name</Label>
-                        <Input 
-                          id="firstName" 
-                          placeholder="Your first name" 
-                          className="border-border/50 focus:border-accent focus:ring-accent/20"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="lastName" className="text-sm font-medium">Last Name</Label>
-                        <Input 
-                          id="lastName" 
-                          placeholder="Your last name" 
-                          className="border-border/50 focus:border-accent focus:ring-accent/20"
-                        />
-                      </div>
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <Label htmlFor="email" className="text-sm font-medium">Email Address</Label>
-                      <Input 
-                        id="email" 
-                        type="email" 
-                        placeholder="your.email@example.com" 
-                        className="border-border/50 focus:border-accent focus:ring-accent/20"
-                      />
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <Label htmlFor="phone" className="text-sm font-medium">Phone Number (Optional)</Label>
-                      <Input 
-                        id="phone" 
-                        type="tel" 
-                        placeholder="+1 (555) 123-4567" 
-                        className="border-border/50 focus:border-accent focus:ring-accent/20"
-                      />
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <Label htmlFor="service" className="text-sm font-medium">Service of Interest</Label>
-                      <select 
-                        id="service" 
-                        className="w-full px-3 py-2 bg-background border border-border/50 rounded-md focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors"
-                      >
-                        <option value="">Select your path of interest...</option>
-                        <option value="jyotish">🌟 Jyotish (Vedic Astrology Reading)</option>
-                        <option value="somatic">🌿 Somatic-Emotional Release</option>
-                        <option value="yogic">🧘 Yogic Path Guidance</option>
-                        <option value="integration">✨ Integration Session</option>
-                        <option value="general">💫 General Inquiry</option>
-                      </select>
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <Label htmlFor="message" className="text-sm font-medium">Your Message</Label>
-                      <Textarea 
-                        id="message" 
-                        placeholder="Share what brings you here and how we can support your healing journey. What does your soul seek to heal or discover?"
-                        rows={5}
-                        className="border-border/50 focus:border-accent focus:ring-accent/20 resize-none"
-                      />
-                    </div>
-                    
-                    <Button 
-                      type="submit" 
-                      className="w-full bg-accent hover:bg-accent/90 text-accent-foreground group transform hover:scale-105 transition-all duration-300 py-6 text-lg"
-                    >
-                      <Send className="mr-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                      Send Sacred Message
-                    </Button>
-                  </form>
-                </CardContent>
-              </Card>
+              <ContactForm />
 
               {/* Social Connection Card */}
               <Card className="group hover:shadow-xl hover:shadow-accent/10 transition-all duration-300 bg-gradient-to-br from-background/95 to-background/80 border border-border/50 hover:border-accent/40 backdrop-blur-sm hover:-translate-y-1 relative overflow-hidden">

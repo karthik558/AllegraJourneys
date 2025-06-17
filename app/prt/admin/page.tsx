@@ -29,6 +29,8 @@ import {
   Save,
   X,
   CheckCircle,
+  AlertCircle,
+  Clock,
   Monitor,
   Loader2,
   LogOut,
@@ -56,12 +58,15 @@ import {
   Type,
   Heading1,
   Heading2,
-  Heading3
+  Heading3,
+  Copy,
+  Search
 } from "lucide-react"
 import { LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart as RechartsPieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts'
 import { supabaseNewsletterService, emailTemplates, type NewsletterEmail } from "@/lib/supabase-newsletter-service"
 import { supabaseBlogService, type BlogPost } from "@/lib/supabase-blog-service"
 import { supabaseBookingService, type BookingRequest } from "@/lib/supabase-booking-service"
+import { EnquiryService, type Enquiry, type EnquiryFilters } from "@/lib/supabase-enquiry-service"
 import { authService, type AuthUser } from "@/lib/auth-service"
 import { LoginForm } from "@/components/login-form"
 import { AdminSocialLinks } from "@/components/admin-social-links"
@@ -115,6 +120,15 @@ export default function AdminPage() {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
   const [bookingRequests, setBookingRequests] = useState<BookingRequest[]>([])
   const [allBookingRequests, setAllBookingRequests] = useState<BookingRequest[]>([]) // Store original data
+  const [enquiries, setEnquiries] = useState<Enquiry[]>([])
+  const [filteredEnquiries, setFilteredEnquiries] = useState<Enquiry[]>([])
+  const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null)
+  const [isResponseDialogOpen, setIsResponseDialogOpen] = useState(false)
+  const [response, setResponse] = useState('')
+  const [senderName, setSenderName] = useState('Soulful Journeys Team')
+  const [enquiryFilters, setEnquiryFilters] = useState<EnquiryFilters>({})
+  const [enquirySearchTerm, setEnquirySearchTerm] = useState('')
+  const [isSubmittingResponse, setIsSubmittingResponse] = useState(false)
   const [loading, setLoading] = useState(false)
   const [stats, setStats] = useState<AdminStats>({
     totalSubscribers: 0,
@@ -289,6 +303,13 @@ export default function AdminPage() {
       const allBookings = await supabaseBookingService.getAllBookings()
       setAllBookingRequests(allBookings) // Store original data
       setBookingRequests(allBookings) // Set display data
+
+      // Load enquiries using Supabase enquiry service
+      const enquiriesResult = await EnquiryService.getEnquiries()
+      if (enquiriesResult.success) {
+        setEnquiries(enquiriesResult.enquiries || [])
+        setFilteredEnquiries(enquiriesResult.enquiries || [])
+      }
 
       // Update stats with service data
       const blogStats = await supabaseBlogService.getStats()
@@ -704,6 +725,159 @@ export default function AdminPage() {
       console.error('Error updating testimonial stats:', error)
     }
   }
+
+  // Enquiry management functions
+  const loadEnquiries = async () => {
+    try {
+      setLoading(true)
+      const queryParams = new URLSearchParams()
+      
+      if (enquiryFilters.status) queryParams.append('status', enquiryFilters.status)
+      if (enquiryFilters.priority) queryParams.append('priority', enquiryFilters.priority)
+      if (enquiryFilters.service) queryParams.append('service', enquiryFilters.service)
+      if (enquirySearchTerm) queryParams.append('search', enquirySearchTerm)
+      if (enquiryFilters.dateFrom) queryParams.append('dateFrom', enquiryFilters.dateFrom)
+      if (enquiryFilters.dateTo) queryParams.append('dateTo', enquiryFilters.dateTo)
+
+      const response = await fetch(`/api/enquiries?${queryParams.toString()}`)
+      const result = await response.json()
+
+      if (result.success) {
+        setEnquiries(result.enquiries || [])
+        setFilteredEnquiries(result.enquiries || [])
+      } else {
+        throw new Error(result.error)
+      }
+    } catch (error) {
+      console.error('Error loading enquiries:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const updateEnquiryPriority = async (id: string, priority: 'low' | 'medium' | 'high') => {
+    try {
+      const response = await fetch(`/api/enquiries/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ priority })
+      })
+
+      const result = await response.json()
+
+      if (result.success) {
+        loadEnquiries()
+      } else {
+        throw new Error(result.error)
+      }
+    } catch (error) {
+      console.error('Error updating priority:', error)
+    }
+  }
+
+  const updateEnquiryStatus = async (id: string, status: 'pending' | 'responded' | 'closed') => {
+    try {
+      const response = await fetch(`/api/enquiries/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      })
+
+      const result = await response.json()
+
+      if (result.success) {
+        loadEnquiries()
+      } else {
+        throw new Error(result.error)
+      }
+    } catch (error) {
+      console.error('Error updating status:', error)
+    }
+  }
+
+  const submitEnquiryResponse = async () => {
+    if (!selectedEnquiry || !response.trim()) return
+
+    try {
+      setIsSubmittingResponse(true)
+      const updateResponse = await fetch(`/api/enquiries/${selectedEnquiry.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          response: response.trim(),
+          responded_by: senderName,
+          status: 'responded'
+        })
+      })
+
+      const result = await updateResponse.json()
+
+      if (result.success) {
+        loadEnquiries()
+        setIsResponseDialogOpen(false)
+        setResponse('')
+        setSelectedEnquiry(null)
+      } else {
+        throw new Error(result.error)
+      }
+    } catch (error) {
+      console.error('Error submitting response:', error)
+    } finally {
+      setIsSubmittingResponse(false)
+    }
+  }
+
+  const copyEmailTemplate = async (enquiry: Enquiry, responseText: string) => {
+    try {
+      const template = EnquiryService.generateEmailTemplate(enquiry, responseText, senderName)
+      await navigator.clipboard.writeText(template)
+    } catch (error) {
+      console.error('Error copying template:', error)
+    }
+  }
+
+  const getServiceDisplayName = (service: string): string => {
+    const serviceMap: Record<string, string> = {
+      'jyotish': '🌟 Jyotish (Vedic Astrology Reading)',
+      'somatic': '🌿 Somatic-Emotional Release',
+      'yogic': '🧘 Yogic Path Guidance',
+      'integration': '✨ Integration Session',
+      'general': '💫 General Inquiry'
+    }
+    return serviceMap[service] || service
+  }
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'pending': return 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200'
+      case 'responded': return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+      case 'closed': return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
+      default: return 'bg-gray-100 text-gray-800'
+    }
+  }
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case 'high': return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
+      case 'medium': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
+      case 'low': return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
+      default: return 'bg-gray-100 text-gray-800'
+    }
+  }
+
+  const getPriorityIcon = (priority: string) => {
+    switch (priority) {
+      case 'high': return <AlertCircle className="h-3 w-3" />
+      case 'medium': return <Clock className="h-3 w-3" />
+      case 'low': return <CheckCircle className="h-3 w-3" />
+      default: return null
+    }
+  }
+
+  // Effect to filter enquiries when search term or filters change
+  useEffect(() => {
+    loadEnquiries()
+  }, [enquiryFilters, enquirySearchTerm])
 
   // Date filtering functions for bookings
   const [currentStatusFilter, setCurrentStatusFilter] = useState('all')
@@ -1181,6 +1355,15 @@ export default function AdminPage() {
                       <MessageCircle className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
                       <span className="hidden sm:inline">Comments</span>
                       <span className="sm:hidden">Comm</span>
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="enquiries"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
+                    >
+                      <Send className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Enquiries</span>
+                      <span className="sm:hidden">Enq</span>
                       <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
                     </TabsTrigger>
                     <TabsTrigger 
@@ -1675,9 +1858,492 @@ export default function AdminPage() {
               </div>
               </div>
             </TabsContent>
+
+            {/* Enquiries Tab */}
+            <TabsContent value="enquiries" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-3 sm:p-6">
+                <Card className="glass-effect border-0 shadow-lg">
+                  <CardHeader>
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                      <div>
+                        <CardTitle className="text-foreground">Enquiries Management</CardTitle>
+                        <CardDescription>Manage and respond to customer enquiries with love and care</CardDescription>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <Badge variant="secondary" className="text-sm">
+                          <Send className="mr-1 h-3 w-3" />
+                          {enquiries.length} Total
+                        </Badge>
+                        <Badge variant="outline" className="text-sm">
+                          <Clock className="mr-1 h-3 w-3" />
+                          {enquiries.filter(e => e.status === 'pending').length} Pending
+                        </Badge>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    {/* Filters and Search */}
+                    <Card className="mb-6">
+                      <CardContent className="p-6">
+                        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+                          <div className="lg:col-span-2">
+                            <Label htmlFor="enquiry-search">Search</Label>
+                            <div className="relative">
+                              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                              <Input
+                                id="enquiry-search"
+                                placeholder="Search enquiries..."
+                                value={enquirySearchTerm}
+                                onChange={(e) => setEnquirySearchTerm(e.target.value)}
+                                className="pl-9"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <Label>Status</Label>
+                            <Select value={enquiryFilters.status || 'all'} onValueChange={(value) => setEnquiryFilters(prev => ({ ...prev, status: value === 'all' ? undefined : value as any }))}>
+                              <SelectTrigger>
+                                <SelectValue placeholder="All statuses" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="all">All statuses</SelectItem>
+                                <SelectItem value="pending">Pending</SelectItem>
+                                <SelectItem value="responded">Responded</SelectItem>
+                                <SelectItem value="closed">Closed</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          <div>
+                            <Label>Priority</Label>
+                            <Select value={enquiryFilters.priority || 'all'} onValueChange={(value) => setEnquiryFilters(prev => ({ ...prev, priority: value === 'all' ? undefined : value as any }))}>
+                              <SelectTrigger>
+                                <SelectValue placeholder="All priorities" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="all">All priorities</SelectItem>
+                                <SelectItem value="high">High</SelectItem>
+                                <SelectItem value="medium">Medium</SelectItem>
+                                <SelectItem value="low">Low</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          <div>
+                            <Label>Service</Label>
+                            <Select value={enquiryFilters.service || 'all'} onValueChange={(value) => setEnquiryFilters(prev => ({ ...prev, service: value === 'all' ? undefined : value }))}>
+                              <SelectTrigger>
+                                <SelectValue placeholder="All services" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="all">All services</SelectItem>
+                                <SelectItem value="jyotish">Jyotish</SelectItem>
+                                <SelectItem value="somatic">Somatic Release</SelectItem>
+                                <SelectItem value="yogic">Yogic Path</SelectItem>
+                                <SelectItem value="integration">Integration</SelectItem>
+                                <SelectItem value="general">General</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          <div className="flex items-end">
+                            <Button 
+                              variant="outline" 
+                              onClick={() => {
+                                setEnquiryFilters({})
+                                setEnquirySearchTerm('')
+                              }}
+                              className="w-full"
+                            >
+                              <X className="mr-2 h-4 w-4" />
+                              Clear
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Enquiries List */}
+                    <div className="space-y-4">
+                      {loading ? (
+                        <div className="text-center py-8">
+                          <Loader2 className="mx-auto h-8 w-8 animate-spin mb-4" />
+                          <p>Loading enquiries...</p>
+                        </div>
+                      ) : enquiries.length === 0 ? (
+                        <Card>
+                          <CardContent className="text-center py-8">
+                            <Send className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+                            <h3 className="text-lg font-semibold mb-2">No enquiries found</h3>
+                            <p className="text-muted-foreground">
+                              {enquirySearchTerm || Object.values(enquiryFilters).some(Boolean) 
+                                ? "Try adjusting your filters or search terms" 
+                                : "No enquiries have been received yet"}
+                            </p>
+                          </CardContent>
+                        </Card>
+                      ) : (
+                        enquiries.map((enquiry) => (
+                          <Card key={enquiry.id} className="hover:shadow-md transition-shadow">
+                            <CardContent className="p-6">
+                              <div className="flex items-start justify-between gap-4">
+                                <div className="flex-1 space-y-3">
+                                  {/* Header */}
+                                  <div className="flex items-center gap-3 flex-wrap">
+                                    <h3 className="font-semibold text-lg">{enquiry.name}</h3>
+                                    <Badge className={getStatusColor(enquiry.status)}>
+                                      {enquiry.status}
+                                    </Badge>
+                                    <Badge variant="outline" className={getPriorityColor(enquiry.priority)}>
+                                      {getPriorityIcon(enquiry.priority)}
+                                      <span className="ml-1">{enquiry.priority}</span>
+                                    </Badge>
+                                  </div>
+
+                                  {/* Contact Info */}
+                                  <div className="flex items-center gap-6 text-sm text-muted-foreground">
+                                    <div className="flex items-center gap-1">
+                                      <Mail className="h-4 w-4" />
+                                      {enquiry.email}
+                                    </div>
+                                    {enquiry.phone && (
+                                      <div className="flex items-center gap-1">
+                                        <span>📞</span>
+                                        {enquiry.phone}
+                                      </div>
+                                    )}
+                                    <div className="flex items-center gap-1">
+                                      <Calendar className="h-4 w-4" />
+                                      {new Date(enquiry.created_at).toLocaleDateString()}
+                                    </div>
+                                  </div>
+
+                                  {/* Service */}
+                                  <div className="text-sm">
+                                    <Badge variant="secondary">
+                                      {getServiceDisplayName(enquiry.service)}
+                                    </Badge>
+                                  </div>
+
+                                  {/* Message Preview */}
+                                  <div className="bg-muted/50 p-3 rounded-lg">
+                                    <p className="text-sm leading-relaxed">
+                                      {enquiry.message.length > 200 
+                                        ? `${enquiry.message.substring(0, 200)}...` 
+                                        : enquiry.message}
+                                    </p>
+                                  </div>
+
+                                  {/* Response if exists */}
+                                  {enquiry.response && (
+                                    <div className="bg-accent/5 border border-accent/20 p-3 rounded-lg">
+                                      <div className="flex items-center gap-2 mb-2">
+                                        <Send className="h-4 w-4 text-accent" />
+                                        <span className="text-sm font-medium text-accent">Your Response</span>
+                                        {enquiry.responded_at && (
+                                          <span className="text-xs text-muted-foreground">
+                                            • {new Date(enquiry.responded_at).toLocaleDateString()}
+                                          </span>
+                                        )}
+                                      </div>
+                                      <p className="text-sm text-muted-foreground whitespace-pre-line">
+                                        {enquiry.response}
+                                      </p>
+                                    </div>
+                                  )}
+                                </div>
+
+                                {/* Actions */}
+                                <div className="flex flex-col gap-2">
+                                  <Dialog>
+                                    <DialogTrigger asChild>
+                                      <Button variant="outline" size="sm" onClick={() => setSelectedEnquiry(enquiry)}>
+                                        <Eye className="mr-2 h-4 w-4" />
+                                        View
+                                      </Button>
+                                    </DialogTrigger>
+                                    <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                                      <DialogHeader>
+                                        <DialogTitle className="flex items-center gap-2">
+                                          <Send className="h-5 w-5" />
+                                          Enquiry from {enquiry.name}
+                                        </DialogTitle>
+                                        <DialogDescription>
+                                          Received on {new Date(enquiry.created_at).toLocaleDateString('en-US', { 
+                                            year: 'numeric', 
+                                            month: 'long', 
+                                            day: 'numeric',
+                                            hour: '2-digit',
+                                            minute: '2-digit'
+                                          })}
+                                        </DialogDescription>
+                                      </DialogHeader>
+
+                                      <div className="space-y-6">
+                                        {/* Contact Details */}
+                                        <div className="grid gap-4 md:grid-cols-2">
+                                          <div>
+                                            <Label className="text-sm font-medium">Email</Label>
+                                            <p className="text-sm">{enquiry.email}</p>
+                                          </div>
+                                          {enquiry.phone && (
+                                            <div>
+                                              <Label className="text-sm font-medium">Phone</Label>
+                                              <p className="text-sm">{enquiry.phone}</p>
+                                            </div>
+                                          )}
+                                        </div>
+
+                                        {/* Service & Status */}
+                                        <div className="grid gap-4 md:grid-cols-3">
+                                          <div>
+                                            <Label className="text-sm font-medium">Service</Label>
+                                            <div className="mt-1">
+                                              <Badge variant="secondary">
+                                                {getServiceDisplayName(enquiry.service)}
+                                              </Badge>
+                                            </div>
+                                          </div>
+                                          <div>
+                                            <Label className="text-sm font-medium">Status</Label>
+                                            <div className="mt-1">
+                                              <Select 
+                                                value={enquiry.status} 
+                                                onValueChange={(value) => updateEnquiryStatus(enquiry.id, value as any)}
+                                              >
+                                                <SelectTrigger className="w-full">
+                                                  <SelectValue />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                  <SelectItem value="pending">Pending</SelectItem>
+                                                  <SelectItem value="responded">Responded</SelectItem>
+                                                  <SelectItem value="closed">Closed</SelectItem>
+                                                </SelectContent>
+                                              </Select>
+                                            </div>
+                                          </div>
+                                          <div>
+                                            <Label className="text-sm font-medium">Priority</Label>
+                                            <div className="mt-1">
+                                              <Select 
+                                                value={enquiry.priority} 
+                                                onValueChange={(value) => updateEnquiryPriority(enquiry.id, value as any)}
+                                              >
+                                                <SelectTrigger className="w-full">
+                                                  <SelectValue />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                  <SelectItem value="low">Low</SelectItem>
+                                                  <SelectItem value="medium">Medium</SelectItem>
+                                                  <SelectItem value="high">High</SelectItem>
+                                                </SelectContent>
+                                              </Select>
+                                            </div>
+                                          </div>
+                                        </div>
+
+                                        {/* Original Message */}
+                                        <div>
+                                          <Label className="text-sm font-medium">Original Message</Label>
+                                          <div className="mt-2 p-4 bg-muted/50 rounded-lg">
+                                            <p className="text-sm whitespace-pre-line">{enquiry.message}</p>
+                                          </div>
+                                        </div>
+
+                                        {/* Existing Response */}
+                                        {enquiry.response && (
+                                          <div>
+                                            <Label className="text-sm font-medium">Your Previous Response</Label>
+                                            <div className="mt-2 p-4 bg-accent/5 border border-accent/20 rounded-lg">
+                                              <p className="text-sm whitespace-pre-line">{enquiry.response}</p>
+                                              {enquiry.responded_at && (
+                                                <p className="text-xs text-muted-foreground mt-2">
+                                                  Sent on {new Date(enquiry.responded_at).toLocaleDateString('en-US', {
+                                                    year: 'numeric',
+                                                    month: 'long', 
+                                                    day: 'numeric',
+                                                    hour: '2-digit',
+                                                    minute: '2-digit'
+                                                  })}
+                                                  {enquiry.responded_by && ` by ${enquiry.responded_by}`}
+                                                </p>
+                                              )}
+                                            </div>
+                                          </div>
+                                        )}
+
+                                        {/* Response Section */}
+                                        <div className="border-t pt-6">
+                                          <div className="flex items-center justify-between mb-4">
+                                            <Label className="text-sm font-medium">
+                                              {enquiry.response ? 'Update Response' : 'Send Response'}
+                                            </Label>
+                                            <Button
+                                              variant="outline"
+                                              size="sm"
+                                              onClick={() => {
+                                                setSelectedEnquiry(enquiry)
+                                                setResponse(enquiry.response || '')
+                                                setIsResponseDialogOpen(true)
+                                              }}
+                                            >
+                                              <Send className="mr-2 h-4 w-4" />
+                                              {enquiry.response ? 'Update' : 'Respond'}
+                                            </Button>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </DialogContent>
+                                  </Dialog>
+
+                                  <Button
+                                    variant="default"
+                                    size="sm"
+                                    onClick={() => {
+                                      setSelectedEnquiry(enquiry)
+                                      setResponse(enquiry.response || '')
+                                      setIsResponseDialogOpen(true)
+                                    }}
+                                  >
+                                    <Send className="mr-2 h-4 w-4" />
+                                    {enquiry.response ? 'Update' : 'Respond'}
+                                  </Button>
+
+                                  {/* Priority Quick Actions */}
+                                  <div className="flex gap-1">
+                                    <Button
+                                      variant={enquiry.priority === 'high' ? 'default' : 'ghost'}
+                                      size="sm"
+                                      onClick={() => updateEnquiryPriority(enquiry.id, 'high')}
+                                      className="px-2"
+                                    >
+                                      <AlertCircle className="h-3 w-3" />
+                                    </Button>
+                                    <Button
+                                      variant={enquiry.priority === 'medium' ? 'default' : 'ghost'}
+                                      size="sm"
+                                      onClick={() => updateEnquiryPriority(enquiry.id, 'medium')}
+                                      className="px-2"
+                                    >
+                                      <Clock className="h-3 w-3" />
+                                    </Button>
+                                    <Button
+                                      variant={enquiry.priority === 'low' ? 'default' : 'ghost'}
+                                      size="sm"
+                                      onClick={() => updateEnquiryPriority(enquiry.id, 'low')}
+                                      className="px-2"
+                                    >
+                                      <CheckCircle className="h-3 w-3" />
+                                    </Button>
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
           </Tabs>
         </div>
       </div>
+
+      {/* Response Dialog */}
+      <Dialog open={isResponseDialogOpen} onOpenChange={setIsResponseDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Send className="h-5 w-5" />
+              {selectedEnquiry?.response ? 'Update Response' : 'Send Response'} to {selectedEnquiry?.name}
+            </DialogTitle>
+            <DialogDescription>
+              Craft a thoughtful response to this enquiry. The email template will be generated for you to copy.
+            </DialogDescription>
+          </DialogHeader>
+
+          {selectedEnquiry && (
+            <div className="space-y-6">
+              {/* Original enquiry summary */}
+              <div className="bg-muted/50 p-4 rounded-lg">
+                <div className="text-sm space-y-2">
+                  <div><strong>From:</strong> {selectedEnquiry.name} ({selectedEnquiry.email})</div>
+                  <div><strong>Service:</strong> {getServiceDisplayName(selectedEnquiry.service)}</div>
+                  <div><strong>Message:</strong> "{selectedEnquiry.message}"</div>
+                </div>
+              </div>
+
+              {/* Sender Name */}
+              <div>
+                <Label htmlFor="senderName">Your Name</Label>
+                <Input
+                  id="senderName"
+                  value={senderName}
+                  onChange={(e) => setSenderName(e.target.value)}
+                  placeholder="e.g. Sarah, Soulful Journeys Team"
+                />
+              </div>
+
+              {/* Response */}
+              <div>
+                <Label htmlFor="response">Your Response</Label>
+                <Textarea
+                  id="response"
+                  value={response}
+                  onChange={(e) => setResponse(e.target.value)}
+                  placeholder="Write your heartfelt response here..."
+                  rows={8}
+                  className="mt-2"
+                />
+              </div>
+
+              {/* Actions */}
+              <div className="flex items-center justify-between gap-4">
+                <Button
+                  variant="outline"
+                  onClick={() => copyEmailTemplate(selectedEnquiry, response)}
+                  disabled={!response.trim()}
+                >
+                  <Copy className="mr-2 h-4 w-4" />
+                  Copy Email Template
+                </Button>
+
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setIsResponseDialogOpen(false)
+                      setResponse('')
+                      setSelectedEnquiry(null)
+                    }}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={submitEnquiryResponse}
+                    disabled={!response.trim() || isSubmittingResponse}
+                  >
+                    {isSubmittingResponse ? (
+                      <>
+                        <Clock className="mr-2 h-4 w-4 animate-spin" />
+                        Saving...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="mr-2 h-4 w-4" />
+                        Save Response
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Rich Text Editor Modal */}
       {isEditorOpen && (
