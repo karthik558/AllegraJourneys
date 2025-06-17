@@ -1,4 +1,4 @@
-import { BookingSection } from "@/components/booking-section"
+import { AvailabilityBookingSection } from "@/components/availability-booking-section"
 import { Heart, Clock, MapPin, Sparkles, Shield, Waves, Brain, Leaf, Calendar, Video, Gift, Users, Eye, Zap } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
@@ -219,7 +219,7 @@ export default function SomaticPage() {
 
           {/* Compact Booking Section */}
           <div id="booking">
-            <BookingSection
+            <AvailabilityBookingSection
               title="Begin Your Healing Journey"
               description="Ready to honor your body's wisdom and release what no longer serves?"
               sessionType="somatic"

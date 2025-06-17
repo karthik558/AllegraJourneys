@@ -69,6 +69,7 @@ import { AdminTestimonials } from "@/components/admin-testimonials"
 import { AdminComments } from "@/components/admin-comments"
 import { supabaseTestimonialService } from "@/lib/supabase-testimonial-service"
 import { profileUserService } from "@/lib/profile-user-service"
+import { AdminAvailabilityManagement } from "@/components/admin-availability-management"
 import { UserManagement } from "@/components/admin-user-management-profile"
 import dynamic from 'next/dynamic'
 
@@ -1121,7 +1122,7 @@ export default function AdminPage() {
           </div>
 
           {/* Main Content Tabs */}
-          <Tabs defaultValue="subscribers" className="space-y-8">
+          <Tabs defaultValue="availability" className="space-y-8">
             {/* Modern Navigation */}
             <div className="w-full">
               <div className="border-b border-border/10 bg-card/30 rounded-t-2xl glass-effect">
@@ -1134,6 +1135,15 @@ export default function AdminPage() {
                       <Mail className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
                       <span className="hidden sm:inline">Newsletter</span>
                       <span className="sm:hidden">Mail</span>
+                      <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
+                    </TabsTrigger>
+                    <TabsTrigger 
+                      value="availability"
+                      className="group relative flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-medium border-b-2 border-transparent data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-accent/10 hover:text-accent hover:bg-accent/10 dark:hover:bg-accent/5 transition-all duration-200 rounded-t-lg whitespace-nowrap bg-transparent min-w-0 flex-shrink-0"
+                    >
+                      <CalendarDays className="w-3 h-3 sm:w-4 sm:h-4 transition-colors" />
+                      <span className="hidden sm:inline">Availability</span>
+                      <span className="sm:hidden">Avail</span>
                       <div className="absolute bottom-0 left-0 w-full h-0.5 bg-accent scale-x-0 group-data-[state=active]:scale-x-100 transition-transform duration-200" />
                     </TabsTrigger>
                     <TabsTrigger 
@@ -1265,6 +1275,13 @@ export default function AdminPage() {
                   </div>
                 </CardContent>
               </Card>
+              </div>
+            </TabsContent>
+
+            {/* Availability Management Tab */}
+            <TabsContent value="availability" className="space-y-6 bg-card/30 rounded-b-2xl rounded-tr-2xl glass-effect border border-border/10 border-t-0">
+              <div className="p-3 sm:p-6">
+                <AdminAvailabilityManagement />
               </div>
             </TabsContent>
 

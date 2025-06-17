@@ -1,4 +1,4 @@
-import { BookingSection } from "@/components/booking-section"
+import { AvailabilityBookingSection } from "@/components/availability-booking-section"
 import { FloatingZodiacSigns } from "@/components/astrology-signs"
 import { Stars, Clock, Video, Sparkles, Moon, Sun, Target, Heart, Calendar, Users, Zap, Eye, Gift } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -218,7 +218,7 @@ export default function JyotishPage() {
 
           {/* Compact Booking Section */}
           <div id="booking">
-            <BookingSection
+            <AvailabilityBookingSection
               title="Begin Your Cosmic Journey"
               description="Ready to discover what the stars reveal about your soul's sacred path?"
               sessionType="jyotish"

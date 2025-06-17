@@ -85,22 +85,21 @@ export default function AstrologyPage() {
           </div>
 
           {/* Call to Action */}
-          <div className="text-center">
+          <div className="text-center mb-16">
             <Card className="p-8 bg-gradient-to-r from-accent/5 to-primary/5 border-accent/20">
               <CardContent className="p-0">
                 <h3 className="text-2xl font-playfair font-bold mb-4">
                   Ready to Explore Your Cosmic Blueprint?
                 </h3>
                 <p className="text-lg text-muted-foreground mb-6">
-                  Book a personalized Jyotish reading to discover how these cosmic energies 
+                  Book a personalized astrology reading to discover how these cosmic energies 
                   specifically influence your life path and soul's purpose.
                 </p>
                 <a 
-                  href="/jyotish" 
                   className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105"
                 >
                   <Stars className="w-5 h-5" />
-                  Book Your Jyotish Reading
+                  Learn More About Astrology
                 </a>
               </CardContent>
             </Card>

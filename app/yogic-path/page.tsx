@@ -1,4 +1,4 @@
-import { BookingSection } from "@/components/booking-section"
+import { AvailabilityBookingSection } from "@/components/availability-booking-section"
 import { NotebookIcon as Lotus, Clock, Compass, Sparkles, Zap, Mountain, TreePine, Calendar, Video, Gift, Users, Eye, Heart, Flame } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
@@ -223,7 +223,7 @@ export default function YogicPathPage() {
 
           {/* Compact Booking Section */}
           <div id="booking">
-            <BookingSection
+            <AvailabilityBookingSection
               title="Walk the Sacred Path"
               description="Ready to embark on the ancient journey of self-realization and spiritual awakening?"
               sessionType="yogic-path"

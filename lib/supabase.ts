@@ -112,6 +112,7 @@ export interface Database {
           intention: string | null
           status: 'pending' | 'confirmed' | 'completed' | 'cancelled'
           notes: string | null
+          booking_slot_id: string | null
           created_at: string
           updated_at: string
         }
@@ -126,6 +127,7 @@ export interface Database {
           intention?: string | null
           status?: 'pending' | 'confirmed' | 'completed' | 'cancelled'
           notes?: string | null
+          booking_slot_id?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -139,6 +141,48 @@ export interface Database {
           preferred_time?: string | null
           intention?: string | null
           status?: 'pending' | 'confirmed' | 'completed' | 'cancelled'
+          notes?: string | null
+          booking_slot_id?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      availability_slots: {
+        Row: {
+          id: string
+          date: string
+          start_time: string
+          end_time: string
+          session_types: string[]
+          is_available: boolean
+          max_bookings: number
+          current_bookings: number
+          notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          date: string
+          start_time: string
+          end_time: string
+          session_types?: string[]
+          is_available?: boolean
+          max_bookings?: number
+          current_bookings?: number
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          date?: string
+          start_time?: string
+          end_time?: string
+          session_types?: string[]
+          is_available?: boolean
+          max_bookings?: number
+          current_bookings?: number
           notes?: string | null
           created_at?: string
           updated_at?: string
@@ -289,6 +333,10 @@ export type NewsletterSubscriptionUpdate = Database['public']['Tables']['newslet
 export type BookingRequest = Database['public']['Tables']['booking_requests']['Row']
 export type BookingRequestInsert = Database['public']['Tables']['booking_requests']['Insert']
 export type BookingRequestUpdate = Database['public']['Tables']['booking_requests']['Update']
+
+export type AvailabilitySlot = Database['public']['Tables']['availability_slots']['Row']
+export type AvailabilitySlotInsert = Database['public']['Tables']['availability_slots']['Insert']
+export type AvailabilitySlotUpdate = Database['public']['Tables']['availability_slots']['Update']
 
 export type SocialLink = Database['public']['Tables']['social_links']['Row']
 export type SocialLinkInsert = Database['public']['Tables']['social_links']['Insert']

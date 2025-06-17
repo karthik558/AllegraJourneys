@@ -1,4 +1,5 @@
 import { supabase, type BookingRequest, type BookingRequestInsert, type BookingRequestUpdate } from './supabase'
+import { supabaseAvailabilityService } from './supabase-availability-service'
 
 // Booking service for managing session requests
 export class SupabaseBookingService {
@@ -49,8 +50,48 @@ export class SupabaseBookingService {
     return data || []
   }
 
-  // Create a new booking request
+  // Create a new booking request with availability validation
   async createBooking(booking: BookingRequestInsert): Promise<BookingRequest | null> {
+    // If booking_slot_id is provided, validate the slot is available
+    if (booking.booking_slot_id) {
+      const slot = await supabaseAvailabilityService.getAllSlots()
+        .then(slots => slots.find(s => s.id === booking.booking_slot_id))
+      
+      if (!slot) {
+        throw new Error('Selected time slot is not found')
+      }
+      
+      // Check if the slot date is in the past
+      const today = new Date()
+      today.setHours(0, 0, 0, 0)
+      const slotDate = new Date(slot.date)
+      slotDate.setHours(0, 0, 0, 0)
+      
+      if (slotDate < today) {
+        throw new Error('Cannot book sessions for past dates')
+      }
+      
+      if (!slot.is_available || slot.current_bookings >= slot.max_bookings) {
+        throw new Error('Selected time slot is no longer available')
+      }
+      
+      if (!slot.session_types.includes(booking.session_type)) {
+        throw new Error('Selected time slot is not available for this session type')
+      }
+    }
+
+    // Additional validation for preferred_date if provided
+    if (booking.preferred_date) {
+      const today = new Date()
+      today.setHours(0, 0, 0, 0)
+      const preferredDate = new Date(booking.preferred_date)
+      preferredDate.setHours(0, 0, 0, 0)
+      
+      if (preferredDate < today) {
+        throw new Error('Cannot book sessions for past dates')
+      }
+    }
+
     const { data, error } = await supabase
       .from('booking_requests')
       .insert({
@@ -69,6 +110,34 @@ export class SupabaseBookingService {
     }
     
     return data
+  }
+
+  // Create booking with automatic slot assignment
+  async createBookingWithSlot(
+    booking: Omit<BookingRequestInsert, 'booking_slot_id'>, 
+    date: string, 
+    startTime: string, 
+    endTime: string
+  ): Promise<BookingRequest | null> {
+    // Find available slot for the requested date/time/session type
+    const availableSlot = await supabaseAvailabilityService.checkSlotAvailability(
+      date, 
+      startTime, 
+      endTime, 
+      booking.session_type
+    )
+    
+    if (!availableSlot) {
+      throw new Error('The requested time slot is not available')
+    }
+    
+    // Create booking with the slot ID
+    return this.createBooking({
+      ...booking,
+      booking_slot_id: availableSlot.id,
+      preferred_date: date,
+      preferred_time: startTime
+    })
   }
 
   // Update a booking request
