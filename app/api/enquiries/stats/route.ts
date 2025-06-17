@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { EnquiryService } from '@/lib/supabase-enquiry-service'
 
+export const runtime = 'edge'
+
 export async function GET(request: NextRequest) {
   try {
     const result = await EnquiryService.getEnquiryStats()

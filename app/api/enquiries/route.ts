@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { EnquiryService, CreateEnquiryData } from '@/lib/supabase-enquiry-service'
 
+// Required for Cloudflare Pages deployment
+export const runtime = 'edge'
+
 export async function POST(request: NextRequest) {
   try {
     const body: CreateEnquiryData = await request.json()
