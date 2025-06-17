@@ -511,7 +511,7 @@ export function AvailabilityBookingSection({ title, description, sessionType }: 
                     ) : (
                       <div className="flex items-center gap-3">
                         <Heart className="w-5 h-5" />
-                        <span>Confirm My Healing Journey</span>
+                        <span>Book Your Slot</span>
                       </div>
                     )}
                   </Button>
