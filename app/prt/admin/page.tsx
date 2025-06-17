@@ -1459,6 +1459,12 @@ export default function AdminPage() {
                             </Badge>
                           </div>
                           <p className="text-sm text-muted-foreground break-all">{booking.email}</p>
+                          {booking.phone && (
+                            <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
+                              <span className="text-accent font-medium">Phone:</span>
+                              <span className="break-all">{booking.phone}</span>
+                            </div>
+                          )}
                           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-2 text-xs text-muted-foreground">
                             <span>Session: {booking.session_type}</span>
                             {booking.preferred_date && <span>Date: {new Date(booking.preferred_date).toLocaleDateString()}</span>}
