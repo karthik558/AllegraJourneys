@@ -169,8 +169,15 @@ export function Footer() {
         </div>
 
         {/* Bottom section */}
-        <div className="border-t border-border/20 py-6">
+        <div className="border-t border-border/20 py-8">
           <div className="container mx-auto px-6">
+            {/* Poetic line */}
+            <div className="text-center mb-6">
+              <p className="text-muted-foreground italic font-playfair text-lg">
+                "May every step on your path lead you home to yourself."
+              </p>
+            </div>
+            
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               <div className="text-sm text-muted-foreground">
                 © 2025 Allegra Journeys. All rights reserved.

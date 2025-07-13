@@ -8,10 +8,10 @@ import { ModuleTwo } from "@/components/module-two"
 import { Pillars } from "@/components/pillars"
 import { NakshatraBox } from "@/components/nakshatra-box"
 import { Offerings } from "@/components/offerings"
-import { Testimonials } from "@/components/testimonials"
-import { BlogPreview } from "@/components/blog-preview"
-import { CallToAction } from "@/components/call-to-action"
-import { Newsletter } from "@/components/newsletter"
+import { QuoteBackground } from "@/components/quote-background"
+import { Testimonials } from "@/components/testimonials-new"
+import { BlogPreviewNew } from "@/components/blog-preview-new"
+import { NewsletterNew } from "@/components/newsletter-new"
 
 export const metadata: Metadata = {
   title: "Allegra",
@@ -27,10 +27,10 @@ export default function HomePage() {
       <Pillars />
       <NakshatraBox />
       <Offerings />
+      <QuoteBackground />
       <Testimonials />
-      <BlogPreview />
-      <CallToAction />
-      <Newsletter />
+      <BlogPreviewNew />
+      <NewsletterNew />
     </main>
   )
 }
