@@ -3,44 +3,74 @@
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Stars, Heart, NotebookIcon as Lotus, ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight, Sparkles } from "lucide-react"
+
+// Custom icons for the pillars as text/symbols
+const PillarIcon = ({ type }: { type: string }) => {
+  const iconStyle = "text-4xl font-bold"
+  
+  switch (type) {
+    case 'jyotish':
+      return <div className={`${iconStyle} text-amber-600 dark:text-amber-400`}>✦</div> // Star of Venus
+    case 'yogic':
+      return <div className={`${iconStyle} text-emerald-600 dark:text-emerald-400`}>ॐ</div> // Om symbol
+    case 'somatic':
+      return <div className={`${iconStyle} text-rose-600 dark:text-rose-400`}>🌳</div> // Tree of Life
+    case 'ritual':
+      return <div className={`${iconStyle} text-purple-600 dark:text-purple-400`}>माँ</div> // Sanskrit Ma
+    default:
+      return <div className={`${iconStyle} text-accent`}>◊</div>
+  }
+}
 
 const pillars = [
   {
-    title: "Jyotish",
-    subtitle: "Cosmic Blueprint",
-    description: "Ancient Vedic astrology to illuminate your life path and cosmic connections.",
-    icon: Stars,
+    title: "Jyotish: Vedic Astrology",
+    subtitle: "🌕 Ancient Science of Light",
+    description: "Ancient science of light to illuminate your inner path. Explore your energetic blueprint, karmic patterns, relationships, and soul seasons. Receive timing insights and reconnect to your brilliance unfolding in divine rhythm.",
+    quote: "Yato dharma tato jaya — Where there is dharma, there is victory.",
+    icon: "jyotish",
     href: "/jyotish",
     accentColor: "text-amber-600 dark:text-amber-400",
     bgColor: "bg-amber-50/80 dark:bg-amber-950/20",
     borderColor: "border-amber-200/50 dark:border-amber-800/30 hover:border-amber-300 dark:hover:border-amber-700/50",
     iconBg: "bg-amber-100 dark:bg-amber-900/30",
-    features: ["Birth Chart Analysis", "Life Purpose Guidance", "Karmic Patterns"],
   },
   {
-    title: "Somatic-Emotional Release",
-    subtitle: "Body Wisdom", 
-    description: "Gentle body-based healing to release stored trauma and restore emotional flow.",
-    icon: Heart,
-    href: "/somatic",
-    accentColor: "text-rose-600 dark:text-rose-400",
-    bgColor: "bg-rose-50/80 dark:bg-rose-950/20",
-    borderColor: "border-rose-200/50 dark:border-rose-800/30 hover:border-rose-300 dark:hover:border-rose-700/50",
-    iconBg: "bg-rose-100 dark:bg-rose-900/30",
-    features: ["Trauma Release", "Emotional Flow", "Nervous System Healing"],
-  },
-  {
-    title: "Yogic Path",
-    subtitle: "Sacred Union",
-    description: "Traditional yogic practices for spiritual awakening and inner transformation.",
-    icon: Lotus,
+    title: "Yogic Sādhanā & Frequency Medicine",
+    subtitle: "ॐ Himalayan Wisdom",
+    description: "Himalayan Wisdom for modern life. Practice is remembrance. Through kriya, mantra, breath, and yogic tools, we unify body, mind, and soul. Strengthen your spine, purify your field, awaken your light. Grounded spirituality that brings joy, insight, and liberation.",
+    quote: "",
+    icon: "yogic",
     href: "/yogic-path",
     accentColor: "text-emerald-600 dark:text-emerald-400",
     bgColor: "bg-emerald-50/80 dark:bg-emerald-950/20",
     borderColor: "border-emerald-200/50 dark:border-emerald-800/30 hover:border-emerald-300 dark:hover:border-emerald-700/50",
     iconBg: "bg-emerald-100 dark:bg-emerald-900/30",
-    features: ["Meditation Practices", "Breathwork", "Spiritual Philosophy"],
+  },
+  {
+    title: "Somatic Emotional Alchemy",
+    subtitle: "🌿 Body Wisdom",
+    description: "Your body is wise. It remembers, and it knows how to heal. With subtle listening, emotional release, and body-based inquiry, we meet what's hidden with light. Not to fight, but to free. Come home to your wholeness.",
+    quote: "",
+    icon: "somatic",
+    href: "/somatic",
+    accentColor: "text-rose-600 dark:text-rose-400",
+    bgColor: "bg-rose-50/80 dark:bg-rose-950/20",
+    borderColor: "border-rose-200/50 dark:border-rose-800/30 hover:border-rose-300 dark:hover:border-rose-700/50",
+    iconBg: "bg-rose-100 dark:bg-rose-900/30",
+  },
+  {
+    title: "Contemplative Practices, Ritual & Deep Living",
+    subtitle: "🌙 Sacred Living",
+    description: "A space to return to what is essential. Contemplative practices, Rites of passage, Ceremonies and journeys to restore connection—to the Earth, to Spirit, to the wisdom within. Remember your own rhythm, honor your unique trajectory, tune with the field of synchronicity. Invite a slower, deeper way of being—where life is no longer something to manage, but something to meet. Life becomes art. Love becomes your way.",
+    quote: "",
+    icon: "ritual",
+    href: "/ritual",
+    accentColor: "text-purple-600 dark:text-purple-400",
+    bgColor: "bg-purple-50/80 dark:bg-purple-950/20",
+    borderColor: "border-purple-200/50 dark:border-purple-800/30 hover:border-purple-300 dark:hover:border-purple-700/50",
+    iconBg: "bg-purple-100 dark:bg-purple-900/30",
   },
 ]
 
@@ -59,19 +89,19 @@ export function Pillars() {
           </div>
           
           <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-foreground">
-            Three Sacred
+            Pillars of the
             <span className="block bg-gradient-to-r from-accent to-accent/80 bg-clip-text text-transparent mt-1">
-              Pillars
+              Path
             </span>
           </h2>
           
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Each pillar represents a sacred doorway to healing, wisdom, and transformation.
+            Four sacred doorways to healing, wisdom, and transformation.
           </p>
         </div>
 
-        {/* Clean Pillar Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        {/* Pillar Cards */}
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {pillars.map((pillar, index) => (
             <Link key={pillar.title} href={pillar.href} className="block group">
               <Card
@@ -80,47 +110,41 @@ export function Pillars() {
                   animationDelay: `${index * 100}ms`,
                 }}
               >
-                <CardContent className="p-6 h-full flex flex-col">
-                  {/* Clean subtitle badge */}
-                  <div className="flex justify-center mb-4">
-                    <Badge 
-                      variant="secondary" 
-                      className="px-3 py-1 text-xs font-medium bg-accent/5 text-accent border-accent/10"
-                    >
-                      {pillar.subtitle}
-                    </Badge>
-                  </div>
-
-                  {/* Minimalist icon */}
-                  <div className="flex justify-center mb-6">
+                <CardContent className="p-8 h-full flex flex-col">
+                  {/* Icon and Subtitle */}
+                  <div className="flex items-center gap-4 mb-6">
                     <div className={`w-16 h-16 rounded-2xl ${pillar.iconBg} flex items-center justify-center group-hover:scale-105 transition-transform duration-300`}>
-                      <pillar.icon className={`h-8 w-8 ${pillar.accentColor}`} />
+                      <PillarIcon type={pillar.icon} />
+                    </div>
+                    <div>
+                      <Badge 
+                        variant="secondary" 
+                        className="px-3 py-1 text-xs font-medium bg-accent/5 text-accent border-accent/10 mb-2"
+                      >
+                        {pillar.subtitle}
+                      </Badge>
                     </div>
                   </div>
 
-                  {/* Content - flexible space */}
-                  <div className="flex-1 text-center space-y-4">
-                    <h3 className="text-xl font-playfair font-bold text-foreground group-hover:text-accent transition-colors">
-                      {pillar.title}
-                    </h3>
+                  {/* Title */}
+                  <h3 className="text-xl font-playfair font-bold text-foreground group-hover:text-accent transition-colors mb-4">
+                    {pillar.title}
+                  </h3>
 
-                    <p className="text-muted-foreground leading-relaxed text-sm">
-                      {pillar.description}
-                    </p>
-                  </div>
+                  {/* Description */}
+                  <p className="text-muted-foreground leading-relaxed text-sm flex-1 mb-4">
+                    {pillar.description}
+                  </p>
 
-                  {/* Features list */}
-                  <div className="mt-6 space-y-2">
-                    {pillar.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <div className={`w-1.5 h-1.5 rounded-full ${pillar.accentColor.replace('text-', 'bg-')}`}></div>
-                        <span>{feature}</span>
-                      </div>
-                    ))}
-                  </div>
+                  {/* Quote if exists */}
+                  {pillar.quote && (
+                    <blockquote className="text-xs italic text-accent border-l-2 border-accent/30 pl-3 mb-4">
+                      {pillar.quote}
+                    </blockquote>
+                  )}
 
-                  {/* Clean call to action */}
-                  <div className="flex items-center justify-center gap-2 pt-6 mt-auto">
+                  {/* Call to action */}
+                  <div className="flex items-center justify-between pt-4 mt-auto border-t border-border/20">
                     <span className={`${pillar.accentColor} font-medium text-sm group-hover:text-accent transition-colors`}>
                       Explore Path
                     </span>
